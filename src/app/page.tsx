@@ -10,5 +10,7 @@ export default async function HomePage() {
     .slice(0, 3)
     .map(({ slug, title, date, status }) => ({ slug, title, date, status }))
 
-  return <Portfolio recentPosts={recentPosts} />
+  const essayCount = all.filter((post) => post.status === 'published').length
+
+  return <Portfolio recentPosts={recentPosts} essayCount={essayCount} />
 }

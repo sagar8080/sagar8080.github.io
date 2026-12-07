@@ -2,67 +2,66 @@ import type { Metadata } from 'next'
 import { CaseStudy, CaseStudyData } from '@/components/site/CaseStudy'
 
 export const metadata: Metadata = {
-  title: 'Kivi · Case study · Sagar Das',
-  description: 'Designing a local-first workbench for delegated data, AI, and ML work, with persistent objectives, bounded execution, and verifiable outcomes.',
+  title: 'Kivi, a case study by Sagar Das',
+  description: 'How I’m designing Kivi, a local-first app for handing data, AI and ML tasks to an agent, with limits on what it can do and a record of what ran.',
 }
 
 const data: CaseStudyData = {
-  eyebrow: 'Case study · Product',
-  title: 'Kivi. Delegated work, with evidence that stays.',
+  title: 'Kivi. A desktop app for delegating data and ML work.',
   status: 'In development',
   oneLine:
-    'A local-first workbench for delegated data, AI, and ML work, designed to keep the objective, authority, and evidence together from investigation to verified outcome.',
-  tags: ['Data, AI & ML', 'Delegated Work', 'Local-first'],
+    'A local-first app for handing data, AI and ML tasks to an agent while keeping the goal, the approvals and the record of what ran in one place.',
+  tags: ['Data, AI and ML', 'Delegated work', 'Local-first'],
 
   problem:
-    'A useful AI answer is only the beginning of real data work. An investigation can span queries, pipeline changes, model runs, approvals, and remote jobs. When that work is scattered across chats and tools, the person has to reconstruct what was requested, what was approved, what actually ran, and which evidence supports the result. Kivi is built around carrying that responsibility through the whole job.',
+    'Getting an answer from an AI model is usually the start of a data task, not the end. One investigation can involve queries, pipeline changes, model runs, approvals and remote jobs. When that is spread across chat windows and tools, you end up piecing together what was asked, what was approved and what actually ran. Kivi keeps all of that with the task from start to finish.',
 
   constraints: [
-    'Keep the objective and its evidence independent of any one conversation, model, or application window.',
-    'Give people, agents, and automation the same governed capabilities, with explicit permissions and cost limits.',
-    'Keep project files local and reviewable in version control, with credentials outside the project.',
-    'Make data access intentional: no unrequested scans, and no raw data disclosure to a model by default.',
-    'Check whether the requested outcome was achieved and reconcile uncertain execution before retrying.',
+    'A task and its history can’t depend on one chat, one model or one window.',
+    'People, agents and scripts get the same tools, under the same permissions and cost limits.',
+    'Project files live on disk and in version control. Credentials stay out of the project.',
+    'No data scans that nobody asked for, and no raw data sent to a model unless you allow it.',
+    'Check whether the task actually worked, and find out what happened to an unclear step before retrying it.',
   ],
 
   overview: [
-    'Kivi brings data connections, analytics, engineering, applied ML, AI tools, and operations into a project-based desktop workbench. The working loop starts with an objective and its boundaries, then connects the plan, proposed changes, execution, and verification to that objective.',
-    'The design keeps continuity in a project host rather than in the chat window. A small Rust kernel owns permissions, budgets, approvals, and the work record. Domain services supply capabilities, while the app provides editors, review surfaces, and evidence views.',
+    'Kivi is a desktop app organized around projects. A project holds data connections, analysis, pipelines, ML work and AI tools. Each task starts with a goal and its limits, and the plan, the proposed changes, the run and the checks all attach to that goal.',
+    'State lives in a project host, not in the chat. A small Rust core handles permissions, budgets, approvals and the task log. Separate services provide the data and ML tools, and the app gives you editors, review screens and the history of each task.',
   ],
 
   decisions: [
     {
-      decision: 'Make the objective the unit of work',
+      decision: 'The task is the main unit, not the chat',
       why:
-        'A conversation is one way to reach an objective. The objective needs to keep its acceptance criteria, plan revisions, attempts, and evidence when the conversation changes or execution pauses for approval.',
+        'A chat is just one way to work on a task. The task has to keep its definition of done, its plan revisions, its attempts and their results when the chat changes or the work pauses for approval.',
     },
     {
-      decision: 'Enforce boundaries in the execution path',
+      decision: 'Check limits where the work runs',
       why:
-        'Permissions and budgets belong in the system that runs the work. Kivi is designed to check data disclosure, execution limits, and approvals at that boundary, so changing a model or interface does not change the rules.',
+        'Permissions, budgets and approvals are checked by the part of the system that runs the work, not by the model or the UI. Swapping the model or the interface doesn’t change the rules.',
     },
     {
-      decision: 'Keep authored work in project files',
+      decision: 'Keep the work in files',
       why:
-        'Pipelines, models, dashboards, and rules should be inspectable and versioned like code. Local state records execution and evidence, while authored files remain available for review and reuse.',
+        'Pipelines, models, dashboards and rules are files you can read, diff and commit like code. Run history is stored separately, so the files stay clean and reusable.',
     },
     {
-      decision: 'Treat verification and recovery as part of the job',
+      decision: 'Checking and recovery are part of the task',
       why:
-        'A successful tool call does not prove that an objective was met. The design links checks to acceptance criteria and requires uncertain operations to be reconciled before retrying, so recovery does not duplicate consequential work.',
+        'A tool call that returns without an error doesn’t mean the task worked. Checks are tied to the definition of done, and a step with an unclear result is looked into before it is retried, so nothing important runs twice.',
     },
   ],
 
   outcome: [
-    'Kivi replaces the earlier analytics-workspace approach with a broader design for delegated work across data, AI, and ML. The product brings the workbench and domain capabilities together around a shared project and governed execution path.',
-    'Development is focused on continuity across interruptions, reviewable changes, and evidence-backed outcomes. These goals guide implementation and validation as the product develops.',
+    'Kivi started as an analytics workspace and grew into a broader app for handing off data, AI and ML work, built around one shared project and one place where permissions are checked.',
+    'Right now I’m working on picking up cleanly after an interruption, making changes easy to review, and keeping proof that a task actually worked.',
   ],
 
   current:
-    'In development, with macOS first. Durable execution, recovery, and the workbench experience remain active areas of implementation and validation.',
+    'In development, Mac first. Long-running tasks, recovery after a crash, and the app itself are what I’m building and testing now.',
 
   links: [
-    { label: 'Explore Kivi', href: '/products/kivi', accent: true },
+    { label: 'Kivi product page', href: '/products/kivi', accent: true },
     { label: 'Email about Kivi', href: 'mailto:sagardas.work@gmail.com?subject=Kivi' },
   ],
 }

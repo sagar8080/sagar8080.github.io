@@ -26,10 +26,10 @@ export default function SectionMarkers({ headings }: { headings: ArticleHeading[
   if (headings.length < 2) return null
   const links = (
     <ol>
-      {headings.map((heading, i) => (
+      {headings.map((heading) => (
         <li key={heading.id}>
           <a href={`#${heading.id}`} aria-current={activeId === heading.id ? 'location' : undefined}>
-            <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{heading.text}
+            {heading.text}
           </a>
         </li>
       ))}
@@ -37,7 +37,7 @@ export default function SectionMarkers({ headings }: { headings: ArticleHeading[
   )
   return (
     <aside className="reader-sidebar">
-      <nav className="reader-toc" aria-label="On this page"><p>On this page</p>{links}<a className="reader-back-top" href="#article-top">Back to top ↑</a></nav>
+      <nav className="reader-toc" aria-label="On this page"><p>On this page</p>{links}<a className="reader-back-top" href="#article-top">Back to top</a></nav>
       <details className="reader-mobile-toc"><summary>On this page</summary><nav aria-label="Article contents">{links}</nav></details>
     </aside>
   )

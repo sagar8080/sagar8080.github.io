@@ -1,9 +1,10 @@
 'use client'
 
 import Link from 'next/link'
+import SplitText from '@/components/motion/SplitText'
 import { useEffect, useState } from 'react'
-import { Tag, Eyebrow, StatusPill, TextLink } from '@/components/site/Atoms'
-import ScrollEngraving from '@/components/site/ScrollEngraving'
+import { Tag, StatusPill, TextLink } from '@/components/site/Atoms'
+import '@/app/projects/projects.css'
 
 export type CaseStudySection = {
   heading: string
@@ -23,7 +24,9 @@ export type CaseStudyLink = {
 }
 
 export type CaseStudyData = {
-  eyebrow: string
+  /** Kept for older data; the page no longer prints an eyebrow. */
+  eyebrow?: string
+  /** "Name. Tagline." The name becomes the heading, the tagline the line beneath it. */
   title: string
   oneLine: string
   status: 'Active' | 'Shipped' | 'In development'
@@ -54,8 +57,14 @@ function statusKind(status: CaseStudyData['status']) {
   return 'in-development' as const
 }
 
+function splitTitle(title: string) {
+  const [name, ...rest] = title.split('. ')
+  return { name, tagline: rest.join('. ') }
+}
+
 export function CaseStudy({ data }: { data: CaseStudyData }) {
   const [active, setActive] = useState<string>('problem')
+  const { name, tagline } = splitTitle(data.title)
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -77,163 +86,99 @@ export function CaseStudy({ data }: { data: CaseStudyData }) {
   return (
     <article className="theme-page theme-case-study">
       <div className="theme-content">
-      <Link
-        href="/projects"
-        className="inline-flex items-center gap-2 text-[13px] text-zinc-500 transition-colors hover:text-white"
-      >
-        ← All projects
-      </Link>
+        <Link href="/projects" className="btn--text-inline case-back">
+          All work
+        </Link>
 
-      {/* Header */}
-      <header className="folio-page-heading engraving-scene engraving-scene-page mt-10 max-w-4xl space-y-5">
-        <ScrollEngraving variant="work" />
-        <div className="flex flex-wrap items-center gap-3">
-          <p className="eyebrow">{data.eyebrow}</p>
-          <StatusPill kind={statusKind(data.status)}>{data.status}</StatusPill>
-        </div>
-        <h1 className="font-display text-display-md font-semibold leading-[1.05] tracking-tight text-terracotta sm:text-[44px] lg:text-display-lg">
-          <span className="case-project-name">{data.title.split('. ')[0]}.</span>{' '}
-          <em>{data.title.split('. ').slice(1).join('. ')}</em>
-        </h1>
-        <p className="text-[16px] leading-[1.7] text-zinc-400 md:text-[17px]">
-          {data.oneLine}
-        </p>
-        <ul className="flex flex-wrap gap-1.5 pt-1">
-          {data.tags.map((t) => (
-            <li key={t}>
-              <Tag>{t}</Tag>
-            </li>
-          ))}
-        </ul>
-      </header>
+        <header className="case-head">
+          <SplitText as="h1" trigger="load">{name}</SplitText>
+          {tagline && <p className="case-tagline rise-load">{tagline}</p>}
+          <p className="case-lede rise-load">{data.oneLine}</p>
+          <div className="case-meta rise-load">
+            <StatusPill kind={statusKind(data.status)}>{data.status}</StatusPill>
+            <ul className="case-tags" aria-label="Topics">
+              {data.tags.map((t) => (
+                <li key={t}>
+                  <Tag>{t}</Tag>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </header>
 
-      {/* Body grid: sticky TOC on lg+ / stacked on smaller */}
-      <div className="mt-14 grid gap-12 lg:grid-cols-[200px_1fr] lg:gap-16">
-        {/* TOC */}
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <p className="font-mono text-[10.5px] uppercase tracking-eyebrow text-zinc-500">
-            On this page
-          </p>
-          <ul className="mt-4 space-y-1.5 border-l border-hairline">
-            {TOC.map((item) => {
-              const isActive = active === item.id
-              return (
+        <div className="case-body">
+          <nav className="case-toc" aria-label="On this page">
+            <p className="case-toc-label">On this page</p>
+            <ul>
+              {TOC.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    aria-current={isActive ? 'location' : undefined}
-                    className={`-ml-px block border-l py-1 pl-3 text-[12.5px] transition-all duration-200 ${
-                      isActive
-                        ? 'border-accent bg-accent/5 text-white'
-                        : 'border-transparent text-zinc-500 hover:border-accent/30 hover:bg-accent/5 hover:text-zinc-200'
-                    }`}
+                    aria-current={active === item.id ? 'location' : undefined}
                   >
                     {item.label}
                   </a>
                 </li>
-              )
-            })}
-          </ul>
-        </aside>
-
-        {/* Sections */}
-        <div className="max-w-prose space-y-16">
-          <Section id="problem" heading="Problem">
-            <Body content={data.problem} />
-          </Section>
-
-          <Section id="constraints" heading="Requirements">
-            <ul className="space-y-3">
-              {data.constraints.map((c) => (
-                <li
-                  key={c}
-                  className="flex gap-3 text-[14.5px] leading-[1.7] text-zinc-300 md:text-[15px]"
-                >
-                  <span
-                    aria-hidden
-                    className="mt-2.5 inline-block h-1 w-1 shrink-0 rounded-full bg-accent"
-                  />
-                  <span>{c}</span>
-                </li>
               ))}
             </ul>
-          </Section>
+          </nav>
 
-          <Section id="overview" heading="Product overview">
-            <Body content={data.overview} />
-            {data.diagram && (
-              <ol className="mt-7 grid gap-px overflow-hidden rounded-xl border border-hairline bg-hairline">
-                {data.diagram.map((stage, i) => (
-                  <li
-                    key={stage}
-                    className="grid items-center gap-3 bg-surface-1 px-5 py-4 transition-colors hover:bg-surface-2 sm:grid-cols-[40px_1fr_24px] sm:px-6"
-                  >
-                    <span className="font-mono text-[11px] tabular-nums text-accent">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span className="font-mono text-[13.5px] text-zinc-200 md:text-[14px]">
-                      {stage}
-                    </span>
-                    {i < data.diagram!.length - 1 ? (
-                      <span aria-hidden className="text-zinc-700 sm:text-right">↓</span>
-                    ) : (
-                      <span />
-                    )}
+          <div className="case-sections">
+            <Section id="problem" heading="Problem">
+              <Body content={data.problem} />
+            </Section>
+
+            <Section id="constraints" heading="Requirements">
+              <ul className="case-list">
+                {data.constraints.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </Section>
+
+            <Section id="overview" heading="Product overview">
+              <Body content={data.overview} />
+              {data.diagram && (
+                <ol className="case-stages">
+                  {data.diagram.map((stage) => (
+                    <li key={stage}>{stage}</li>
+                  ))}
+                </ol>
+              )}
+            </Section>
+
+            <Section id="decisions" heading="Product choices">
+              <ol className="case-decisions">
+                {data.decisions.map((d) => (
+                  <li key={d.decision}>
+                    <h3>{d.decision}</h3>
+                    <p>{d.why}</p>
                   </li>
                 ))}
               </ol>
-            )}
-          </Section>
+            </Section>
 
-          <Section id="decisions" heading="Key decisions">
-            <ul className="space-y-3">
-              {data.decisions.map((d, i) => (
-                <li key={d.decision}>
-                  <div className="surface case-decision p-6 md:p-7">
-                    <div className="flex items-baseline gap-3">
-                      <span className="font-mono text-[10.5px] tabular-nums text-accent">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                      <p className="font-display text-[16px] font-semibold text-white md:text-[17px]">
-                        {d.decision}
-                      </p>
-                    </div>
-                    <p className="mt-2.5 text-[13.5px] leading-[1.7] text-zinc-400 md:text-[14.5px]">
-                      {d.why}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Section>
+            <Section id="outcome" heading="Outcome">
+              <Body content={data.outcome} />
+            </Section>
 
-          <Section id="outcome" heading="Outcome">
-            <Body content={data.outcome} />
-          </Section>
+            <Section id="current" heading="Current status">
+              <Body content={data.current} />
+            </Section>
 
-          <Section id="current" heading="Current status">
-            <p className="text-[14.5px] leading-[1.7] text-zinc-300 md:text-[15px]">
-              {data.current}
-            </p>
-          </Section>
-
-          <Section id="links" heading="Links">
-            <ul className="space-y-2">
-              {data.links.map((l) => (
-                <li key={l.href}>
-                  <TextLink
-                    href={l.href}
-                    external={l.external}
-                    accent={l.accent}
-                  >
-                    {l.label}
-                  </TextLink>
-                </li>
-              ))}
-            </ul>
-          </Section>
+            <Section id="links" heading="Links">
+              <ul className="case-links">
+                {data.links.map((l) => (
+                  <li key={l.href}>
+                    <TextLink href={l.href} external={l.external} accent={l.accent}>
+                      {l.label}
+                    </TextLink>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          </div>
         </div>
-      </div>
       </div>
     </article>
   )
@@ -249,8 +194,8 @@ function Section({
   children: React.ReactNode
 }) {
   return (
-    <section id={id} className="case-section">
-      <Eyebrow label={heading} />
+    <section id={id} className="case-section" aria-labelledby={`${id}-heading`}>
+      <h2 id={`${id}-heading`}>{heading}</h2>
       {children}
     </section>
   )
@@ -259,14 +204,9 @@ function Section({
 function Body({ content }: { content: string | string[] }) {
   const paragraphs = Array.isArray(content) ? content : [content]
   return (
-    <div className="space-y-4">
+    <div className="case-prose">
       {paragraphs.map((p, i) => (
-        <p
-          key={i}
-          className="text-[14.5px] leading-[1.75] text-zinc-300 md:text-[15.5px]"
-        >
-          {p}
-        </p>
+        <p key={i}>{p}</p>
       ))}
     </div>
   )

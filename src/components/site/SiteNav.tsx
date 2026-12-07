@@ -3,27 +3,37 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
+import { LayoutGroup, motion } from 'framer-motion'
+import { CommandMenuButton } from '@/components/motion/CommandMenu'
 
 const NAV = [
   { href: '/projects', label: 'Work' },
   { href: '/writing', label: 'Writing' },
   { href: '/#photographs', label: 'Photos' },
   { href: '/resume', label: 'Résumé' },
+  { href: '/contact', label: 'Contact' },
 ]
 
 export default function SiteNav() {
   const pathname = usePathname() || '/'
   const isHome = pathname === '/'
   const [open, setOpen] = useState(false)
+  const [hovered, setHovered] = useState<string | null>(null)
+
+  const isCurrent = (href: string) =>
+    pathname === href ||
+    pathname.startsWith(`${href}/`) ||
+    (href === '/projects' && pathname.startsWith('/products/'))
+  const current = NAV.find((item) => isCurrent(item.href))?.href ?? null
+  const marked = hovered ?? current
+
   return (
     <header
       onKeyDown={(event) => {
         if (open && event.key === 'Escape') {
           setOpen(false)
-          event.currentTarget
-            .querySelector<HTMLButtonElement>('.nav-toggle')
-            ?.focus()
+          event.currentTarget.querySelector<HTMLButtonElement>('.nav-toggle')?.focus()
         }
       }}
       className="folio-nav"
@@ -31,50 +41,55 @@ export default function SiteNav() {
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
-      <div className="folio-shell folio-nav-inner">
-        <Link
-          href="/"
-          onClick={() => setOpen(false)}
-          aria-label="Sagar Das. Home"
-          className="folio-wordmark"
-        >
-          SD<span aria-hidden="true">.</span>
+      <div className="container folio-nav-inner">
+        <Link href="/" onClick={() => setOpen(false)} aria-label="Sagar Das, home" className="folio-wordmark">
+          Sagar Das
         </Link>
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-expanded={open}
-          aria-controls="primary-navigation"
-          aria-label={open ? 'Close navigation' : 'Open navigation'}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X size={23} /> : <Menu size={23} />}
-        </button>
+
         <nav
           aria-label="Primary"
           id="primary-navigation"
           className={`folio-nav-links ${open ? 'is-open' : ''}`}
+          onMouseLeave={() => setHovered(null)}
         >
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={isHome && item.href === '/projects' ? '#selected-work' : item.href}
-              aria-current={pathname === item.href ? 'page' : undefined}
-              data-active={pathname.startsWith(`${item.href}/`) || (item.href === '/projects' && pathname.startsWith('/products/')) ? '' : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Link
-            className="nav-contact"
-            href="/contact"
-            aria-current={pathname === '/contact' ? 'page' : undefined}
-            onClick={() => setOpen(false)}
-          >
-            Contact <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
+          <LayoutGroup id="nav">
+            {NAV.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={isHome && href === '/projects' ? '#selected-work' : href}
+                aria-current={pathname === href ? 'page' : undefined}
+                data-active={isCurrent(href) && pathname !== href ? '' : undefined}
+                onClick={() => setOpen(false)}
+                onMouseEnter={() => setHovered(href)}
+                onFocus={() => setHovered(href)}
+                onBlur={() => setHovered(null)}
+              >
+                {marked === href && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="nav-pill"
+                    transition={{ type: 'spring', stiffness: 480, damping: 38 }}
+                  />
+                )}
+                <span className="nav-label">{label}</span>
+              </Link>
+            ))}
+          </LayoutGroup>
         </nav>
+
+        <div className="folio-nav-tools">
+          <CommandMenuButton />
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-expanded={open}
+            aria-controls="primary-navigation"
+            aria-label={open ? 'Close navigation' : 'Open navigation'}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
     </header>
   )

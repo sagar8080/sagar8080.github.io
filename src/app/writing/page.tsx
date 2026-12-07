@@ -4,8 +4,8 @@ import WritingTimeline from '@/components/site/WritingTimeline'
 import { getAllPosts } from '@/lib/writing'
 
 export const metadata: Metadata = {
-  title: 'Writing · Sagar Das',
-  description: 'Notes on AI, agentic systems, and architecture. Search the archive or explore it by year and month.',
+  title: 'Writing by Sagar Das',
+  description: 'Essays on AI agents, data systems and architecture. Search the archive or browse it by year and month.',
 }
 
 export default async function WritingIndex() {
@@ -14,10 +14,8 @@ export default async function WritingIndex() {
     <div className="theme-page theme-writing">
       <div className="theme-content writing-content">
         <PageHeader
-          engraving="writing"
-          eyebrow="The writing desk"
-          title={<>Notes on the<br /><em>systems I build.</em></>}
-          lede="Decisions, experiments, and lessons from building AI and data systems. An evolving record of how I think about the work."
+          title="Writing"
+          lede="Essays about AI agents, data engineering and the things I build. Search them or browse by date."
         />
         <WritingTimeline posts={posts.map(({ content, ...post }) => ({
           ...post,

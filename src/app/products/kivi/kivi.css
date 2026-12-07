@@ -1,0 +1,148 @@
+/* Hallmark · page: Kivi product · shape: Workbench (the run in the hero, then the principle, the ledger, the uses, the close) · genre: modern-minimal · theme: Vantage (by the site's lock) · job: talk about Kivi · signature: one delegated job played through its five stages, its evidence log filling as it goes · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: R, the product is in development, so the run is illustrative and says so on its face */
+/* Hallmark · dropped the cobalt plate, the engraving, the window chrome, the numbered mono eyebrows and the radial wash; every value below is a token */
+
+.kivi { position: relative; }
+
+/* ── Hero: the head on the left, the run on the right. ──────────────────── */
+.kivi-hero-grid {
+  display: grid;
+  min-height: min(calc(100svh - var(--nav-height)), 60rem);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: var(--gap-columns);
+  padding-block: var(--space-2xl);
+}
+.kivi-hero-copy { display: grid; gap: var(--space-lg); min-width: 0; }
+.kivi-hero-copy h1 { max-width: 10ch; font-size: var(--text-display); line-height: 0.98; overflow-wrap: break-word; }
+.kivi-hero-rest { display: grid; justify-items: start; gap: var(--space-lg); }
+.kivi-hero-rest .lead { color: var(--color-ink-2); }
+.kivi-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); }
+.kivi-hero-stage { min-width: 0; }
+
+/* ── The run. ───────────────────────────────────────────────────────────── */
+.kivi-run {
+  position: relative;
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+}
+.run-label { color: var(--color-muted); font-size: var(--text-sm); }
+.run-head { display: grid; gap: var(--space-2xs); }
+.run-objective { color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 300; letter-spacing: -0.02em; line-height: 1.15; }
+.run-ask { max-width: 52ch; margin-top: var(--space-2xs); color: var(--color-ink-2); }
+
+.run-rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-3xs);
+  padding-bottom: var(--space-sm);
+}
+.run-rail::before,
+.run-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  content: "";
+}
+.run-rail::before { background: var(--color-rule); }
+.run-progress { background: var(--color-accent); transform-origin: left; }
+
+.run-step {
+  position: relative;
+  isolation: isolate;
+  min-height: 40px;
+  padding: 0 var(--space-2xs);
+  border-radius: var(--radius-pill);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  transition: color var(--dur-micro) var(--ease-out);
+}
+.run-step[data-done] { color: var(--color-ink-2); }
+.run-step:hover { color: var(--color-ink); }
+.run-step:active .run-step-name { color: var(--color-accent); }
+.run-step[aria-current='step'] { color: var(--color-ink); }
+.run-step:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.run-marker { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--color-paper-3); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule-2); }
+.run-step-name { position: relative; }
+
+.run-detail { min-height: 6.5rem; }
+.run-detail-title { color: var(--color-ink); font-size: var(--text-lg); font-weight: 400; }
+.run-detail-body { max-width: 56ch; margin-top: var(--space-2xs); color: var(--color-ink-2); }
+
+.run-log { display: grid; gap: var(--space-sm); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.run-log ol { display: grid; gap: var(--space-xs); }
+.run-log li { display: flex; align-items: center; gap: var(--space-sm); color: var(--color-muted); font-size: var(--text-sm); transition: color var(--dur-short) var(--ease-out); }
+.run-log li[data-state='kept'] { color: var(--color-ink-2); }
+.run-log li[data-state='now'] { color: var(--color-ink); }
+.run-log-mark {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: 2px;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.run-log li[data-state='kept'] .run-log-mark { border-color: var(--color-ink-2); background: var(--color-ink-2); }
+.run-log li[data-state='now'] .run-log-mark { border-color: var(--color-accent); background: var(--color-accent); transform: scale(1.15); }
+.run-note { color: var(--color-muted); font-size: var(--text-xs); }
+
+/* ── Sections. ──────────────────────────────────────────────────────────── */
+.kivi-section { padding-block: var(--section-gap-s); border-top: var(--rule-hair) solid var(--color-rule); }
+.kivi-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: var(--space-md) var(--gap-columns);
+  margin-bottom: var(--space-2xl);
+}
+.kivi-head h2 { max-width: 16ch; font-size: var(--text-section); overflow-wrap: break-word; min-width: 0; }
+.kivi-head p { max-width: 40ch; color: var(--color-ink-2); }
+
+.kivi-statement-line {
+  max-width: 18ch;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-statement);
+  font-variation-settings: "SHRP" 100;
+  font-weight: var(--statement-weight);
+  letter-spacing: var(--tracking-statement);
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+
+.kivi-ledger { margin-top: 0; }
+.kivi-ledger-row { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); border-bottom: var(--rule-hair) solid var(--color-rule); padding-inline: 0; }
+
+.kivi-uses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
+.kivi-uses li { display: grid; gap: var(--space-xs); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.kivi-uses h3 { font-size: var(--text-xl); font-weight: 300; letter-spacing: -0.02em; }
+.kivi-uses p { max-width: 46ch; color: var(--color-ink-2); }
+
+.kivi-close-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: start; }
+.kivi-close-copy { display: grid; justify-items: start; gap: var(--space-lg); }
+.kivi-close-copy h2 { font-size: var(--text-section); }
+.kivi-close-copy p { max-width: 46ch; color: var(--color-ink-2); }
+.kivi-focus { display: grid; gap: var(--space-md); padding-top: var(--space-xs); }
+.kivi-focus-label { color: var(--color-muted); font-size: var(--text-sm); }
+.kivi-focus ol { border-top: var(--rule-hair) solid var(--color-rule-2); }
+.kivi-focus li { padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink); }
+
+@media (max-width: 60rem) {
+  .kivi-hero-grid,
+  .kivi-close-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .kivi-head { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 40rem) {
+  .kivi-run { padding: var(--space-lg); }
+  .run-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-2xs); }
+  .kivi-ledger-row,
+  .kivi-uses { grid-template-columns: minmax(0, 1fr); }
+}

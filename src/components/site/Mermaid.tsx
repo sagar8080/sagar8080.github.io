@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 import { Expand, X } from 'lucide-react'
+import { tokenRgbString as tokenRgb, tokenValue } from '@/lib/tokens'
 
 export default function Mermaid({ chart }: { chart: string }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, '_')
@@ -19,20 +20,24 @@ export default function Mermaid({ chart }: { chart: string }) {
     ;(async () => {
       try {
         const { default: mermaid } = await import('mermaid')
+        // Mermaid parses only hex or rgb, so the tokens are resolved to rgb through a 1px canvas.
+        const [paper, paper2, paper3, ink, muted, rule, accent] = [
+          '--color-paper', '--color-paper-2', '--color-paper-3', '--color-ink', '--color-muted', '--color-rule', '--color-accent',
+        ].map(tokenRgb)
         mermaid.initialize({
           startOnLoad: false,
           theme: 'base',
           securityLevel: 'strict',
           htmlLabels: false,
-          fontFamily: 'Consolas, SFMono-Regular, monospace',
+          fontFamily: tokenValue('--font-body') || 'sans-serif',
           themeVariables: {
-            background: '#f8f4eb', primaryColor: '#f3efe7', primaryTextColor: '#302b24',
-            primaryBorderColor: '#d4cdbe', lineColor: '#817361', textColor: '#302b24',
-            edgeLabelBackground: '#f8f4eb', secondaryColor: '#f4e6dd', tertiaryColor: '#e8eadb',
-            fontSize: '13px', clusterBkg: '#f2ecdf', clusterBorder: '#d4cdbe',
-            actorBkg: '#f3efe7', actorBorder: '#a45037', actorTextColor: '#302b24',
-            signalColor: '#746b5e', signalTextColor: '#302b24',
-            noteBkgColor: '#f4e6dd', noteTextColor: '#302b24', noteBorderColor: '#b45a3c',
+            background: paper2, primaryColor: paper, primaryTextColor: ink,
+            primaryBorderColor: rule, lineColor: muted, textColor: ink,
+            edgeLabelBackground: paper2, secondaryColor: paper3, tertiaryColor: paper2,
+            fontSize: '13px', clusterBkg: paper2, clusterBorder: rule,
+            actorBkg: paper, actorBorder: accent, actorTextColor: ink,
+            signalColor: muted, signalTextColor: ink,
+            noteBkgColor: paper3, noteTextColor: ink, noteBorderColor: accent,
           },
           flowchart: { htmlLabels: false, curve: 'basis', padding: 18, nodeSpacing: 35, rankSpacing: 48, useMaxWidth: true, wrappingWidth: 190 },
           sequence: { useMaxWidth: true, actorMargin: 40, messageMargin: 30 },
@@ -48,7 +53,7 @@ export default function Mermaid({ chart }: { chart: string }) {
 
   return (
     <figure className="mermaid-block not-prose">
-      <figcaption className="diagram-toolbar"><span>Architecture / diagram</span><button type="button" disabled={!svg} onClick={() => { setLarge(false); dialog.current?.showModal() }} aria-label="Expand diagram"><Expand size={13} aria-hidden="true" /> Expand</button></figcaption>
+      <figcaption className="diagram-toolbar"><span>Diagram</span><button type="button" disabled={!svg} onClick={() => { setLarge(false); dialog.current?.showModal() }} aria-label="Expand diagram"><Expand size={13} aria-hidden="true" /> Expand</button></figcaption>
       <div className="diagram-scroll" tabIndex={0} role="region" aria-label="Architecture diagram, scroll horizontally to explore">
         {svg ? <div className="mermaid-rendered" dangerouslySetInnerHTML={{ __html: svg }} /> : error ? <div className="diagram-fallback"><p>Diagram preview unavailable. The definition is available below.</p><details><summary>View diagram source</summary><pre>{chart}</pre></details></div> : <p className="diagram-loading" role="status">Drawing the diagram…</p>}
       </div>

@@ -1,57 +1,61 @@
+import type { Metadata } from 'next'
 import { CaseStudy, CaseStudyData } from '@/components/site/CaseStudy'
 
+export const metadata: Metadata = {
+  title: 'Relay, a case study by Sagar Das',
+  description: 'How I’m designing Relay, a review and context tool for engineering teams that write code with AI tools.',
+}
+
 const data: CaseStudyData = {
-  eyebrow: 'Case study · Infrastructure',
-  title:
-    'Relay. Shared context and load-bearing safety for AI-assisted engineering teams.',
+  title: 'Relay. Code review for teams that write code with AI tools.',
   status: 'In development',
   oneLine:
-    'A coordination layer for engineering teams whose work is now half-AI, with shared context, visible verification, and review patterns that survive the velocity.',
-  tags: ['AI Engineering', 'Team Context', 'Workflow Safety'],
+    'A tool for engineering teams that write a lot of their code with AI. It keeps the context with each change and shows reviewers which checks actually ran.',
+  tags: ['AI engineering', 'Team context', 'Review'],
 
   problem:
-    'Every engineering team I\'ve watched adopt AI coding tools hits the same wall around month three. The bottleneck stops being how fast you can generate code and starts being how fast you can verify what was generated, by whom, and with what context. Decisions evaporate into side channels. Reviews lose teeth. Relay is the bet that the next interesting product surface in AI engineering isn\'t a better autocomplete. It\'s the coordination layer underneath the autocompletes.',
+    'In the teams I’ve seen adopt AI coding tools, writing code soon stops being the slow part. Checking it becomes the slow part: who wrote it, with what context, and whether anyone tested it. Decisions end up in DMs and reviews get thinner. Relay is about that review and coordination work, not about generating more code.',
 
   constraints: [
-    'Help humans and agents share working context without forcing either to write status updates.',
-    'Make verification something you can point at, not something you have to vouch for.',
-    'Respect the fact that engineering context is sensitive: code, decisions, and people\'s reasoning don\'t leak.',
-    'Sit alongside whatever AI coding tools the team already uses, not replace them.',
+    'People and agents share context without anyone writing status updates.',
+    'You can see that a check ran instead of taking someone’s word for it.',
+    'Code, decisions and discussions stay inside the team.',
+    'It works with the AI coding tools a team already uses.',
   ],
 
   overview: [
-    'A coordination product for teams whose engineering work is now half-AI: shared context that travels with the work, verification someone other than the author can inspect, and review patterns that don\'t collapse the moment the team starts moving fast.',
-    'It\'s aimed at the teams that have already crossed the "AI is making us productive" line and are looking for the second-order question: how do we keep the work defensible as it speeds up?',
+    'Each change carries its context with it: the task, the decisions made along the way, and the checks that ran. Reviewers can see what was tested without re-running everything.',
+    'It’s for teams that already move faster with AI tools and are starting to struggle to review all of it.',
   ],
 
   decisions: [
     {
-      decision: 'Verification has to be visible',
+      decision: 'Show what was tested',
       why:
-        'AI-assisted engineering generates a lot of plausible-looking work. Teams need to distinguish actual proof from plausible claims at a glance, without re-running everything themselves. Visibility of verification is the load-bearing UX bet.',
+        'AI tools produce a lot of code that looks right. Reviewers need to see quickly what was actually tested and what was only claimed. Most of the interface is built around that.',
     },
     {
-      decision: 'Context follows the work, not the tool',
+      decision: 'Keep context with the change',
       why:
-        'The more tools a team uses, the easier it is for important decisions to vanish into side channels. Relay\'s job is to keep relevant context attached to the change as it moves between tools, agents, and humans.',
+        'The more tools a team uses, the more decisions get lost in chat threads. Relay keeps the context attached to the change as it moves between tools, agents and people.',
     },
     {
-      decision: 'Safety is a product property, not a vibe',
+      decision: 'Write the review rules down',
       why:
-        'Vibes-based safety doesn\'t survive a real incident. Relay encodes review and coordination patterns explicitly, so a team\'s safety posture isn\'t whatever the loudest engineer felt comfortable with that week.',
+        'Unwritten habits fall apart during an incident. Relay stores the team’s review rules, so they don’t depend on who happens to be reviewing that week.',
     },
   ],
 
   outcome: [
-    'In active development with focused conversations open with teams running multi-tool AI engineering workflows. The product is shaped around three properties (shared context, visible verification, explicit review) whose absence is what teams eventually write a postmortem about.',
+    'In development. I’m talking with teams that use several AI coding tools at once.',
   ],
 
   current:
-    'Active development. Open to early conversations with teams whose AI-assisted engineering velocity is starting to outpace their ability to verify, review, and coordinate.',
+    'In development. If your team is producing more AI-written code than it can review, I’d like to hear from you.',
 
   links: [
     {
-      label: 'Email. Early access',
+      label: 'Email about early access',
       href: 'mailto:sagardas.work@gmail.com?subject=Relay%20early%20access',
       accent: true,
     },

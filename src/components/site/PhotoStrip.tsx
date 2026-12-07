@@ -1,15 +1,12 @@
 'use client'
 
-import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useReducedMotion } from 'framer-motion'
+import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
+import { usePrefersReducedMotion } from '@/components/motion/usePrefersReducedMotion'
 import { photos } from '@/lib/content'
 import Lightbox from '@/components/site/Lightbox'
 import { photoAssets } from '@/components/site/photo-assets'
-
-function frameNumber(index: number) {
-  return String(index + 1).padStart(2, '0')
-}
 
 export default function PhotoStrip() {
   const reelRef = useRef<HTMLDivElement>(null)
@@ -17,10 +14,12 @@ export default function PhotoStrip() {
   const resumeAt = useRef(0)
   const alignment = useRef({ pitch: 0, offset: 0 })
   const [centered, setCentered] = useState(0)
-  const [motion, setMotion] = useState<boolean | null>(null)
+  const [rolling, setRolling] = useState<boolean | null>(null)
   const [openIndex, setOpenIndex] = useState<number | null>(null)
-  const reduced = useReducedMotion()
-  const playing = motion ?? !reduced
+  const [openedFrom, setOpenedFrom] = useState<number | null>(null)
+  // Hydration-safe: the button's label and icon are built from this.
+  const reduced = usePrefersReducedMotion()
+  const playing = rolling ?? !reduced
   const lightboxOpen = openIndex !== null
 
   useEffect(() => {
@@ -124,24 +123,24 @@ export default function PhotoStrip() {
   }, [])
 
   return (
+    <LayoutGroup id="camera-roll">
     <div className="film-carousel" role="region" aria-roledescription="carousel" aria-label="Photography">
       <div className="folio-shell film-rail">
-        <button type="button" className="folio-link" onClick={() => setOpenIndex(0)}>
-          Browse all {photos.length} frames <ArrowUpRight size={16} aria-hidden="true" />
+        <button type="button" className="film-browse" onClick={() => { setOpenedFrom(null); setOpenIndex(0) }}>
+          See all {photos.length} photographs
         </button>
         <span className="film-counter" aria-hidden="true">
-          Frame <b>{frameNumber(centered)}</b> / {photos.length}
+          <b>{centered + 1}</b> of {photos.length}
         </span>
         <div className="film-controls" role="group" aria-label="Carousel controls">
           <button type="button" onClick={() => step(-1)} aria-label="Previous frame"><ArrowLeft size={17} aria-hidden="true" /></button>
-          <button type="button" onClick={() => setMotion(!playing)} aria-label={playing ? 'Pause carousel' : 'Play carousel'}>
+          <button type="button" onClick={() => setRolling(!playing)} aria-label={playing ? 'Pause carousel' : 'Play carousel'}>
             {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
           </button>
           <button type="button" onClick={() => step(1)} aria-label="Next frame"><ArrowRight size={17} aria-hidden="true" /></button>
         </div>
       </div>
       <div className="film-stage">
-        <div className="film-perforations" aria-hidden="true" />
         <div
           className="film-viewport"
           ref={reelRef}
@@ -172,9 +171,13 @@ export default function PhotoStrip() {
                         tabIndex={duplicate ? -1 : undefined}
                         aria-label={`Open photograph ${index + 1}: ${photo.caption}`}
                         onMouseDown={(event) => { if (duplicate) event.preventDefault() }}
-                        onClick={() => setOpenIndex(index)}
+                        onClick={() => { setOpenedFrom(duplicate ? null : index); setOpenIndex(index) }}
                       >
-                        <span className="film-image">
+                        <motion.span
+                          className="film-image"
+                          layoutId={duplicate ? undefined : `photo-${index}`}
+                          transition={{ type: 'spring', stiffness: 260, damping: 32 }}
+                        >
                           {/* Checked-in srcset keeps the static export responsive. */}
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
@@ -183,17 +186,13 @@ export default function PhotoStrip() {
                             height={asset?.height}
                             loading="lazy"
                             decoding="async"
-                            sizes="(max-width: 620px) min(calc(70vw - 26px), 320px), 300px"
+                            sizes="(max-width: 620px) 62vw, 260px"
                             srcSet={asset?.srcSet}
                             src={photo.preview}
                             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
                           />
-                        </span>
-                        <span className="film-caption" aria-hidden="true">
-                          <span className="film-number">{frameNumber(index)}</span>
-                          <span>{photo.caption}</span>
-                          <ArrowUpRight size={14} />
-                        </span>
+                        </motion.span>
+                        <span className="film-caption" aria-hidden="true">{photo.caption}</span>
                       </button>
                     </li>
                   )
@@ -202,11 +201,22 @@ export default function PhotoStrip() {
             ))}
           </div>
         </div>
-        <div className="film-perforations" aria-hidden="true" />
       </div>
-      {openIndex !== null && (
-        <Lightbox photo={photos[openIndex]} index={openIndex} total={photos.length} onClose={close} onPrev={previous} onNext={next} />
-      )}
+      <AnimatePresence>
+        {openIndex !== null && (
+          <Lightbox
+            key="lightbox"
+            photo={photos[openIndex]}
+            index={openIndex}
+            total={photos.length}
+            layoutId={openedFrom === openIndex ? `photo-${openIndex}` : undefined}
+            onClose={close}
+            onPrev={previous}
+            onNext={next}
+          />
+        )}
+      </AnimatePresence>
     </div>
+    </LayoutGroup>
   )
 }

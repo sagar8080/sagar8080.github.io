@@ -1,56 +1,61 @@
+import type { Metadata } from 'next'
 import { CaseStudy, CaseStudyData } from '@/components/site/CaseStudy'
 
+export const metadata: Metadata = {
+  title: 'Atrium, a case study by Sagar Das',
+  description: 'How I’m designing Atrium, a tool that answers questions from company documents with citations, follows document permissions, and says when it doesn’t know.',
+}
+
 const data: CaseStudyData = {
-  eyebrow: 'Case study · Product',
-  title: 'Atrium. Grounded answers from your own documents, with permissions kept honest.',
+  title: 'Atrium. Answers from your company’s documents, with sources.',
   status: 'In development',
   oneLine:
-    'A knowledge product that gives teams grounded answers from their own documents, with citations, access boundaries, and honest refusal when the source material won\'t support an answer.',
-  tags: ['Enterprise Knowledge', 'Citations', 'Access-Aware AI'],
+    'A tool that answers questions from a team’s own documents, links each answer to the passage it came from, only uses documents the person is allowed to read, and says so when it can’t find an answer.',
+  tags: ['Enterprise knowledge', 'Citations', 'Access control'],
 
   problem:
-    'Every enterprise has the same problem in a different costume: critical decisions live inside scattered documents, and the tools meant to find them either hallucinate confidently or return the same keyword soup in a friendlier wrapper. Atrium starts from the opposite premise: that an answer the team can\'t verify is worse than no answer at all.',
+    'Most companies keep what they know in documents scattered across drives, wikis and inboxes. Search either gives you a list of keyword matches or an AI answer you can’t check. I think an answer you can’t check is worse than no answer, so Atrium is built around sources.',
 
   constraints: [
-    'Citations had to be inspectable, not decorative: a click should land on the actual source paragraph.',
-    'Permission boundaries had to be respected at the answer layer, not just the search index. If you can\'t see a doc, the answer can\'t silently use it.',
-    'When the available material doesn\'t support an answer, the product had to say so plainly. Refusal had to be a feature.',
-    'The first useful answer had to land in minutes, not after a six-month rollout.',
+    'Every citation opens the paragraph it came from.',
+    'Permissions apply to answers as well as search results. If you can’t open a document, it can’t be used in your answer.',
+    'If the documents don’t answer the question, Atrium says so.',
+    'A team should get a useful answer within minutes of connecting its documents.',
   ],
 
   overview: [
-    'A knowledge product that lets teams connect the documents they already have, wherever those live, and ask questions of them with citations attached and access boundaries respected. When there isn\'t enough material to ground an answer, Atrium says so instead of guessing.',
-    'It\'s shaped for the teams that can\'t accept a confident-sounding wrong answer: legal, finance, security, customer success, and the small group of leaders who depend on those teams to be right.',
+    'Teams connect the documents they already have and ask questions. Each answer comes with citations and only uses what the reader can access. If there isn’t enough in the documents, Atrium says it doesn’t know instead of guessing.',
+    'It’s for teams where a wrong answer is expensive: legal, finance, security and customer success.',
   ],
 
   decisions: [
     {
-      decision: 'Refusal is a feature, not a fallback',
+      decision: 'Let it say “I don’t know”',
       why:
-        'A confident wrong answer destroys more trust than ten "I don\'t know"s. Refusal is the design choice that makes the product credible when it does answer, and the choice that most generic AI search tools won\'t make.',
+        'People stop trusting a tool after one confident wrong answer. Declining when the sources are thin is what makes the rest of its answers usable.',
     },
     {
-      decision: 'Permissions are part of the experience',
+      decision: 'Check permissions while answering',
       why:
-        'Enterprise knowledge products that punt on access boundaries get pulled out by security in week three. Atrium treats access as a first-class input to every answer, not a bolt-on filter applied after.',
+        'Security teams shut down search tools that ignore document permissions. Atrium checks access while it builds each answer, instead of filtering the results afterwards.',
     },
     {
-      decision: 'Every answer points to its evidence',
+      decision: 'Link every claim to its source',
       why:
-        'Verifiability is the only durable form of trust in AI search. Atrium is built so users can land on the exact passage that supports any claim, which is also the only honest way to evaluate the product.',
+        'People only trust answers they can check. Linking each claim to the exact passage also gives the team an easy way to judge whether Atrium is any good.',
     },
   ],
 
   outcome: [
-    'In active development with design-partner conversations underway. The shape is settled around three properties (grounded, refused, and permission-aware) that, taken together, separate it from generic AI search.',
+    'In development. I’m in early conversations with teams about being design partners.',
   ],
 
   current:
-    'Active development. Open to design-partner conversations with teams whose document corpus and access boundaries don\'t fit generic AI search tools.',
+    'In development. If your team’s documents or permissions don’t work well with general AI search tools and you’d like to be a design partner, email me.',
 
   links: [
     {
-      label: 'Email. Design-partner conversations',
+      label: 'Email about becoming a design partner',
       href: 'mailto:sagardas.work@gmail.com?subject=Atrium%20design%20partner',
       accent: true,
     },

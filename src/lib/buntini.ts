@@ -6,5 +6,14 @@ export const buntini = {
   downloadUrl: 'https://github.com/sagar8080/buntini/releases/latest/download/Buntini-macOS-arm64.dmg',
   releasesUrl: 'https://github.com/sagar8080/buntini/releases',
   privacyUrl: 'https://github.com/sagar8080/buntini/blob/main/PRIVACY.md',
-  requirements: 'Apple silicon · macOS 13 or later',
+  requirements: 'Apple silicon, macOS 13 or later',
 }
+
+// The cat on the home page card: Buntini's own character, in its own colours.
+export const buntiniHomeLook = {
+  coat: 'white',
+  eyes: 'green',
+  accessory: 'bow',
+  motion: 'calm',
+  accent: '#cf5639',
+} as const

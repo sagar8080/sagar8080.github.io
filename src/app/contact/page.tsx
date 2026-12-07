@@ -1,80 +1,66 @@
-import { PageHeader, Eyebrow, Section } from '@/components/site/Atoms'
+import type { Metadata } from 'next'
+import { PageHeader } from '@/components/site/Atoms'
 import { contactLinks } from '@/lib/content'
+import './contact.css'
+
+export const metadata: Metadata = {
+  title: 'Contact Sagar Das',
+  description: 'Email, LinkedIn and GitHub for Sagar Das, and the kinds of data and AI work he can usually help with.',
+}
 
 const helpfulAreas = [
-  'Data platform builds: ingestion, lakehouse, semantics, governance',
-  'Agentic AI workflows: retrieval, evaluation, agent memory, contracts',
-  'Migration work: moving legacy data stacks toward GCP, AWS, or Iceberg',
-  'Reviews and architecture conversations: short engagements with written notes',
+  'Building data platforms: ingestion, lakehouses, semantic layers and governance',
+  'AI agent systems: retrieval, evaluation, memory and tool contracts',
+  'Moving older data stacks to GCP, AWS or Iceberg',
+  'Short architecture reviews, with written notes afterwards',
 ]
 
 export default function ContactPage() {
   return (
     <div className="theme-page theme-contact">
-      <div className="theme-content space-y-14">
-      <PageHeader
-        engraving="contact"
-        eyebrow="Contact"
-        title={<>Always happy to<br /><em>hear from you.</em></>}
-        lede="Consulting, full-time roles, collaborations, or just a friendly chat about a problem you're thinking through. Email tends to be the easiest way to start; I try to reply within a working day."
-      />
+      <div className="theme-content contact-page">
+        <PageHeader
+          title="Contact"
+          lede="I’m open to full-time roles, consulting and collaborations, or just talking through a problem. Email is the best way to reach me, and I try to reply within a working day."
+        />
 
-      <Section>
-        <Eyebrow label="Channels" />
-        <ul className="contact-channels">
-          {contactLinks.map((link) => (
-            <li key={link.id}>
-              <a
-                href={link.href}
-                target={link.id === 'email' ? undefined : '_blank'}
-                rel={link.id === 'email' ? undefined : 'noopener noreferrer'}
-                className="contact-channel group"
-              >
-                <p className="font-mono text-[10.5px] uppercase tracking-eyebrow text-zinc-500">
-                  {link.label}
-                </p>
-                <p className="contact-address">
-                  {link.display}
-                </p>
-                <span className="text-[12px] text-zinc-500 transition-colors group-hover:text-accent">
-                  {link.id === 'email' ? 'Compose →' : 'Open ↗'}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Section>
+        <section aria-labelledby="channels">
+          <h2 id="channels" className="visually-hidden">Ways to reach me</h2>
+          <ul className="contact-channels">
+            {contactLinks.map((link) => (
+              <li key={link.id}>
+                <a
+                  href={link.href}
+                  target={link.id === 'email' ? undefined : '_blank'}
+                  rel={link.id === 'email' ? undefined : 'noopener noreferrer'}
+                  className="contact-channel"
+                >
+                  <span className="contact-label">{link.label}</span>
+                  <span className="contact-address">{link.display}</span>
+                  {link.id !== 'email' && <span className="visually-hidden"> (opens in a new tab)</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <Section>
-        <Eyebrow label="Where I can usually help" />
-        <ul className="space-y-2.5">
-          {helpfulAreas.map((item) => (
-            <li
-              key={item}
-              className="flex gap-3 text-[14.5px] leading-[1.7] text-zinc-300 md:text-[15px]"
-            >
-              <span
-                aria-hidden
-                className="mt-2.5 inline-block h-1 w-1 shrink-0 rounded-full bg-accent"
-              />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-5 text-[13.5px] leading-[1.7] text-zinc-500 md:text-[14px]">
-          Open to other directions too. If your problem doesn&apos;t quite fit the list
-          above, please still reach out. At worst, I can probably point you toward
-          someone better suited.
-        </p>
-      </Section>
-
-      <div className="contact-note p-7 md:p-9">
-        <p className="font-display text-[18px] leading-[1.5] text-zinc-200 md:text-[20px]">
-          A couple of lines about what you&apos;re working on and what would be helpful
-          is plenty to start. We can take it from there at whatever pace works for
-          you.
-        </p>
-      </div>
+        <section className="contact-help" aria-labelledby="help">
+          <h2 id="help">What I can help with</h2>
+          <div>
+            <ul className="contact-areas">
+              {helpfulAreas.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="contact-aside">
+              If your problem isn’t on the list, write anyway. If I can’t help, I may know
+              someone who can.
+            </p>
+            <p className="contact-close">
+              A couple of lines about what you’re working on is enough to start.
+            </p>
+          </div>
+        </section>
       </div>
     </div>
   )

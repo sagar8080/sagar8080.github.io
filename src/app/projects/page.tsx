@@ -1,6 +1,9 @@
 import Link from 'next/link'
-import { PageHeader, Eyebrow, Tag, StatusPill, Section } from '@/components/site/Atoms'
+import SplitText from '@/components/motion/SplitText'
+import Reveal from '@/components/motion/Reveal'
+import { PageHeader, Tag, StatusPill } from '@/components/site/Atoms'
 import { projects as otherProjects } from '@/lib/content'
+import './projects.css'
 
 type FeaturedProject = {
   slug: string
@@ -11,6 +14,7 @@ type FeaturedProject = {
   tags: string[]
   productHref?: string
   githubHref?: string
+  githubLabel?: string
 }
 
 // Headline systems. Each has a full case-study page.
@@ -19,10 +23,10 @@ const featured: FeaturedProject[] = [
     slug: 'kivi',
     title: 'Kivi',
     status: 'in-development',
-    statusLabel: 'In development · macOS first',
+    statusLabel: 'In development, macOS first',
     oneLine:
-      'A local-first workbench for delegated data, AI, and ML work, built around persistent objectives, bounded execution, and evidence.',
-    tags: ['Data, AI & ML', 'Delegated Work', 'Local-first'],
+      'A Mac app for handing data and ML tasks to an agent. Each task keeps its goal, its limits and a log of what ran.',
+    tags: ['Data, AI and ML', 'Delegated work', 'Local-first'],
     productHref: '/products/kivi',
   },
   {
@@ -30,19 +34,20 @@ const featured: FeaturedProject[] = [
     title: 'Buntini',
     status: 'shipped',
     statusLabel: 'Available for macOS',
-    oneLine: 'A private desktop companion for your Mac. A customizable cat, everyday assistance, and the AI you choose.',
+    oneLine: 'A desktop cat for the Mac that helps with small everyday tasks, using the AI model you choose.',
     tags: ['macOS', 'Personal AI', 'Local-first'],
     productHref: '/products/buntini',
     githubHref: 'https://github.com/sagar8080/buntini',
+    githubLabel: 'Source on GitHub',
   },
   {
     slug: 'atrium',
     title: 'Atrium',
     status: 'in-development',
-    statusLabel: 'In development · Phase 2',
+    statusLabel: 'In development, phase 2',
     oneLine:
-      'Enterprise knowledge product for teams that need cited answers from company documents, access-aware experiences, and honest refusal when the corpus is not enough.',
-    tags: ['Enterprise Knowledge', 'Citations', 'Access-Aware AI'],
+      'Answers questions from company documents, cites its sources, follows document permissions, and says when it doesn’t know.',
+    tags: ['Enterprise knowledge', 'Citations', 'Access control'],
   },
   {
     slug: 'relay',
@@ -50,9 +55,10 @@ const featured: FeaturedProject[] = [
     status: 'in-development',
     statusLabel: 'In development',
     oneLine:
-      'Coordination product for AI-assisted engineering teams that need shared context, clearer verification, and safer workflows across tools.',
-    tags: ['AI Engineering', 'Team Context', 'Workflow Safety'],
+      'Helps engineering teams review AI-written code by keeping the context and test results with each change.',
+    tags: ['AI engineering', 'Team context', 'Review'],
     githubHref: 'https://github.com/sagar8080',
+    githubLabel: 'GitHub profile',
   },
 ]
 
@@ -60,122 +66,94 @@ const featured: FeaturedProject[] = [
 const featuredIds = new Set(['semantic-search'])
 const others = otherProjects.filter((p) => !featuredIds.has(p.id))
 
+function sourceLabel(href: string) {
+  return href.includes('kaggle.com') ? 'Notebook on Kaggle' : 'Source on GitHub'
+}
+
 export default function ProjectsIndexPage() {
   return (
     <div className="theme-page theme-work">
-      <div className="theme-content space-y-20">
-      <PageHeader
-        engraving="work"
-        eyebrow="Work"
-        title={<>Case studies &amp;<br /><em>other work.</em></>}
-        lede="Headline systems get a public product summary: problem, requirements, product choices, and outcome. The summaries stay product-level by design."
-      />
+      <div className="theme-content work-index">
+        <PageHeader
+          title="Projects"
+          lede="Four things I’m building, each with a write-up on what it is and why I made the choices I did. Older projects are further down, with links to the code."
+        />
 
-      <Section>
-        <Eyebrow label="Case studies" />
-        <ul className="work-featured">
-          {featured.map((p, index) => (
-            <li key={p.slug}>
-              <div className={`work-project work-project-${p.slug} group`}>
-              <Link
-                href={`/projects/${p.slug}`}
-                className="work-project-link"
-              >
-                <span className="work-project-number" aria-hidden>{String(index + 1).padStart(2, '0')}</span>
-                <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-start">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <h2 className="font-display text-[22px] font-semibold text-terracotta transition-colors group-hover:text-terracotta-2 md:text-[26px]">
-                        {p.title}
-                      </h2>
-                      <StatusPill kind={p.status}>{p.statusLabel}</StatusPill>
-                    </div>
-                    <p className="mt-3 max-w-2xl text-[14px] leading-[1.7] text-zinc-400 md:text-[15px]">
-                      {p.oneLine}
-                    </p>
-                    <ul className="mt-5 flex flex-wrap gap-1.5">
-                      {p.tags.map((t) => (
-                        <li key={t}>
-                          <Tag>{t}</Tag>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="flex flex-col items-start gap-2 text-[12.5px] text-zinc-500 md:items-end">
-                    <span className="font-mono uppercase tracking-eyebrow text-zinc-600">
-                      Read case study
-                    </span>
-                    <span className="text-[15px] text-zinc-300 transition-colors group-hover:text-accent">
-                      →
-                    </span>
-                    <div className="mt-1 flex flex-wrap items-center gap-2">
-                      {p.productHref && (
-                        <span className="rounded-md border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-eyebrow text-accent">
-                          Product page
-                        </span>
-                      )}
-                      {p.githubHref && (
-                        <span className="rounded-md border border-hairline bg-surface-2 px-2 py-0.5 font-mono text-[10px] uppercase tracking-eyebrow text-zinc-400">
-                          GitHub
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </Link>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section>
-        <Eyebrow label="Other work" />
-        <p className="max-w-2xl text-[14px] leading-[1.7] text-zinc-400 md:text-[14.5px]">
-          Earlier and adjacent projects. Shipped, archived, or experimental. Each
-          links to source. Same patterns recur under NDA elsewhere.
-        </p>
-
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {others.map((p) => (
-            <li key={p.id}>
-              <div className="surface work-other group h-full overflow-hidden">
-              <a
-                href={p.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-full flex-col gap-3 p-6"
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-3">
-                  <h3 className="font-display text-[16px] font-semibold text-terracotta md:text-[17px]">
-                    {p.title}
+        <section className="work-group" aria-labelledby="case-studies">
+          <SplitText id="case-studies">Case studies</SplitText>
+          <Reveal as="ul" className="work-featured" stagger amount={0.1}>
+            {featured.map((p) => (
+              <li key={p.slug} className={`work-project work-project-${p.slug}`} data-reveal-item>
+                <div>
+                  <h3>
+                    <Link href={`/projects/${p.slug}`}>{p.title}</Link>
                   </h3>
-                  <span className="font-mono text-[10px] uppercase tracking-eyebrow text-zinc-600">
-                    {p.categoryLabel}
-                  </span>
-                </div>
-                <p className="text-[13px] leading-[1.65] text-zinc-400">
-                  {p.description}
-                </p>
-                <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
-                  <ul className="flex flex-wrap gap-1.5">
-                    {p.technologies.slice(0, 4).map((t) => (
+                  <p className="work-project-summary">{p.oneLine}</p>
+                  <ul className="work-project-tags" aria-label="Topics">
+                    {p.tags.map((t) => (
                       <li key={t}>
                         <Tag>{t}</Tag>
                       </li>
                     ))}
                   </ul>
-                  <span className="ml-auto text-[12px] text-zinc-500 transition-colors group-hover:text-white">
-                    Source ↗
-                  </span>
                 </div>
-              </a>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
+
+                <div className="work-project-side">
+                  <StatusPill kind={p.status}>{p.statusLabel}</StatusPill>
+                  <ul>
+                    <li>
+                      <Link href={`/projects/${p.slug}`} className="btn--text-inline">
+                        Read the case study<span className="visually-hidden"> on {p.title}</span>
+                      </Link>
+                    </li>
+                    {p.productHref && (
+                      <li>
+                        <Link href={p.productHref} className="btn--text-inline">
+                          Product page<span className="visually-hidden"> for {p.title}</span>
+                        </Link>
+                      </li>
+                    )}
+                    {p.githubHref && (
+                      <li>
+                        <a href={p.githubHref} target="_blank" rel="noopener noreferrer" className="btn--text-inline">
+                          {p.githubLabel ?? 'GitHub'}
+                          <span className="visually-hidden"> (opens in a new tab)</span>
+                        </a>
+                      </li>
+                    )}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </Reveal>
+        </section>
+
+        <section className="work-group" aria-labelledby="other-work">
+          <SplitText id="other-work">Other work</SplitText>
+          <p className="work-group-lede">
+            Older projects and experiments. Work I did for employers is under NDA, so it isn’t
+            here.
+          </p>
+
+          <Reveal as="ul" className="work-others" stagger amount={0.1}>
+            {others.map((p) => (
+              <li key={p.id} className="work-other" data-reveal-item>
+                <a href={p.github} target="_blank" rel="noopener noreferrer">
+                  <span className="work-other-kind">{p.categoryLabel}</span>
+                  <h3>{p.title}</h3>
+                  <p>{p.description}</p>
+                  <span className="work-other-foot">
+                    <span className="work-other-tech">{p.technologies.slice(0, 4).join(', ')}</span>
+                    <span className="work-other-source">
+                      {sourceLabel(p.github)}
+                      <span className="visually-hidden"> (opens in a new tab)</span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </Reveal>
+        </section>
       </div>
     </div>
   )

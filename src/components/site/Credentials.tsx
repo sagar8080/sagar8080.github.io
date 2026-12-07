@@ -1,12 +1,14 @@
 import Image from 'next/image'
-import { ArrowUpRight } from 'lucide-react'
 import { credentials } from '@/lib/credentials'
 import './credentials.css'
+
+const issuers = Array.from(new Set(credentials.map((credential) => credential.issuer)))
+const issuerList = `${issuers.slice(0, -1).join(', ')} and ${issuers[issuers.length - 1]}`
 
 export default function Credentials({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`credentials ${compact ? 'credentials-compact' : ''}`}>
-      {compact && <h2 className="folio-label credentials-label">Credentials</h2>}
+      {compact && <h3 className="credentials-title">Credentials from {issuerList}</h3>}
       <ul className="credential-list">
         {credentials.map((credential) => {
           const { hostname } = new URL(credential.href)
@@ -22,9 +24,9 @@ export default function Credentials({ compact = false }: { compact?: boolean }) 
                 <div className="credential-content">
                   <p className="credential-issuer">{credential.level}</p>
                   <h3>{credential.title}</h3>
-                  {!compact && <p className="credential-dates">Issued {credential.issued}{credential.expires && ` · Valid through ${credential.expires}`}</p>}
-                  {!compact && <p className="credential-skills">{credential.skills.join(' · ')}</p>}
-                  <span className="credential-verify">{linkLabel} <ArrowUpRight size={13} aria-hidden="true" /></span>
+                  {!compact && <p className="credential-dates">Issued {credential.issued}{credential.expires && `, valid through ${credential.expires}`}</p>}
+                  {!compact && <p className="credential-skills">{credential.skills.join(', ')}</p>}
+                  <span className="credential-verify">{linkLabel}</span>
                 </div>
               </a>
             </li>

@@ -10,7 +10,7 @@ export function PullQuote({ children, attribution }: { children: ReactNode; attr
     <aside className="pullquote">
       {children}
       {attribution && (
-        <footer className="mt-3 font-sans text-[12.5px] not-italic text-zinc-500">
+        <footer className="mt-3 font-sans text-sm not-italic text-ink-3">
           {attribution}
         </footer>
       )}
@@ -35,7 +35,7 @@ export function Stat({
     <div className="stat-block">
       <span className="stat-value">{value}</span>
       <span className="stat-label">{label}</span>
-      {caption && <span className="text-[12px] text-zinc-500">{caption}</span>}
+      {caption && <span className="text-sm text-ink-3">{caption}</span>}
     </div>
   )
 }
@@ -55,17 +55,17 @@ export function Figure({
 }) {
   return (
     <figure className="my-9 space-y-3">
-      <div className="surface-raised overflow-hidden p-1.5">
+      <div className="surface-raised overflow-hidden p-2">
         <Image
           src={src}
           alt={alt}
           width={width}
           height={height}
-          className="rounded-md"
+          className="print-photo"
         />
       </div>
       {caption && (
-        <figcaption className="font-mono text-[10.5px] uppercase tracking-eyebrow text-zinc-500">
+        <figcaption className="text-sm text-ink-3">
           {caption}
         </figcaption>
       )}
@@ -73,12 +73,14 @@ export function Figure({
   )
 }
 
-export function Aside({ glyph = '·', children }: { glyph?: string; children: ReactNode }) {
+export function Aside({ glyph, children }: { glyph?: string; children: ReactNode }) {
   return (
     <div className="aside-block">
-      <span className="aside-glyph" aria-hidden>
-        {glyph}
-      </span>
+      {glyph && (
+        <span className="aside-glyph" aria-hidden>
+          {glyph}
+        </span>
+      )}
       <p className="aside-body">{children}</p>
     </div>
   )

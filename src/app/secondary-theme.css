@@ -1,264 +1,52 @@
-/* Shared page frame and the accents for individual projects. */
+/* Hallmark · shared frame for the interior pages · genre: modern-minimal · theme: Vantage (by the site's lock) · redesign: full · v2.0.0 */
+/* The page frame every interior page sits in. Page-specific rules live beside each page. */
 .theme-page {
-  max-width: 1680px;
+  position: relative;
+  max-width: var(--container);
   margin-inline: auto;
-  padding: clamp(48px, 6.2vw, 104px) var(--folio-gutter) clamp(72px, 8vw, 136px);
-  color: var(--folio-ink);
+  padding: var(--space-3xl) var(--gutter) var(--section-gap);
+  background: var(--color-paper);
+  color: var(--color-ink-2);
 }
 
-.theme-content {
-  max-width: 1260px;
-  margin-inline: auto;
-}
+.theme-content { max-width: var(--container); margin-inline: auto; }
 
-:is(.theme-work, .theme-writing, .theme-resume, .theme-contact) > .theme-content { max-width: none; }
-
+/* One head voice: Geologica light, one weight and one colour. */
 .theme-page h1 {
   max-width: 18ch;
-  color: var(--folio-ink);
-  font-size: clamp(47px, 7.9vw, 124px);
-  font-weight: 800;
-  letter-spacing: -.062em;
-  line-height: .96;
-  text-wrap: balance;
-  word-spacing: .035em;
+  color: var(--color-ink);
+  font-size: var(--text-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.04;
 }
 
-.theme-page h1 em { color: var(--folio-red); font-style: normal; }
-.theme-page h1.text-terracotta { color: var(--folio-ink); }
+.theme-page h1 em,
+.theme-page .section-title em { color: inherit; font-style: normal; }
+.theme-page h1.text-terracotta,
+.theme-page .text-terracotta:is(h1, h2) { color: var(--color-ink); }
+
+.theme-page h2 { color: var(--color-ink); }
 
 .folio-page-heading {
   position: relative;
-  isolation: isolate;
-  padding-bottom: clamp(30px, 4.3vw, 68px);
-  border-bottom: 1px solid var(--folio-rule);
+  padding-bottom: var(--space-2xl);
+  border-bottom: var(--rule-head) solid var(--color-ink);
 }
 
-.folio-page-heading > .eyebrow { margin-top: 0; }
+.folio-page-heading > * + * { margin-top: var(--space-lg); }
 
-.theme-page .section-title {
-  color: var(--folio-ink);
-  font-size: clamp(34px, 4.6vw, 74px);
-  letter-spacing: -.063em;
-  font-weight: 800;
-  line-height: 1;
+.theme-page .section-title { color: var(--color-ink); font-size: var(--text-section); }
+.theme-page .section-lede { max-width: 60ch; color: var(--color-ink-2); }
+
+.theme-page :is(.text-zinc-500, .text-zinc-600, .text-zinc-700, .text-ink-3) { color: var(--color-muted); }
+.theme-page :is(.text-zinc-100, .text-white) { color: var(--color-ink); }
+.theme-page .text-terracotta { color: var(--color-accent); }
+.theme-page section[id] { scroll-margin-top: calc(var(--nav-height) + var(--space-xl)); }
+
+@media (max-width: 40rem) {
+  .theme-page { padding-top: var(--space-2xl); }
 }
 
-.theme-page .section-title em { color: var(--folio-red); font-style: normal; }
-
-.theme-page .section-lede { max-width: 650px; color: var(--folio-muted); font-size: 16px; line-height: 1.8; }
-.theme-page .eyebrow { color: var(--terracotta-2); font-size: 10px; }
-.theme-page .eyebrow-rule { background: var(--folio-red); }
-.theme-page :is(.text-zinc-500, .text-zinc-600, .text-zinc-700, .text-ink-3) { color: var(--folio-muted); }
-.theme-page :is(.text-zinc-100, .text-white) { color: var(--folio-ink); }
-.theme-page .text-terracotta { color: var(--folio-red); }
-.theme-page :is(.surface, .surface-raised, .panel-product) { border: 1px solid var(--folio-rule); border-radius: 4px; box-shadow: none; background: var(--paper-2); }
-.theme-page .surface:hover { border-color: var(--terracotta-2); }
-.theme-page .chip { border-color: var(--line-2); background: var(--paper-3); color: var(--folio-muted); border-radius: 3px; }
-.theme-page .btn { border-radius: 4px; }
-.theme-page .btn--primary { background: var(--folio-ink); color: var(--folio-paper); }
-.theme-page .btn--primary:hover { background: var(--folio-red); }
-.theme-page .btn--ghost { border-color: #c6bcaa; color: var(--folio-ink); background: transparent; }
-.theme-page .btn--ghost:hover { background: #eee1c8; }
-.theme-page section[id] { scroll-margin-top: 120px; }
-.theme-writing .writing-content > section > ul > li > a.group { transition: color .2s, background .2s; }
-.theme-writing .writing-content > section > ul > li > a.group:hover { background: #eee1c84d; }
-.theme-writing h2.text-terracotta { color: var(--folio-ink); letter-spacing: -.025em; }
-.theme-writing a:hover h2 { color: var(--folio-red); }
-.theme-writing .writing-notify { background: #ead9c7; border: 0; border-radius: 4px; }
-.theme-resume .folio-page-heading h1 { max-width: none; text-wrap: wrap; }
-.resume-lede { color: var(--folio-muted); font-size: clamp(16px, 1.4vw, 17px); line-height: 1.65; }
-
-.resume-nav,
-.resume-entry-meta {
-  color: var(--folio-muted);
-  font: 500 11px/1.55 var(--font-mono), monospace;
-  letter-spacing: .035em;
-}
-
-.resume-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 20px;
-  border-bottom: 1px solid var(--folio-rule);
-  padding-bottom: 16px;
-  text-transform: uppercase;
-}
-
-.resume-nav a { color: var(--folio-ink); }
-.resume-nav a:hover { color: var(--folio-red); }
-.resume-experience { border-top: 1px solid var(--folio-rule); padding-block: clamp(22px, 3vw, 34px); }
-
-.resume-entry-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 5px 22px;
-}
-
-.resume-entry-header > * { min-width: 0; overflow-wrap: anywhere; }
-.resume-entry-title { font-size: clamp(20px, 1.8vw, 25px); font-weight: 800; line-height: 1.2; letter-spacing: -.035em; }
-.resume-employer { color: var(--folio-muted); font-size: .69em; font-weight: 650; letter-spacing: 0; }
-.resume-entry-meta > span { color: var(--terracotta-2); }
-.resume-entry-summary { margin-top: 9px; font-size: 15px; line-height: 1.55; }
-
-.resume-metrics {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px clamp(20px, 3vw, 46px);
-  margin-top: 16px;
-  border-block: 1px solid var(--folio-rule);
-  background: var(--folio-grain), var(--paper-3);
-  background-blend-mode: soft-light, normal;
-  padding: 12px clamp(12px, 2vw, 24px);
-  color: var(--folio-muted);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.resume-metrics > li { min-width: 0; overflow-wrap: anywhere; }
-.resume-metric-value {
-  margin-inline-end: 3px;
-  color: var(--terracotta-2);
-  font: 800 clamp(25px, 2.3vw, 31px)/1.15 var(--font-display), sans-serif;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -.045em;
-}
-
-.resume-details {
-  margin-top: 13px;
-  padding-inline-start: 1.1em;
-  color: var(--folio-muted);
-  font-size: 14px;
-  line-height: 1.65;
-  list-style: disc;
-  overflow-wrap: anywhere;
-}
-
-.resume-details li + li { margin-top: .35em; }
-.resume-details li::marker { color: var(--folio-red); }
-.resume-technologies { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-
-.resume-education-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 435px), 1fr));
-  gap: 16px;
-}
-
-.resume-education {
-  min-width: 0;
-  padding: clamp(18px, 2.3vw, 30px);
-  border-top: 2px solid var(--terracotta-2);
-  border-radius: 3px;
-  background: var(--paper-3);
-}
-
-.resume-education .resume-entry-title { font-size: clamp(18px, 1.6vw, 22px); }
-.product-hero { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); min-height: 540px; }
-.theme-page :is(.product-hero, .bun-hero).engraving-scene-page { overflow: visible; }
-.theme-page .engraving-scene-page > .product-etching {
-  --engraving-density: .47;
-  inset: -2% 46% auto auto;
-  width: min(54%, 800px);
-}
-.theme-kivi .product-hero h1 { font-size: clamp(48px, 5.25vw, 87px); }
-.theme-kivi .product-hero h1 em { display: block; }
-.theme-kivi .product-hero .bg-surface-1 { background: var(--paper-3); }
-.theme-kivi .product-hero .rounded-xl { border-radius: 4px; }
-.theme-kivi .panel-product.launch-panel { border: 9px solid var(--folio-cobalt); border-radius: 0; box-shadow: 8px 8px 0 #19368a24; }
-.theme-kivi .panel-product > div:first-child { background: #e9edfa; }
-.theme-kivi .launch-panel > div:first-child { background: var(--folio-cobalt); color: white; }
-.theme-kivi .launch-panel > div:first-child .text-ink-3 { color: #ecf1ff; }
-.theme-kivi .panel-product .bg-paper-2 { background: #f4f0e6; }
-.theme-kivi .panel-product .bg-paper-3 { background: #e9edfa; }
-.theme-kivi > figure { background: var(--folio-grain), var(--paper-3); background-blend-mode: soft-light, normal; padding: 72px 36px; }
-.theme-kivi > figure blockquote.text-terracotta { color: var(--folio-ink); font-family: var(--font-editorial), Georgia, serif; font-weight: 400; font-style: italic; font-size: clamp(32px, 4vw, 54px); }
-.theme-kivi > figure span[aria-hidden] { background: var(--folio-red); }
-.theme-kivi #use-cases h3 { color: var(--folio-ink); }
-.theme-kivi .product-cta { background: var(--folio-grain), var(--terracotta-3); background-blend-mode: soft-light, normal; border-color: var(--folio-rule); }
-.theme-kivi .product-cta .bg-paper-3 { background: #f5f2ea99; border-radius: 4px; }
-.article-content { max-width: 920px; margin-inline: auto; }
-.theme-article h1 { font-size: clamp(36px, 4.5vw, 62px); }
-.theme-article .article-body > header { border-bottom: 1px solid var(--folio-rule); padding-bottom: 36px; }
-.theme-article .prose-host { max-width: 76ch; margin-inline: auto; }
-.theme-article .prose-host h2 { color: var(--folio-ink); }
-.theme-article .article-body > aside { background: #eee1c8; border-color: var(--folio-rule); border-radius: 4px; }
-@media (max-width: 1100px) {
-  .product-hero { grid-template-columns: 1fr; min-height: auto; }
-  .theme-kivi .engraving-scene-page > .product-etching { inset-inline-end: 0; }
-  .theme-kivi .product-hero h1 { max-width: 740px; font-size: clamp(48px, 7.2vw, 78px); }
-  .theme-kivi .launch-panel { max-width: 720px; }
-}
-@media (max-width: 760px) {
-  .theme-page .engraving-scene-page > .product-etching { --engraving-density: .32; inset-inline-end: 0; width: 82%; }
-  .theme-page h1, .theme-kivi .product-hero h1 { font-size: clamp(38px, 10vw, 66px); }
-  .theme-kivi .panel-product.launch-panel { border-width: 5px; }
-  .theme-kivi .launch-panel > div:first-child { padding-inline: 12px; }
-  .theme-kivi .launch-panel > div:first-child > span:last-child { font-size: 8px; }
-  .theme-kivi .launch-panel .p-6 { padding: 16px; }
-  .theme-kivi .launch-panel .text-\[24px\] { font-size: 20px; }
-  .theme-kivi .launch-panel .text-\[22px\] { font-size: 18px; }
-  .theme-kivi .launch-panel .px-4 { padding-inline: 9px; }
-  .product-flow > div { flex-direction: column; padding-inline: 2px; font-size: 8px; letter-spacing: 0; }
-  .theme-kivi > figure { padding: 48px 24px; }
-  .theme-kivi .product-cta { padding: 28px 20px; }
-}
-
-/* Work index and the case studies use the same editorial page scaffold. */
-.work-featured { border-top: 1px solid var(--folio-rule); }
-.work-project { border-bottom: 1px solid var(--folio-rule); }
-.work-project-link { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 28px; padding: 38px 0; transition: background .2s; }
-.work-project-link:hover { background: #eee1c84d; }
-.work-project-number { display: grid; place-items: center; width: 72px; height: 84px; border-radius: 3px; background: var(--folio-cobalt); color: #f7f4ec; font-size: 39px; font-weight: 800; letter-spacing: -.06em; }
-.work-project-atrium .work-project-number { background: #ead9c7; color: var(--folio-red); }
-.work-project-relay .work-project-number { background: #eee1c8; color: #805c2e; }
-.theme-work .work-project h2 { color: var(--folio-ink); font-size: clamp(28px, 3.2vw, 54px); letter-spacing: -.062em; font-weight: 800; line-height: 1; }
-.theme-work .work-project-link:hover h2 { color: var(--folio-red); }
-.theme-work .work-other h3 { color: var(--folio-ink); }
-.theme-case-study header { max-width: 1000px; padding-bottom: 40px; border-bottom: 1px solid var(--folio-rule); }
-.theme-case-study header > .scroll-engraving + div { margin-top: 0; }
-.theme-case-study h1.text-terracotta { font-size: clamp(39px, 6.3vw, 89px); text-wrap: pretty; }
-.case-project-name { display: block; margin-bottom: 8px; }
-.theme-case-study h1 em { display: block; max-width: 24ch; font-size: .58em; letter-spacing: -.045em; line-height: 1.13; }
-.theme-case-study header > p { max-width: 720px; }
-.theme-case-study .case-section { scroll-margin-top: 120px; }
-.theme-case-study aside a[aria-current='location'] { color: var(--terracotta-2); border-color: var(--folio-red); background: var(--terracotta-3); }
-.theme-case-study #outcome { background: var(--paper-3); border-inline-start: 2px solid var(--terracotta-2); padding: 28px; border-radius: 4px; }
-.theme-case-study #current { border-top: 1px solid var(--folio-rule); padding-top: 28px; }
-@media (max-width: 760px) {
-  .work-project-link { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 28px; }
-  .work-project-number { width: 52px; height: 56px; font-size: 32px; }
-  .theme-case-study #outcome { padding: 22px; }
-}
-.work-project-buntini .work-project-number { background: var(--folio-gold); color: #592b20; }
-
-.theme-download .btn { min-height: 44px; }
-
-.contact-channels { border-top: 1px solid var(--folio-rule); }
-
-.contact-channel {
-  display: grid;
-  grid-template-columns: minmax(95px, 1fr) minmax(0, 4fr) auto;
-  align-items: center;
-  gap: 14px;
-  min-height: 76px;
-  padding-block: 16px;
-  border-bottom: 1px solid var(--folio-rule);
-}
-
-.contact-channel:hover .contact-address { color: var(--folio-red); }
-.contact-address { font-size: clamp(16px, 2.5vw, 38px); font-weight: 800; letter-spacing: -.048em; overflow-wrap: anywhere; }
-
-.contact-note {
-  background: var(--folio-grain), var(--folio-peach);
-  background-blend-mode: soft-light;
-}
-
-@media (max-width: 620px) {
-  .contact-channel { grid-template-columns: minmax(0, 1fr) auto; gap: 7px 12px; }
-  .contact-address { grid-column: 1; }
-  .contact-channel > span { grid-column: 2; grid-row: 1 / 3; }
-}
+/* The 404 list: the main routes as plain underlined links. */
+.not-found-links { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); font-size: var(--text-lg); }

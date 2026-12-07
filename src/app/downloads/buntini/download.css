@@ -1,0 +1,6 @@
+/* Hallmark · the Buntini download page · genre: modern-minimal · theme: Vantage (by the site's lock) · redesign: full · v2.0.0 */
+/* critique: an eyebrow over a two-tone head, icons glued to both links, 12px requirements. Now: one head, one outlined button, plain links, the requirements at body size. */
+.download-page { display: grid; gap: var(--space-xl); }
+.download-requirements { color: var(--color-ink-2); }
+.download-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-xl); }
+.download-notes { justify-self: start; font-size: var(--text-sm); }

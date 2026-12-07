@@ -1,0 +1,43 @@
+/* Hallmark · the contact page · genre: modern-minimal · theme: Vantage (by the site's lock) · redesign: full · v2.0.0 */
+/* critique: a two-tone head over an eyebrow, capitalised mono labels, "Compose" and "Open" with glued arrows, dotted bullets and a peach note box. Now: three ruled rows with the address set large, then a short list in the record's rules. */
+/* dropped: the scroll engraving, the arrows, the bullet dots, the tinted note box, "We can take it from there at whatever pace works for you." */
+
+.contact-page { display: grid; gap: var(--section-gap-s); }
+
+.contact-channels { border-top: var(--rule-head) solid var(--color-ink); }
+.contact-channel {
+  display: grid;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-xs) var(--gap-columns);
+  padding: var(--space-lg) 0;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  color: inherit;
+  text-decoration: none;
+}
+.contact-label { color: var(--color-muted); font-size: var(--text-sm); }
+.contact-address {
+  min-width: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.contact-channel:hover .contact-address { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+.contact-channel:active .contact-address { color: var(--color-accent); }
+.contact-channel:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+
+.contact-help { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); }
+.contact-help h2 { font-size: var(--text-section); }
+.contact-areas { border-top: var(--rule-head) solid var(--color-ink); }
+.contact-areas > li { padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); font-size: var(--text-lg); }
+.contact-aside { margin-top: var(--space-lg); color: var(--color-ink-2); }
+.contact-close { max-width: 34ch; margin-top: var(--space-xl); color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--display-weight); line-height: 1.3; }
+
+@media (max-width: 48rem) {
+  .contact-channel { grid-template-columns: minmax(0, 1fr); }
+  .contact-help { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+}

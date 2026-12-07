@@ -1,0 +1,35 @@
+/* Hallmark · the motion layer · genre: modern-minimal · theme: Vantage · v2.0.0 */
+/* Start states for Motion's reveals. Each applies only under html.js (set before paint), outside reduced
+   motion and outside a paused site, so the content is visible with scripting off and never waits on a script it cannot run. */
+
+.split-w { display: inline-block; overflow: clip; overflow-clip-margin: 0.12em; padding-bottom: 0.06em; margin-bottom: -0.06em; vertical-align: top; }
+.split-i { display: inline-block; will-change: transform; }
+
+.ticker { display: inline-flex; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ticker-face { display: inline-flex; }
+.ticker-cell { display: inline-block; height: 1.1em; overflow: clip; line-height: 1.1; vertical-align: top; }
+.ticker-col { display: flex; flex-direction: column; line-height: 1.1; transform: translateY(calc(var(--d) * -1.1em)); }
+.ticker-col > span { display: block; height: 1.1em; }
+.ticker-char { display: inline-block; line-height: 1.1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not([data-motion='paused']) .split:not(.split-load):not([data-split='done']) .split-i { opacity: 0; transform: translateY(110%); }
+  /* The hero's head rises at first paint, word by word, without waiting for scripts. */
+  html:not([data-motion='paused']) .split-load .split-i { animation: split-rise 0.95s var(--ease-out) both; animation-delay: calc(120ms + var(--i, 0) * 60ms); }
+  html:not([data-motion='paused']) .rise-load { animation: rise 0.9s var(--ease-out) 0.5s both; }
+  html.js:not([data-motion='paused']) [data-reveal='self']:not([data-reveal='done']),
+  html.js:not([data-motion='paused']) [data-reveal='group']:not([data-reveal='done']) [data-reveal-item] { opacity: 0; transform: translateY(24px); }
+
+  html.js:not([data-motion='paused']) .ticker:not([data-shown]) .ticker-col { transform: translateY(0); }
+  .ticker-col { transition: transform 1.6s var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+}
+
+@keyframes split-rise {
+  from { opacity: 0; transform: translateY(110%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}

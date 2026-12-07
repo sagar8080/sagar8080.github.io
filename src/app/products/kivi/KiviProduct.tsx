@@ -1,414 +1,149 @@
-import {
-  Eyebrow,
-  Section,
-  SectionHeader,
-  PrimaryButton,
-  PullQuote,
-  SecondaryButton,
-  GhostButton,
-  StatusPill,
-  ProductPanel,
-} from '@/components/site/Atoms'
-import ScrollEngraving from '@/components/site/ScrollEngraving'
+import Link from 'next/link'
+import { StatusPill } from '@/components/site/Atoms'
+import SplitText from '@/components/motion/SplitText'
+import Reveal from '@/components/motion/Reveal'
 import { featuredProject } from '@/lib/content'
+import KiviRun from './KiviRun'
+import './kivi.css'
 
-const features = [
+const principles = [
   {
-    title: 'Start with an objective',
-    body: 'Define the outcome, acceptance criteria, and boundaries before delegating. The work stays anchored to what you asked for.',
+    title: 'Start with the goal',
+    body: 'Before you hand anything off, you write down what you want, how you’ll know it’s done, and what the agent is allowed to touch.',
   },
   {
-    title: 'Keep the work connected',
-    body: 'The design carries plans, approvals, execution records, and evidence across conversations, model changes, and interruptions.',
+    title: 'One record per task',
+    body: 'Plans, approvals and run logs stay with the task, even if you switch models, close the chat or come back a week later.',
   },
   {
-    title: 'Set explicit boundaries',
-    body: 'Permissions, data disclosure, and cost limits govern execution. Sensitive actions require the right approval.',
+    title: 'Limits are enforced',
+    body: 'Permissions, what data a model can see, and spending caps are checked when the work runs. Risky actions need your approval.',
   },
   {
-    title: 'Work across disciplines',
-    body: 'Bring analytics, pipelines, applied ML, AI tools, and operations into the same project and review process.',
+    title: 'Data, ML and ops in one place',
+    body: 'Analysis, pipelines, ML models and operations work live in the same project and go through the same review.',
   },
   {
-    title: 'Verify the outcome',
-    body: 'Connect checks to acceptance criteria and retain the evidence needed to judge whether the objective was met.',
+    title: 'Check before closing',
+    body: 'A task isn’t done until the result passes the checks you set at the start, and those results are saved.',
   },
   {
-    title: 'Build for recovery',
-    body: 'Preserve waiting work and reconcile uncertain operations before retrying, so an interruption does not mean starting over.',
+    title: 'Pick up where it stopped',
+    body: 'If work stops halfway, Kivi keeps what was done and checks any unclear step before retrying it, so you don’t start over.',
   },
 ]
 
 const useCases = [
   {
-    title: 'Data investigation',
-    body: 'Investigate a metric change, inspect the relevant data, and keep the queries and evidence alongside the diagnosis.',
+    title: 'Figuring out why a number changed',
+    body: 'Dig into a metric that moved, with the queries and data you looked at saved next to the answer.',
   },
   {
-    title: 'Engineering changes',
-    body: 'Propose a pipeline or model change, review the diff, validate it, and prepare the work for release within agreed limits.',
+    title: 'Pipeline and model changes',
+    body: 'Have the agent propose a change, review the diff, test it, and get it ready to release.',
   },
   {
-    title: 'Applied ML',
-    body: 'Connect feature work, training, evaluation, and prediction to a clear objective and inspectable results.',
+    title: 'ML experiments',
+    body: 'Keep feature work, training runs and evaluations tied to one goal, with results you can open later.',
   },
   {
-    title: 'Operational follow-through',
-    body: 'Carry investigations into cost, failed runs, and incidents through proposed fixes and verification, with approvals along the way.',
+    title: 'Failed runs and cost spikes',
+    body: 'Take an incident or a failed job from diagnosis to a tested fix, with approvals along the way.',
   },
 ]
 
 export default function KiviProductPage() {
   return (
-    <div className="theme-page theme-kivi space-y-24 md:space-y-32">
-      <Hero />
-      <Demo />
-      {/* The thesis lands here, after the demo has shown what the
-          workflow looks like in motion. Acts as the bridge between "see
-          how it works" and "what it can do for you". */}
-      <PullQuote caption="The principle behind Kivi">
-        Delegated work needs an objective, clear boundaries, and evidence that lasts.
-      </PullQuote>
-      <Capabilities />
-      <UseCases />
-      <FinalCTA />
+    <div className="kivi">
+      <section className="kivi-hero" aria-labelledby="kivi-title">
+        <div className="container kivi-hero-grid">
+          <div className="kivi-hero-copy">
+            <SplitText as="h1" id="kivi-title" trigger="load">
+              Delegate data work and check what ran.
+            </SplitText>
+            <div className="kivi-hero-rest rise-load">
+              <p className="lead">
+                Kivi is a Mac app I’m building. You give an agent a data or ML task, approve its
+                changes, and keep a record of what it actually ran.
+              </p>
+              <div className="kivi-actions">
+                <a className="btn" href="mailto:sagardas.work@gmail.com?subject=Kivi">Email me about Kivi</a>
+                <Link className="btn btn--line" href="/projects/kivi">Read the case study</Link>
+              </div>
+              <StatusPill kind="in-development">{featuredProject.status}</StatusPill>
+            </div>
+          </div>
+          <div id="demo" className="kivi-hero-stage rise-load">
+            <KiviRun />
+          </div>
+        </div>
+      </section>
+
+      <section className="kivi-section kivi-statement" aria-label="Why I’m building Kivi">
+        <div className="container">
+          <SplitText as="p" className="kivi-statement-line">
+            When AI does data work across chats and tools, it’s hard to tell what actually ran.
+          </SplitText>
+        </div>
+      </section>
+
+      <section className="kivi-section" aria-labelledby="principles-title">
+        <div className="container">
+          <div className="kivi-head">
+            <SplitText id="principles-title">How it works</SplitText>
+            <p>The ideas the app is built on, from handing off a task to checking the result.</p>
+          </div>
+          <Reveal as="ol" className="ledger kivi-ledger" stagger amount={0.15}>
+            {principles.map((item) => (
+              <li key={item.title} className="ledger-row kivi-ledger-row" data-reveal-item>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="use-cases" className="kivi-section" aria-labelledby="uses-title">
+        <div className="container">
+          <div className="kivi-head">
+            <SplitText id="uses-title">What you could use it for</SplitText>
+            <p>Data and ML jobs that end in a change someone has to review and run.</p>
+          </div>
+          <Reveal as="ul" className="kivi-uses" stagger>
+            {useCases.map((item) => (
+              <li key={item.title} data-reveal-item>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="contact" className="kivi-section kivi-close" aria-labelledby="close-title">
+        <div className="container kivi-close-grid">
+          <div className="kivi-close-copy">
+            <SplitText id="close-title">Kivi is still in development.</SplitText>
+            <p>
+              I’m building the Mac version first. The case study explains the design decisions. If
+              you’d like to try it on your own data work, email me.
+            </p>
+            <div className="kivi-actions">
+              <a className="btn" href="mailto:sagardas.work@gmail.com?subject=Kivi">Email me about Kivi</a>
+              <Link className="btn--text-inline" href="/projects/kivi">Read the case study</Link>
+            </div>
+          </div>
+          <div className="kivi-focus">
+            <p className="kivi-focus-label">What I’m working on now</p>
+            <Reveal as="ol" stagger>
+              {featuredProject.highlights.map((highlight) => (
+                <li key={highlight} data-reveal-item>{highlight}</li>
+              ))}
+            </Reveal>
+          </div>
+        </div>
+      </section>
     </div>
-  )
-}
-
-// ─── Hero ──────────────────────────────────────────────────────────────────
-
-function Hero() {
-  return (
-    <section className="product-hero engraving-scene engraving-scene-page grid items-center gap-12 pb-8">
-      <ScrollEngraving variant="work" className="product-etching" />
-      <div className="max-w-[760px] space-y-8">
-        <div className="flex flex-wrap items-center gap-2">
-          <StatusPill kind="in-development">Kivi · In development</StatusPill>
-          <span className="font-mono text-[10.5px] uppercase tracking-eyebrow text-zinc-600">
-            local-first · macOS first
-          </span>
-        </div>
-
-        <h1 className="font-display text-[44px] font-semibold leading-[1.04] tracking-normal text-terracotta sm:text-[58px] lg:text-[68px] xl:text-[72px]">
-          Delegate the work.{' '}
-          <em>Keep the evidence.</em>
-        </h1>
-
-        <p className="max-w-[680px] text-[16px] leading-[1.75] text-ink-2 md:text-[17px]">
-          Kivi is a local-first workbench for delegated data, AI, and ML work.
-          Give it an objective and clear boundaries. It is designed to carry
-          the work through investigation, execution, verification, and recovery,
-          keeping the plan, approvals, and evidence together.
-        </p>
-
-        <div className="flex flex-wrap items-center gap-2.5 pt-1">
-          <PrimaryButton href="#contact">Talk about Kivi</PrimaryButton>
-          <SecondaryButton href="#demo">Explore the workflow</SecondaryButton>
-          <GhostButton href="#use-cases">Use cases</GhostButton>
-        </div>
-
-        <div className="grid max-w-[720px] gap-px overflow-hidden rounded-xl border border-hairline bg-hairline md:grid-cols-3">
-          {[
-            { k: 'Work', v: 'Objective-led', sub: 'from intent to verified outcome' },
-            { k: 'Product', v: 'Local-first', sub: 'your project, your workbench' },
-            { k: 'Scope', v: 'Data, AI & ML', sub: 'one governed execution path' },
-          ].map((row) => (
-            <div key={row.k} className="bg-surface-1 px-5 py-4">
-              <p className="font-mono text-[10.5px] uppercase tracking-eyebrow text-zinc-500">
-                {row.k}
-              </p>
-              <p className="mt-2 font-display text-[18px] font-semibold tracking-normal text-white">
-                {row.v}
-              </p>
-              <p className="mt-0.5 text-[12px] text-zinc-500">{row.sub}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <LaunchPanel />
-    </section>
-  )
-}
-
-function LaunchPanel() {
-  return (
-    <ProductPanel chrome="kivi · objective workflow · concept" className="launch-panel w-full">
-      <div className="grid gap-px bg-hairline">
-        <div className="bg-paper-2 p-6">
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-eyebrow text-zinc-500">
-                example objective
-              </p>
-              <p className="mt-2 font-display text-[24px] font-semibold text-white">
-                Investigate rising pipeline cost
-              </p>
-            </div>
-            <span className="rounded-full border border-accent/35 bg-accent/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-eyebrow text-accent">
-              review
-            </span>
-          </div>
-
-          <div className="mt-6 grid gap-3">
-            {[
-              ['01', 'Define the objective', 'outcome, acceptance criteria, limits'],
-              ['02', 'Investigate and propose', 'keep evidence and changes connected'],
-              ['03', 'Approve and execute', 'run within the agreed boundaries'],
-              ['04', 'Verify the result', 'check the outcome and retain evidence'],
-            ].map(([step, title, body]) => (
-              <div key={step} className="grid grid-cols-[32px_1fr] gap-3 rounded-lg border border-hairline bg-paper-3 p-3">
-                <span className="grid h-8 w-8 place-items-center rounded-md border border-hairline-strong bg-surface-2 font-mono text-[10px] text-accent">
-                  {step}
-                </span>
-                <div>
-                  <p className="text-[13.5px] font-medium text-zinc-100">{title}</p>
-                  <p className="mt-0.5 text-[12px] text-zinc-500">{body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-3 gap-px bg-hairline">
-          {[
-            ['status', 'In development'],
-            ['platform', 'macOS first'],
-            ['scope', 'Data, AI & ML'],
-          ].map(([label, value]) => (
-            <div key={label} className="bg-paper-2 px-4 py-3">
-              <p className="font-mono text-[10px] uppercase tracking-eyebrow text-zinc-600">
-                {label}
-              </p>
-              <p className="mt-1 font-display text-[22px] font-semibold text-white">
-                {value}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </ProductPanel>
-  )
-}
-
-// ─── Demo ──────────────────────────────────────────────────────────────────
-function Demo() {
-  return (
-    <Section id="demo">
-      <SectionHeader
-        eyebrow="01 / The workflow"
-        title={<>One objective, <em>all the way through.</em></>}
-        lede="An illustrative workflow for the product in development: define the job, inspect the proposal, approve within limits, and check the result. Evidence stays connected throughout."
-      />
-
-      <ProductPanel chrome="kivi · pipeline investigation · concept">
-        <div className="grid gap-px bg-hairline md:grid-cols-2">
-          {/* Left: the ask + review path */}
-          <div className="space-y-6 bg-paper-2 p-7 md:p-8">
-            <div>
-              <p className="font-mono text-[10.5px] uppercase tracking-eyebrow text-zinc-500">
-                ask
-              </p>
-              <p className="mt-2.5 font-display text-[17px] leading-[1.5] text-zinc-100 md:text-[18px]">
-                &ldquo;Investigate why this pipeline became expensive, propose a fix,
-                validate it, and prepare a release.&rdquo;
-              </p>
-            </div>
-
-            <div>
-              <p className="font-mono text-[10.5px] uppercase tracking-eyebrow text-zinc-500">
-                review path
-              </p>
-              <ol className="mt-3 space-y-2.5">
-                {[
-                  ['define success and limits', 'keep the objective and budget explicit'],
-                  ['investigate and propose a change', 'retain the diagnosis and supporting evidence'],
-                  ['review before consequential execution', 'bind approval to the proposed work'],
-                  ['verify and prepare the release', 'check acceptance criteria before completion'],
-                ].map(([label, body], i) => (
-                  <li
-                    key={label}
-                    className="flex items-start gap-3 text-[13px] text-zinc-400"
-                  >
-                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-hairline-strong bg-surface-2 font-mono text-[10px] text-zinc-300">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="text-zinc-200">{label}</p>
-                      <p className="text-[12px] text-zinc-500">{body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-
-          {/* Right: evidence to retain */}
-          <div className="space-y-6 bg-paper-2 p-7 md:p-8">
-            <div>
-              <p className="font-mono text-[10.5px] uppercase tracking-eyebrow text-zinc-500">
-                evidence to retain
-              </p>
-              <div className="mt-2.5 rounded-md border border-hairline bg-paper-3 p-4">
-                <p className="text-[14px] leading-[1.7] text-zinc-300">
-                  The diagnosis, proposed diff, approval, run record, and validation
-                  results belong to the same objective. Kivi is designed to keep
-                  that context available when work pauses or the model changes.
-                </p>
-                <div className="mt-4 grid gap-2 font-mono text-[11px] uppercase tracking-eyebrow text-zinc-500">
-                  <span>diagnosis and proposed change</span>
-                  <span>approved scope and execution record</span>
-                  <span>verification and supporting evidence</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="rounded-md border border-hairline bg-surface-1 p-4">
-              <div className="flex items-start gap-3">
-                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-accent/10 text-[11px] text-accent">
-                  ✓
-                </span>
-                <div className="min-w-0 flex-1 text-[13.5px] leading-[1.65]">
-                  <p className="text-zinc-100">
-                    Release boundary:{' '}
-                    <span className="tabular-nums text-white">approval required</span>
-                    <span className="ml-2 text-[12px] text-zinc-500">
-                      (before promotion)
-                    </span>
-                  </p>
-                  <p className="mt-1 text-[12px] text-zinc-500">
-                    Review the evidence and proposed revision before release.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Flow strip */}
-        <div className="product-flow grid grid-cols-5 gap-px border-t border-hairline bg-hairline">
-          {['Define', 'Investigate', 'Approve', 'Execute', 'Verify'].map((step, i) => (
-            <div
-              key={step}
-              className="flex items-center justify-center gap-2 bg-paper-2 px-3 py-3 font-mono text-[10.5px] uppercase tracking-eyebrow text-zinc-400"
-            >
-              <span className={i === 0 ? 'text-accent' : 'text-zinc-600'}>
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <span>{step}</span>
-            </div>
-          ))}
-        </div>
-      </ProductPanel>
-    </Section>
-  )
-}
-
-// ─── Capabilities (bento) ──────────────────────────────────────────────────
-
-function Capabilities() {
-  return (
-    <Section>
-      <SectionHeader
-        eyebrow="02 / What it does"
-        title={<>Six principles, <em>one workbench.</em></>}
-        lede="Kivi is being built around the full lifecycle of delegated work. These principles guide the product and the capabilities being developed."
-        accentColor="var(--sage)"
-      />
-
-      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-        {features.map((f, i) => (
-          <div key={f.title} className="surface group flex flex-col p-6">
-            <span className="font-mono text-[10.5px] uppercase tracking-eyebrow text-accent">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <h3 className="mt-3 font-display text-[18px] font-semibold text-terracotta md:text-[19px]">
-              {f.title}
-            </h3>
-            <p className="mt-2.5 text-[13.5px] leading-[1.7] text-zinc-400 md:text-[14px]">
-              {f.body}
-            </p>
-          </div>
-        ))}
-      </div>
-    </Section>
-  )
-}
-
-// ─── Use cases ─────────────────────────────────────────────────────────────
-
-function UseCases() {
-  return (
-    <Section id="use-cases">
-      <SectionHeader
-        eyebrow="03 / Where it fits"
-        title={<>Where it <em>earns its keep.</em></>}
-        lede="The product spans data, AI, and ML workflows where a useful answer needs to become inspectable, executable work."
-        accentColor="var(--ochre)"
-      />
-
-      <div className="grid gap-3 md:grid-cols-2">
-        {useCases.map((u) => (
-          <div key={u.title} className="surface p-6 md:p-7">
-            <h3 className="font-display text-[17px] font-semibold text-terracotta md:text-[19px]">
-              {u.title}
-            </h3>
-            <p className="mt-2.5 text-[13.5px] leading-[1.7] text-zinc-400 md:text-[14.5px]">
-              {u.body}
-            </p>
-          </div>
-        ))}
-      </div>
-    </Section>
-  )
-}
-
-// ─── Final CTA ─────────────────────────────────────────────────────────────
-
-function FinalCTA() {
-  return (
-    <Section id="contact">
-      <Eyebrow label="04 / Follow the work" />
-
-      <div className="product-cta surface-raised relative mt-6 overflow-hidden p-8 md:p-12">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(180,90,60,0.10),transparent_60%)]"
-        />
-
-        <div className="relative grid gap-10 md:grid-cols-[1.05fr_1.15fr] md:items-start">
-          <div className="space-y-5">
-            <h2 className="font-display text-[28px] font-semibold leading-tight tracking-normal text-terracotta md:text-[36px]">
-              Kivi is taking shape.
-            </h2>
-            <p className="max-w-xl text-[14.5px] leading-[1.75] text-ink-2 md:text-[15.5px]">
-              In development, with macOS first. The focus is on keeping
-              delegated work continuous, bounded, and verifiable. Read the
-              case study for the product choices, or get in touch to discuss
-              how Kivi could fit your data, AI, and ML workflows.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <PrimaryButton href="mailto:sagardas.work@gmail.com?subject=Kivi" external>
-                Talk about Kivi
-              </PrimaryButton>
-              <GhostButton href="/projects/kivi">Read case study</GhostButton>
-            </div>
-          </div>
-
-          <div className="grid gap-3">
-            {featuredProject.highlights.map((highlight, index) => (
-              <div key={highlight} className="rounded-xl border border-line bg-paper-3 p-4">
-                <p className="font-mono text-[10px] uppercase tracking-eyebrow text-ochre-2">
-                  {String(index + 1).padStart(2, '0')} / Design focus
-                </p>
-                <p className="mt-2 text-[14px] leading-[1.6] text-ink-2">{highlight}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </Section>
   )
 }

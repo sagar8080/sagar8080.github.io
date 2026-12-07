@@ -1,3 +1,4 @@
+/* Hallmark · component: the Buntini cat · theme: Vantage (by the site's lock) · the character keeps the app's own colours (Cat.tsx palettes) · v2.0.0 */
 /* Static previews use the same character artwork as the app, without its alternate faces. */
 .buntini-character { display: block; width: 100%; height: 100%; }
 .buntini-character :is(.cat-zzz, .cat-eyes-closed, .cat-eyes-happy, .cat-eyes-squeeze, .cat-yawn, .cat-frown, .cat-wink, .pet-speaking-mouth) { display: none; }

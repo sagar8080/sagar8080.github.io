@@ -27,7 +27,7 @@ export const credentials = [
   {
     id: 'wqu-applied-data-science-ii',
     title: 'Machine Learning & Statistical Analysis',
-    level: 'WorldQuant University · Applied Data Science II (with honors)',
+    level: 'WorldQuant University, Applied Data Science II (with honors)',
     issuer: 'WorldQuant University',
     code: 'APPLIED DATA SCIENCE II',
     issued: 'September 2021',
@@ -39,7 +39,7 @@ export const credentials = [
   {
     id: 'wqu-applied-data-science-i',
     title: 'Scientific Computing & Python',
-    level: 'WorldQuant University · Applied Data Science I (with honors)',
+    level: 'WorldQuant University, Applied Data Science I (with honors)',
     issuer: 'WorldQuant University',
     code: 'APPLIED DATA SCIENCE I',
     issued: 'June 2021',

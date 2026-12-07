@@ -1,135 +1,71 @@
 /** @type {import('tailwindcss').Config} */
+
+// Every colour resolves to a token in src/app/tokens.css. The color-mix form keeps
+// Tailwind's opacity modifiers (bg-accent/10) working on a CSS variable.
+const token = (name) => `color-mix(in oklab, var(${name}) calc(<alpha-value> * 100%), transparent)`
+
 module.exports = {
   content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
       colors: {
-        // Paper (light backgrounds)
-        paper: {
-          DEFAULT: '#f5f2ea',
-          2: '#f3efe7',
-          3: '#ebe5d9',
-        },
-        // Ink (text)
-        ink: {
-          DEFAULT: '#181a17',
-          2: '#44403c',
-          3: '#595b53',
-          4: '#716d63',
-        },
-        // Hairlines
-        line: {
-          DEFAULT: '#e5e0d6',
-          2: '#d4cdbe',
-        },
-        // Terracotta (primary accent)
-        terracotta: {
-          DEFAULT: '#bb361f',
-          2: '#8e4329',
-          3: '#f4e6dd',
-        },
-        // Sage (secondary)
-        sage: {
-          DEFAULT: '#6b7a4e',
-          2: '#4f5c39',
-          3: '#e6e9d6',
-        },
-        // Ochre (warm time-state)
-        ochre: {
-          DEFAULT: '#b58a3a',
-          2: '#8a6724',
-          3: '#f0e3c8',
-        },
-        'ink-blue': '#324a6c',
+        paper: { DEFAULT: token('--color-paper'), 2: token('--color-paper-2'), 3: token('--color-paper-3') },
+        ink: { DEFAULT: token('--color-ink'), 2: token('--color-ink-2'), 3: token('--color-muted'), 4: token('--color-pencil') },
+        line: { DEFAULT: token('--color-rule'), 2: token('--color-rule-strong') },
+        card: { DEFAULT: token('--color-card'), edge: token('--color-card-edge') },
+        // The old terracotta accent now names the slate signal.
+        terracotta: { DEFAULT: token('--color-accent'), 2: token('--color-accent-deep'), 3: token('--color-accent-wash') },
+        sage: { DEFAULT: token('--color-moss'), 2: token('--color-moss'), 3: token('--color-moss-wash') },
+        ochre: { DEFAULT: token('--color-clay'), 2: token('--color-clay'), 3: token('--color-clay-wash') },
+        'ink-blue': token('--color-accent'),
 
-        // Compatibility shims so existing class names continue to work but now
-        // resolve to the paper palette. Older code uses bg-background, text-zinc-*,
-        // border-hairline, bg-accent, etc; these aliases keep them rendering.
-        background: '#f5f2ea', // was dark slate; now paper
-        foreground: '#181a17',
-        muted: '#ebe5d9',
-        surface: {
-          1: '#f5f2ea',
-          2: '#f3efe7',
-          3: '#ebe5d9',
-        },
-        hairline: {
-          DEFAULT: '#e5e0d6',
-          strong: '#d4cdbe',
-          accent: 'rgba(187, 54, 31, 0.30)',
-        },
-        accent: {
-          DEFAULT: '#bb361f',
-          soft: 'rgba(187, 54, 31, 0.10)',
-          glow: 'rgba(187, 54, 31, 0.16)',
-          ring: 'rgba(187, 54, 31, 0.35)',
-        },
-        warm: {
-          DEFAULT: '#b58a3a',
-          soft: 'rgba(181, 138, 58, 0.12)',
-          glow: 'rgba(181, 138, 58, 0.20)',
-          ring: 'rgba(181, 138, 58, 0.35)',
-        },
-        signal: {
-          DEFAULT: '#6b7a4e',
-        },
-        // zinc remap. Older components use text-zinc-300/400/500/600/700.
-        // Repointing to ink/line tones keeps the visual hierarchy consistent
-        // on a light background without rewriting every file.
+        background: token('--color-paper'),
+        foreground: token('--color-ink'),
+        muted: token('--color-paper-3'),
+        surface: { 1: token('--color-paper'), 2: token('--color-paper-2'), 3: token('--color-paper-3') },
+        hairline: { DEFAULT: token('--color-rule'), strong: token('--color-rule-strong'), accent: token('--color-accent') },
+        accent: { DEFAULT: token('--color-accent'), soft: token('--color-accent-wash'), glow: token('--color-accent-wash'), ring: token('--color-focus') },
+        warm: { DEFAULT: token('--color-clay'), soft: token('--color-clay-wash'), glow: token('--color-clay-wash'), ring: token('--color-clay') },
+        signal: { DEFAULT: token('--color-moss') },
+        // Older components use text-zinc-*; they resolve to ink and rule tones.
         zinc: {
-          50:  '#f5f2ea',
-          100: '#f3efe7',
-          200: '#181a17', // dark text on paper (was light)
-          300: '#181a17',
-          400: '#44403c',
-          500: '#595b53',
-          600: '#716d63',
-          700: '#716d63',
-          800: '#d4cdbe',
-          900: '#e5e0d6',
+          50: token('--color-paper'),
+          100: token('--color-paper-2'),
+          200: token('--color-ink'),
+          300: token('--color-ink'),
+          400: token('--color-ink-2'),
+          500: token('--color-muted'),
+          600: token('--color-pencil'),
+          700: token('--color-pencil'),
+          800: token('--color-rule-strong'),
+          900: token('--color-rule'),
         },
-        // Override Tailwind primitives. `text-white` and `bg-white` were
-        // hardcoded in many places when the site was dark; on the paper
-        // theme they render as invisible white-on-cream. Remap both `white`
-        // and `black` to ink so legacy classNames stay legible. Dark mockup
-        // interiors (LaunchPanel, PhotoStrip overlay, Lightbox) explicitly
-        // use `text-paper` / `bg-paper` to get the light-on-dark contrast.
-        white: '#181a17',
-        black: '#181a17',
+        // `text-white` and `bg-white` were hardcoded when the site was dark; on paper they read as ink.
+        white: token('--color-ink'),
+        black: token('--color-ink'),
       },
       fontFamily: {
-        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
-        sans: ['var(--font-sans)', 'sans-serif'],
+        display: ['var(--font-display)'],
+        mono: ['var(--font-code)'],
+        sans: ['var(--font-body)'],
       },
       fontSize: {
-        'display-xl': ['72px', { lineHeight: '1.02', letterSpacing: '-0.025em' }],
-        'display-lg': ['56px', { lineHeight: '1.05', letterSpacing: '-0.022em' }],
-        'display-md': ['40px', { lineHeight: '1.08', letterSpacing: '-0.02em' }],
-        'display-sm': ['28px', { lineHeight: '1.12', letterSpacing: '-0.015em' }],
-        eyebrow: ['11px', { lineHeight: '1', letterSpacing: '0.18em' }],
+        'display-xl': ['var(--text-display)', { lineHeight: '1.02', letterSpacing: 'var(--tracking-display)' }],
+        'display-lg': ['var(--text-display-s)', { lineHeight: '1.05', letterSpacing: 'var(--tracking-display)' }],
+        'display-md': ['var(--text-section)', { lineHeight: '1.08', letterSpacing: 'var(--tracking-display)' }],
+        'display-sm': ['var(--text-2xl)', { lineHeight: '1.12', letterSpacing: 'var(--tracking-display)' }],
+        eyebrow: ['var(--text-sm)', { lineHeight: '1.4', letterSpacing: '0' }],
       },
       letterSpacing: {
-        eyebrow: '0.08em',
+        eyebrow: '0',
       },
       maxWidth: {
-        editorial: '1240px',
+        editorial: 'var(--container)',
         prose: '820px',
       },
       boxShadow: {
-        panel:
-          '0 1px 0 0 rgba(28,25,23,0.04), 0 14px 40px -18px rgba(28,25,23,0.18)',
-        'panel-accent':
-          '0 1px 0 0 rgba(28,25,23,0.04), 0 18px 50px -22px rgba(180,90,60,0.30)',
-      },
-      keyframes: {
-        'pulse-soft': {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.5' },
-        },
-      },
-      animation: {
-        'pulse-soft': 'pulse-soft 2.4s ease-in-out infinite',
+        panel: 'var(--shadow-card)',
+        'panel-accent': 'var(--shadow-card)',
       },
     },
   },

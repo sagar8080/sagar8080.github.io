@@ -242,7 +242,7 @@ export type ExperienceEntry = {
   company: string
   position: string
   duration: string
-  location: string
+  location?: string
   summary: string
   metrics?: Metric[]
   achievements: string[]
@@ -256,7 +256,6 @@ export const experience: ExperienceEntry[] = [
     company: 'Quantiphi Inc.',
     position: 'Senior Data Engineer',
     duration: 'Aug 2026 – Present',
-    location: 'Boston, MA',
     summary: 'Data infrastructure for healthcare retrieval and AI workflows.',
     achievements: [
       'Building the data foundation for a healthcare RAG platform. Bringing clinical, operational, and knowledge content into Cloud Storage and BigQuery, with lineage, access controls, and vector indexes for retrieval.',
@@ -267,7 +266,7 @@ export const experience: ExperienceEntry[] = [
   {
     id: 'wells-fargo-capgemini',
     index: '01',
-    company: 'Wells Fargo · via Capgemini America',
+    company: 'Wells Fargo, via Capgemini America',
     position: 'Data Engineer',
     duration: 'Oct 2025 – Aug 2026',
     location: 'Charlotte, NC',
@@ -310,7 +309,7 @@ export const experience: ExperienceEntry[] = [
     id: 'tiger-analytics',
     index: '03',
     company: 'Tiger Analytics',
-    position: 'Senior Software Engineer — Data Engineering',
+    position: 'Senior Software Engineer, Data Engineering',
     duration: 'Jul 2021 – Jul 2023',
     location: 'Chennai, India',
     summary: 'Self-serve data infrastructure for enterprise clients.',
@@ -346,7 +345,7 @@ export type EducationEntry = {
 export const education: EducationEntry[] = [
   {
     id: 'umd-ms',
-    institution: 'University of Maryland. College Park',
+    institution: 'University of Maryland, College Park',
     degree: 'Master of Information Management',
     location: 'College Park, MD',
     duration: 'Aug 2023 – May 2025',
@@ -383,9 +382,9 @@ export const projects: Project[] = [
   {
     id: 'data-fusion',
     index: '01',
-    title: 'BigQuery Analytics Fabric',
+    title: 'Streaming analytics on BigQuery',
     description:
-      'Streaming-first data platform design for large-scale analytics with governance and observability.',
+      'A design for a streaming analytics platform on Google Cloud, with data governance and monitoring.',
     image: '/gcp.jpg',
     impact: '20M+ daily events',
     category: 'DATA_ENG',
@@ -398,7 +397,7 @@ export const projects: Project[] = [
     index: '02',
     title: 'Intelligent Record Management',
     description:
-      'RAG-powered document intelligence stack for semantic retrieval and decision support.',
+      'Semantic search and RAG over a large document collection.',
     image: '/doc_processing.jpg',
     impact: '100K+ docs processed',
     category: 'AI',
@@ -411,7 +410,7 @@ export const projects: Project[] = [
     index: '03',
     title: 'Loan Default Prediction',
     description:
-      'End-to-end ML workflow for risk prediction with explainable features and reproducible training.',
+      'A model that predicts loan defaults, with explainable features and training you can reproduce.',
     image: '/ml_pipeline.jpg',
     impact: 'Faster underwriting decisions',
     category: 'ML',
@@ -422,9 +421,9 @@ export const projects: Project[] = [
   {
     id: 'fintech-analytics',
     index: '04',
-    title: 'Fintech Data Prep Engine',
+    title: 'Loan data prep for fintech analytics',
     description:
-      'Batch and incremental ETL framework for financial metrics and operations reporting.',
+      'Batch and incremental ETL jobs that prepare loan data for financial metrics and reporting.',
     image: '/coding.jpg',
     impact: 'Reliable recurring analytics',
     category: 'DATA_ENG',
@@ -435,9 +434,9 @@ export const projects: Project[] = [
   {
     id: 'eks-monitoring',
     index: '05',
-    title: 'EKS Monitoring Stack',
+    title: 'Monitoring for EKS',
     description:
-      'Kubernetes observability system with metrics, dashboards, and alert policy automation.',
+      'Monitoring for a Kubernetes cluster on EKS: Prometheus metrics, Grafana dashboards and automated alert rules.',
     image: '/kubernetes.jpg',
     impact: 'Operational visibility',
     category: 'PLATFORM',
@@ -448,9 +447,9 @@ export const projects: Project[] = [
   {
     id: 'sports-analytics',
     index: '06',
-    title: 'Sports Analytics Lab',
+    title: 'Sports analytics notebook',
     description:
-      'Exploratory analytics environment for performance prediction and model experimentation.',
+      'A class project on Kaggle: exploring sports performance data and testing prediction models.',
     image: '/sports_analytics.jpg',
     impact: 'Predictive insights',
     category: 'ML',
@@ -480,16 +479,16 @@ export type FeaturedProject = {
 
 export const featuredProject: FeaturedProject = {
   id: 'kivi',
-  status: 'In development · macOS first',
+  status: 'In development, macOS first',
   title: 'Kivi',
-  subtitle: 'Delegate the work. Keep the evidence.',
+  subtitle: 'Delegate data work and check what ran.',
   description:
-    'A local-first workbench for delegated data, AI, and ML work, designed to carry objectives through investigation, execution, verification, and recovery.',
+    'A Mac app for handing data, AI and ML tasks to an agent, with the goal, the approvals and a log of what ran kept together.',
   technologies: ['Rust', 'TypeScript', 'Local-first'],
   highlights: [
-    'Keep objectives, approvals, and evidence connected across sessions',
-    'Bound delegated work with explicit permissions and budgets',
-    'Verify outcomes before treating the work as complete',
+    'Keeping goals, approvals and run logs together across sessions',
+    'Enforcing permissions and spending limits on agent work',
+    'Checking results before a task is marked done',
   ],
 }
 
@@ -537,21 +536,21 @@ export type ContactLink = {
 export const contactLinks: ContactLink[] = [
   {
     id: 'email',
-    label: 'EMAIL',
+    label: 'Email',
     display: 'sagardas.work@gmail.com',
     href: 'mailto:sagardas.work@gmail.com',
     command: 'mailto',
   },
   {
     id: 'linkedin',
-    label: 'LINKEDIN',
+    label: 'LinkedIn',
     display: 'linkedin.com/in/sagardas08',
     href: 'https://linkedin.com/in/sagardas08',
     command: 'open',
   },
   {
     id: 'github',
-    label: 'GITHUB',
+    label: 'GitHub',
     display: 'github.com/sagar8080',
     href: 'https://github.com/sagar8080',
     command: 'open',

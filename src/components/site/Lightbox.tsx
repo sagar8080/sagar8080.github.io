@@ -1,19 +1,25 @@
 'use client'
 
 import { Aperture, ArrowLeft, ArrowRight, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { Photo } from '@/lib/content'
 import { photoAssets } from '@/components/site/photo-assets'
 
-function Projection({ photo }: { photo: Photo }) {
+function Projection({ photo, layoutId }: { photo: Photo; layoutId?: string }) {
   const asset = photoAssets[photo.src]
   const [ratio, setRatio] = useState(() => asset ? asset.width / asset.height : null)
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
 
   return (
-    <div
+    <motion.div
       className="lightbox-print"
+      layoutId={layoutId}
+      initial={layoutId ? undefined : { opacity: 0, scale: 0.97 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={layoutId ? undefined : { opacity: 0 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 32 }}
       style={ratio ? { aspectRatio: ratio, width: `min(100%, ${ratio * 100}cqh)` } : undefined}
       data-ready={ready}
     >
@@ -37,17 +43,25 @@ function Projection({ photo }: { photo: Photo }) {
       />
       {!ready && (
         <p className="lightbox-print-status" role="status">
-          {failed ? 'This frame couldn’t load.' : 'Loading frame…'}
+          {failed ? 'This photograph couldn’t load.' : 'Loading the photograph…'}
         </p>
       )}
-    </div>
+    </motion.div>
   )
+}
+
+const fade = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  exit: { opacity: 0 },
+  transition: { duration: 0.28, ease: [0.16, 1, 0.3, 1] as const },
 }
 
 export default function Lightbox({
   photo,
   index,
   total,
+  layoutId,
   onClose,
   onPrev,
   onNext,
@@ -55,6 +69,7 @@ export default function Lightbox({
   photo: Photo
   index: number
   total: number
+  layoutId?: string
   onClose: () => void
   onPrev: () => void
   onNext: () => void
@@ -62,7 +77,8 @@ export default function Lightbox({
   const dialogRef = useRef<HTMLDialogElement>(null)
   const swipeStart = useRef<{ x: number; y: number } | null>(null)
 
-  useEffect(() => {
+  // Opened before Motion measures, so the shared photograph can fly in from the strip.
+  useLayoutEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
     const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null
@@ -77,7 +93,6 @@ export default function Lightbox({
     }
   }, [])
 
-  const frame = String(index + 1).padStart(2, '0')
 
   return (
     <dialog
@@ -100,15 +115,16 @@ export default function Lightbox({
         }
       }}
     >
-      <header className="lightbox-header">
+      <motion.div className="lightbox-veil" aria-hidden="true" {...fade} />
+      <motion.header className="lightbox-header" {...fade}>
         <p className="lightbox-mark"><Aperture size={17} aria-hidden="true" /> Camera roll</p>
         <p className="lightbox-count" aria-hidden="true">
-          <span>Frame</span> <strong>{frame}</strong> / {String(total).padStart(2, '0')}
+          <strong>{index + 1}</strong> of {total}
         </p>
         <button className="lightbox-button lightbox-close" type="button" onClick={onClose} aria-label="Close photo viewer">
           <X size={22} aria-hidden="true" />
         </button>
-      </header>
+      </motion.header>
 
       <div
         className="lightbox-stage"
@@ -129,12 +145,11 @@ export default function Lightbox({
           else onPrev()
         }}
       >
-        <Projection key={photo.src} photo={photo} />
+        <Projection key={photo.src} photo={photo} layoutId={layoutId} />
       </div>
 
-      <footer className="lightbox-footer">
+      <motion.footer className="lightbox-footer" {...fade}>
         <div className="lightbox-caption">
-          <p className="lightbox-caption-label" aria-hidden="true">From the archive</p>
           <p>{photo.caption}</p>
         </div>
         <p className="sr-only" role="status" aria-atomic="true">
@@ -148,8 +163,8 @@ export default function Lightbox({
             <ArrowRight size={21} aria-hidden="true" />
           </button>
         </div>
-        <p className="lightbox-hint" aria-hidden="true"><kbd>←</kbd> <kbd>→</kbd> Browse <kbd>Esc</kbd> Close</p>
-      </footer>
+        <p className="lightbox-hint" aria-hidden="true"><kbd className="cmdk-kbd">←</kbd> <kbd className="cmdk-kbd">→</kbd> Browse <kbd className="cmdk-kbd">Esc</kbd> Close</p>
+      </motion.footer>
     </dialog>
   )
 }

@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { ArrowDown, ArrowUpRight, Search, X } from 'lucide-react'
+import { Search, X } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
 import type { PostFrontmatter } from '@/lib/writing'
 
 type Entry = PostFrontmatter & { slug: string; searchText: string }
@@ -14,6 +15,10 @@ export default function WritingTimeline({ posts }: { posts: Entry[] }) {
   const [zoom, setZoom] = useState<'year' | 'month'>('year')
   const [year, setYear] = useState<string | null>(null)
   const [month, setMonth] = useState<string | null>(null)
+  // Server HTML carries no start states, so bars and entries are visible with scripting off;
+  // only changes after hydration animate.
+  const [hydrated, setHydrated] = useState(false)
+  useEffect(() => { setHydrated(true) }, [])
   useEffect(() => {
     function readLocation() {
       const params = new URLSearchParams(window.location.search)
@@ -73,7 +78,7 @@ export default function WritingTimeline({ posts }: { posts: Entry[] }) {
       <div className="writing-search">
         <Search size={19} aria-hidden="true" />
         <label className="sr-only" htmlFor="writing-search">Search articles</label>
-        <input id="writing-search" type="search" placeholder="Search ideas, topics, or a phrase…" value={query} onChange={e => changeQuery(e.target.value)} />
+        <input id="writing-search" type="search" placeholder="Search by topic or phrase" value={query} onChange={e => changeQuery(e.target.value)} />
         {query && <button type="button" aria-label="Clear search" onClick={() => changeQuery('')}><X size={17} /></button>}
       </div>
 
@@ -85,8 +90,13 @@ export default function WritingTimeline({ posts }: { posts: Entry[] }) {
             {month && <><span aria-hidden="true">/</span><span>{months[Number(month) - 1]}</span></>}
           </div>
           <div className="time-zoom" role="group" aria-label="Timeline zoom">
-            <button type="button" aria-pressed={zoom === 'year'} onClick={() => changePeriod(year, null, 'year')}>Year</button>
-            <button type="button" aria-pressed={zoom === 'month'} onClick={() => changePeriod(year ?? newestYear, month, 'month')}>Month</button>
+            {(['year', 'month'] as const).map(level => (
+              <button key={level} type="button" aria-pressed={zoom === level}
+                onClick={() => level === 'year' ? changePeriod(year, null, 'year') : changePeriod(year ?? newestYear, month, 'month')}>
+                {zoom === level && <motion.span layoutId="time-zoom-pill" className="time-zoom-pill" transition={{ type: 'spring', stiffness: 480, damping: 38 }} />}
+                <span className="time-zoom-label">{level === 'year' ? 'Year' : 'Month'}</span>
+              </button>
+            ))}
           </div>
         </div>
         <div className="time-track" tabIndex={0} aria-label={zoom === 'year' ? 'Years, newest first' : `Months in ${year}, newest first`}>
@@ -95,25 +105,31 @@ export default function WritingTimeline({ posts }: { posts: Entry[] }) {
               aria-label={`${zoom === 'month' ? `${p.label} ${year}` : p.label}: ${p.count} ${p.count === 1 ? 'article' : 'articles'}`}
               aria-pressed={zoom === 'year' ? year === p.value : month === p.value}
               onClick={() => zoom === 'year' ? changePeriod(year === p.value ? null : p.value, null, zoom) : changePeriod(year, month === p.value ? null : p.value, zoom)}>
-              <span className="time-count">{p.count || '—'}</span>
-              <span className="time-bar-area" aria-hidden="true"><span style={{ height: p.count ? `${Math.max(8, p.count / maxCount * 52)}px` : '2px' }} /></span>
+              <span className="time-count">{p.count}</span>
+              <span className="time-bar-area" aria-hidden="true">
+                <motion.span
+                  initial={hydrated ? { scaleY: 0 } : false}
+                  animate={{ scaleY: p.count ? Math.max(8, p.count / maxCount * 52) / 52 : 2 / 52 }}
+                  transition={{ type: 'spring', stiffness: 220, damping: 26 }}
+                />
+              </span>
               <span className="time-period-label">{p.label}</span>
             </button>
           ))}
         </div>
-        <p className="time-hint">Choose a year to narrow the archive. Switch to Month for a closer look.</p>
+        <p className="time-hint">Pick a year, or switch to months.</p>
       </section>
 
       <div className="writing-results-heading">
         <p role="status">{filtered.length} {filtered.length === 1 ? 'article' : 'articles'}{query.trim() && <> matching “{query.trim()}”</>}</p>
-        <span><ArrowDown size={12} aria-hidden="true" /> Newest first</span>
-        {(query || year) && <button type="button" onClick={reset}>Reset filters <X size={12} aria-hidden="true" /></button>}
+        <span>Newest first</span>
+        {(query || year) && <button type="button" onClick={reset}>Reset filters</button>}
       </div>
       {filtered.length === 0 ? (
         <div className="writing-empty">
-          <h2>No articles in this view.</h2>
-          <p>Try another phrase or widen the timeline.</p>
-          <button type="button" className="btn btn--ghost btn--md" onClick={reset}>Show all writing</button>
+          <h2>Nothing matches</h2>
+          <p>Try a different search or a wider date range.</p>
+          <button type="button" className="btn btn--md" onClick={reset}>Show all writing</button>
         </div>
       ) : (
         <div className="writing-timeline">
@@ -121,21 +137,27 @@ export default function WritingTimeline({ posts }: { posts: Entry[] }) {
             <section className="writing-period" key={period} aria-labelledby={`period-${period}`}>
               <div className="writing-period-date"><h2 id={`period-${period}`}>{periodLabel(`${period}-01`)}</h2><span>{entries.length} {entries.length === 1 ? 'entry' : 'entries'}</span></div>
               <ol className="writing-entries">
+                <AnimatePresence initial={false}>
                 {entries.map(p => (
-                  <li key={p.slug}>
+                  <motion.li key={p.slug} layout="position"
+                    initial={hydrated ? { opacity: 0, y: 14 } : false}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
                     <Link href={p.status === 'archive' && p.mediumUrl ? p.mediumUrl : `/writing/${p.slug}`} className="writing-entry" prefetch={false}>
                       <div className="writing-entry-meta">
                         <time dateTime={p.date}>{new Date(`${p.date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}</time>
-                        <span>·</span><span>{p.readingTime} min read</span>
-                        {p.status !== 'published' && <span className="entry-status">{p.status === 'archive' ? 'On Medium ↗' : 'Draft'}</span>}
-                        {p.series && <span className="entry-series">Agentic architecture / {String(p.seriesOrder).padStart(2, '0')}</span>}
+                        <span>{p.readingTime} min read</span>
+                        {p.status !== 'published' && <span className="entry-status">{p.status === 'archive' ? 'On Medium' : 'Draft'}</span>}
+                        {p.series && <span className="entry-series">Agentic architecture, part {p.seriesOrder}</span>}
                       </div>
-                      <div className="writing-entry-title"><h3>{p.title}</h3><ArrowUpRight size={20} aria-hidden="true" /></div>
+                      <h3 className="writing-entry-title">{p.title}</h3>
                       <p>{p.excerpt}</p>
-                      <div className="writing-entry-tags">{p.tags?.slice(0, 3).map(tag => <span key={tag}>{tag.replace(/-/g, ' ')}</span>)}</div>
+                      {p.tags && p.tags.length > 0 && <p className="writing-entry-tags">{p.tags.slice(0, 3).map(tag => tag.replace(/-/g, ' ')).join(', ')}</p>}
                     </Link>
-                  </li>
+                  </motion.li>
                 ))}
+                </AnimatePresence>
               </ol>
             </section>
           ))}

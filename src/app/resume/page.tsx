@@ -1,34 +1,30 @@
-import {
-  Eyebrow,
-  Tag,
-  Section,
-  PrimaryButton,
-  SecondaryButton,
-} from '@/components/site/Atoms'
-import ScrollEngraving from '@/components/site/ScrollEngraving'
+import { Tag, Section, PrimaryButton, SecondaryButton } from '@/components/site/Atoms'
 import Credentials from '@/components/site/Credentials'
+import SplitText from '@/components/motion/SplitText'
+import Reveal from '@/components/motion/Reveal'
+import Ticker from '@/components/motion/Ticker'
 import { education, experience, profile } from '@/lib/content'
+import './resume.css'
 
 export default function ResumePage() {
   return (
     <div className="theme-page theme-resume">
       <div className="theme-content space-y-16 md:space-y-20">
-        <header className="folio-page-heading engraving-scene engraving-scene-page space-y-6">
-          <ScrollEngraving variant="record" />
-          <Eyebrow label="Résumé" />
-          <h1>Data &amp; <em>AI Engineer</em></h1>
-          <p className="resume-lede">
-            I build the pipelines, data stores, and services behind analytics and AI products.
+        <header className="folio-page-heading">
+          <SplitText as="h1" trigger="load">Résumé</SplitText>
+          <p className="resume-lede rise-load">
+            Data and AI engineer. I build pipelines, data stores and the services that
+            analytics and AI products run on.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="resume-actions rise-load">
             <PrimaryButton href={profile.resumeUrl} external>
               Download PDF
             </PrimaryButton>
             <SecondaryButton href="https://linkedin.com/in/sagardas08" external>
               LinkedIn
             </SecondaryButton>
-            <SecondaryButton href="mailto:sagardas.work@gmail.com">Email</SecondaryButton>
+            <SecondaryButton href="mailto:sagardas.work@gmail.com">Email me</SecondaryButton>
           </div>
         </header>
 
@@ -39,24 +35,24 @@ export default function ResumePage() {
           <a href="#education">Education</a>
         </nav>
 
-        <div className="space-y-16">
+        <div className="resume-sections">
           <Section id="credentials">
-            <h2 className="eyebrow"><span className="eyebrow-rule" aria-hidden />Credentials</h2>
+            <SplitText className="resume-section-title">Credentials</SplitText>
             <Credentials />
           </Section>
           <Section id="experience">
-            <h2 className="eyebrow"><span className="eyebrow-rule" aria-hidden />Experience</h2>
-            <ol>
+            <SplitText className="resume-section-title">Experience</SplitText>
+            <Reveal as="ol" className="resume-list" stagger amount={0.05}>
               {experience.map((exp) => (
-                <li key={exp.id} className="resume-experience">
-                  <div className="resume-entry-header">
-                    <h3 className="resume-entry-title">
-                      {exp.position} <span className="resume-employer">at {exp.company}</span>
-                    </h3>
-                    <p className="resume-entry-meta">
-                      {exp.duration} <span aria-hidden="true">·</span> {exp.location}
-                    </p>
-                  </div>
+                <li key={exp.id} className="resume-experience" data-reveal-item>
+                  <p className="resume-entry-meta">
+                    <span>{exp.duration}</span>
+                    {exp.location && <span>{exp.location}</span>}
+                  </p>
+                  <div className="resume-entry-main">
+                  <h3 className="resume-entry-title">
+                    {exp.position} <span className="resume-employer">at {exp.company}</span>
+                  </h3>
 
                   <p className="resume-entry-summary">{exp.summary}</p>
 
@@ -64,7 +60,7 @@ export default function ResumePage() {
                     <ul className="resume-metrics">
                       {exp.metrics.map((metric) => (
                         <li key={metric.caption}>
-                          <span className="resume-metric-value">{metric.value}</span>{' '}
+                          <span className="resume-metric-value num"><Ticker value={metric.value} /></span>{' '}
                           <span>{metric.caption}</span>
                         </li>
                       ))}
@@ -77,29 +73,30 @@ export default function ResumePage() {
                     ))}
                   </ul>
 
-                  <ul className="resume-technologies">
+                  <ul className="resume-technologies" aria-label="Tools">
                     {exp.technologies.map((technology) => (
                       <li key={technology}><Tag>{technology}</Tag></li>
                     ))}
                   </ul>
+                  </div>
                 </li>
               ))}
-            </ol>
+            </Reveal>
           </Section>
 
           <Section id="education">
-            <h2 className="eyebrow"><span className="eyebrow-rule" aria-hidden />Education</h2>
-            <ol className="resume-education-list">
+            <SplitText className="resume-section-title">Education</SplitText>
+            <Reveal as="ol" className="resume-list" stagger amount={0.05}>
               {education.map((ed) => (
-                <li key={ed.id} className="resume-education">
-                  <div className="resume-entry-header">
-                    <h3 className="resume-entry-title">
-                      {ed.degree} <span className="resume-employer">at {ed.institution}</span>
-                    </h3>
-                    <p className="resume-entry-meta">
-                      {ed.duration} <span aria-hidden="true">·</span> {ed.location}
-                    </p>
-                  </div>
+                <li key={ed.id} className="resume-experience resume-education" data-reveal-item>
+                  <p className="resume-entry-meta">
+                    <span>{ed.duration}</span>
+                    <span>{ed.location}</span>
+                  </p>
+                  <div className="resume-entry-main">
+                  <h3 className="resume-entry-title">
+                    {ed.degree} <span className="resume-employer">at {ed.institution}</span>
+                  </h3>
                   {ed.focus && <p className="resume-entry-summary">{ed.focus}</p>}
                   {ed.highlights && ed.highlights.length > 0 && (
                     <ul className="resume-details">
@@ -108,9 +105,10 @@ export default function ResumePage() {
                       ))}
                     </ul>
                   )}
+                  </div>
                 </li>
               ))}
-            </ol>
+            </Reveal>
           </Section>
         </div>
       </div>
