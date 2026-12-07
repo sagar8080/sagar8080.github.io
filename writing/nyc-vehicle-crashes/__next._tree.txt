@@ -1,9 +1,7 @@
-:HL["/_next/static/chunks/2-935ld7i5oo4.css","style"]
-:HL["/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/chunks/3l0ntnbc-3ew9.css","style"]
+:HL["/_next/static/media/8eeea59bc7c72f81-s.p.2py80ly84rhkl.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/fd8cf3e7b62747c9-s.p.0schr0lclylgv.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"nyc-vehicle-crashes","s":[]},"h":96,"c":"$Q3"}]]
-1:[["children",{"s":"writing","h":96,"c":"$Q2"}]]
-0:{"b":"r5WNW57Igm0kHWEjyeprN","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+1:[["children",{"s":"writing","h":64,"c":"$Q2"}]]
+0:{"b":"ts3VjV5S6zFIECeybb2Ou","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
