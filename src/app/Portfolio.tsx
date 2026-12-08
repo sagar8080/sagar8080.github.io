@@ -99,7 +99,7 @@ export default function Portfolio({
               <dl className="home-figures ticks">
                 <div>
                   <dt>Engineer since</dt>
-                  <dd className="num"><Ticker value="2021" /></dd>
+                  <dd className="num"><Ticker value="2019" /></dd>
                 </div>
                 <div>
                   <dt>Products</dt>

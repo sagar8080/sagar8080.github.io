@@ -472,3 +472,22 @@ html[data-motion='paused'] .contact-row-link:hover .contact-row-icon { transform
   .contact-row-icon { grid-column: 2; grid-row: 1 / span 2; }
   .contact-row .copy-btn { margin-right: var(--space-sm); }
 }
+
+/* Finishing motion: small eased lifts and nudges on hover and press. Transform and
+   colour only, so nothing reflows; each is off under reduced motion and the site pause. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  html:not([data-motion='paused']) .btn,
+  html:not([data-motion='paused']) .ledger-row h3,
+  html:not([data-motion='paused']) .ledger-meta,
+  html:not([data-motion='paused']) .copy-btn {
+    transition-timing-function: var(--ease-out);
+  }
+  html:not([data-motion='paused']) .btn:not(.btn--text-inline):not([aria-disabled='true']):hover { transform: translateY(-2px); }
+  html:not([data-motion='paused']) .btn:not(.btn--text-inline):active { transform: translateY(0) scale(0.97); }
+  html:not([data-motion='paused']) .ledger-row h3 { transition: transform var(--dur-long) var(--ease-out), color var(--dur-short) var(--ease-out); }
+  html:not([data-motion='paused']) .ledger-row:hover h3 { transform: translateX(6px); }
+  html:not([data-motion='paused']) .ledger-meta { transition: color var(--dur-short) var(--ease-out); }
+  html:not([data-motion='paused']) .ledger-row:hover .ledger-meta { color: var(--color-ink-2); }
+  html:not([data-motion='paused']) .home-figures > div { transition: transform var(--dur-long) var(--ease-out); }
+  html:not([data-motion='paused']) .home-figures > div:hover { transform: translateY(-2px); }
+}
