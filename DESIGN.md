@@ -32,7 +32,7 @@ The spacing scale, the type scale, the easings and the durations live in `tokens
 
 ## Colour
 - Lime means live or found, and nothing else: the primary button, the agent's citation lines and the records they cite, a live status pill, the current step in a run, focus rings, selection, the hover mark's left edge.
-- Everything else is the steel ramp. No gradients as decoration and no glow.
+- Everything else is the steel ramp, with one exception: heads. Two cool tints (`--tint-1`, `--tint-2`) bloom as a head is revealed, settle to a faint trace (`--head-rest`), and a 3rem two-tint rule draws in between an `h2` and its text. Figures bloom the same way as they roll. Body text, panels and diagrams stay neutral. No other gradients as decoration and no glow.
 
 ## Surfaces
 - Panels are `--color-paper-2` with corner ticks (`.ticks`), never a border box and never a card inside a card.
@@ -52,6 +52,7 @@ The spacing scale, the type scale, the easings and the durations live in `tokens
 Motion is here because the owner asked for motion.dev's vocabulary. It runs on framer-motion, which has the same API as `motion`.
 - Heads: a split-text mask reveal, word by word. Page heads run it in CSS at first paint (`trigger="load"`); section heads run it in view.
 - Groups: one fade-up per row group (`Reveal`), staggered, once.
+- Heads also reveal colour: each word starts in a tint that shifts along the head and settles as it rises; the rule under an `h2` draws in with it (`data-split` run/done drives both).
 - Figures: rolling digits (`Ticker`) on real numbers only.
 - Shared layout: the nav pill, the command menu highlight, segmented controls and the photo-to-viewer transition.
 - Springs: the hero's pointer light on the dot grid, the reading-progress bar, and the Kivi run's progress.
