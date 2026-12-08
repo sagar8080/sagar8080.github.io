@@ -15,13 +15,40 @@
 @media (prefers-reduced-motion: no-preference) {
   html.js:not([data-motion='paused']) .split:not(.split-load):not([data-split='done']) .split-i { opacity: 0; transform: translateY(110%); }
   /* The hero's head rises at first paint, word by word, without waiting for scripts. */
-  html:not([data-motion='paused']) .split-load .split-i { animation: split-rise 0.95s var(--ease-out) both; animation-delay: calc(120ms + var(--i, 0) * 60ms); }
+  html:not([data-motion='paused']) .split-load .split-i { animation: split-rise 0.95s var(--ease-out) both, head-tint 1.9s var(--ease-out) both; animation-delay: calc(120ms + var(--i, 0) * 60ms), calc(120ms + var(--i, 0) * 60ms); }
   html:not([data-motion='paused']) .rise-load { animation: rise 0.9s var(--ease-out) 0.5s both; }
   html.js:not([data-motion='paused']) [data-reveal='self']:not([data-reveal='done']),
   html.js:not([data-motion='paused']) [data-reveal='group']:not([data-reveal='done']) [data-reveal-item] { opacity: 0; transform: translateY(24px); }
 
   html.js:not([data-motion='paused']) .ticker:not([data-shown]) .ticker-col { transform: translateY(0); }
   .ticker-col { transition: transform 1.6s var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+
+  /* Colour on reveal: each word of a section head starts in a cool tint (shifting along the head) and settles
+     to its resting colour as it rises; the rule under the head draws in with it; a figure blooms as it rolls. */
+  html:not([data-motion='paused']) .split:not(.split-load):is([data-split='run'], [data-split='done']) .split-i { animation: head-tint 1.9s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 55ms); }
+  html:not([data-motion='paused']) .ticker[data-shown] .ticker-face { animation: figure-tint 2.2s var(--ease-out) 0.15s both; }
+  html.js:not([data-motion='paused']) h2.split:not(.split-load)::after { transform: scaleX(0); }
+  html:not([data-motion='paused']) h2.split:not(.split-load):is([data-split='run'], [data-split='done'])::after { transform: scaleX(1); transition: transform 1.3s var(--ease-out) 0.35s; }
+}
+
+/* Heads rest in a faint cool trace of colour; a short two-tint rule sits between a head and its text. */
+h1.split, h2.split { color: var(--head-rest); }
+h2.split::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-top: 0.5em;
+  background: linear-gradient(90deg, var(--tint-1), var(--tint-2));
+  transform-origin: left center;
+}
+
+@keyframes head-tint {
+  from { color: oklch(82% 0.13 calc(200 + var(--i, 0) * 22)); }
+}
+
+@keyframes figure-tint {
+  from { color: var(--tint-1); }
 }
 
 @keyframes split-rise {

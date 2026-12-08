@@ -19,6 +19,9 @@
   --color-rule: oklch(27% 0.014 235); --color-rule-2: oklch(34% 0.016 235);
   --color-accent: oklch(89% 0.19 126); --color-accent-hi: oklch(93% 0.17 126); --color-accent-ink: oklch(19% 0.04 126); --color-focus: oklch(89% 0.19 126);
   --point-lo: oklch(42% 0.04 245); --point-mid: oklch(70% 0.04 232); --point-hi: oklch(96% 0.02 215);
+  /* Two cool tints for heads: they bloom as a head is revealed and settle to a faint trace. Lime stays the live signal. */
+  --tint-1: oklch(80% 0.12 205); --tint-2: oklch(78% 0.13 290);
+  --head-rest: color-mix(in oklch, var(--color-ink) 84%, var(--tint-1));
   --color-slot: oklch(21% 0.016 235);
   --color-scrim: oklch(9% 0.012 235 / 0.82);
 
