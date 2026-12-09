@@ -9,6 +9,7 @@ import './writing.css'
 import SiteNav from '@/components/site/SiteNav'
 import SiteFooter from '@/components/site/SiteFooter'
 import SiteBackdrop from '@/components/site/SiteBackdrop'
+import SmoothScroll from '@/components/site/SmoothScroll'
 import CommandMenu from '@/components/motion/CommandMenu'
 import { getAllPosts } from '@/lib/writing'
 
@@ -64,6 +65,7 @@ export default async function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col">
         <SiteBackdrop>
+          <SmoothScroll />
           <SiteNav />
           <main id="main-content" tabIndex={-1} className="relative z-10 flex-1">
             {children}
