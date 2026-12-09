@@ -37,7 +37,7 @@
 
 /* The pipeline: wires, packets, the checks, the table and the agent (PipelineFlow). Sizes are viewBox
    units times --flow-k, which the component keeps at one screen pixel, so text and hairlines hold their size. */
-.flow { --flow-k: 1; --flow-label: var(--text-sm); --flow-small: var(--text-xs); margin: 0; }
+.flow { will-change: transform, opacity; --flow-k: 1; --flow-label: var(--text-sm); --flow-small: var(--text-xs); margin: 0; }
 .flow-svg { display: block; width: 100%; height: auto; max-height: min(72svh, 42rem); touch-action: manipulation; }
 .flow-svg text {
   dominant-baseline: central;
