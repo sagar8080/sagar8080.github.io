@@ -8,6 +8,8 @@ import SectionMarkers from '@/components/site/SectionMarkers'
 import SplitText from '@/components/motion/SplitText'
 import { getAllPosts, getPostBySlug, getPostSlugs } from '@/lib/writing'
 import { getArticleHeadings, remarkSectionIds } from '@/lib/writing-outline'
+import StructuredData from '@/components/site/StructuredData'
+import { articlePage, origin, pageMetadata, person, preview } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return (await getPostSlugs()).map(slug => ({ slug }))
@@ -17,7 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const post = await getPostBySlug(slug)
   if (!post) return {}
-  return { title: `${post.title}, by Sagar Das`, description: post.excerpt }
+  if (post.status !== 'published') {
+    return { title: post.title, description: post.excerpt, robots: { index: false } }
+  }
+  return pageMetadata(articlePage(post))
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -31,9 +36,14 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const series = post.series ? all.filter(p => p.series === post.series).sort((a, b) => (a.seriesOrder ?? 0) - (b.seriesOrder ?? 0)) : []
   const nextInSeries = series.find(p => p.seriesOrder === (post.seriesOrder ?? 0) + 1)
   const headings = getArticleHeadings(post.content)
+  const { path, link } = articlePage(post)
 
   return (
     <article className="theme-page theme-article" id="article-top">
+      {post.status === 'published' && <StructuredData data={{
+        '@type': 'BlogPosting', headline: post.title, description: post.excerpt,
+        author: person, datePublished: post.date, image: preview(path), mainEntityOfPage: origin + path,
+      }} />}
       <ReadingProgress />
       <div className="article-content">
         <Link href="/writing" className="reader-back btn--text-inline">All writing</Link>
@@ -44,7 +54,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </div>
           <SplitText as="h1" trigger="load">{post.title}</SplitText>
           <p className="reader-deck rise-load">{post.excerpt}</p>
-          <p className="reader-byline">By Sagar Das</p>
+          <p className="reader-byline">By <Link href="/" rel="author">Sagar Das</Link> · Senior Data Engineer</p>
           {post.tags && <ul className="reader-tags">{post.tags.map(tag => <li key={tag}><Link href={`/writing/?q=${encodeURIComponent(tag)}`}>{tag.replace(/-/g, ' ')}</Link></li>)}</ul>}
           {series.length > 0 && (
             <details className="reader-series">
@@ -62,8 +72,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               <MDXRemote source={post.content} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm, remarkSectionIds] } }} />
             </div>
             <footer className="reader-end">
-              <p>Thanks for reading.</p>
-              <a className="btn--text-inline" href={`mailto:sagardas.work@gmail.com?subject=${encodeURIComponent(post.title)}`}>Have thoughts on this? Email me.</a>
+              {link && <p><Link className="btn--text-inline" href={link[0]}>{link[1]}</Link></p>}
+              <a className="btn--text-inline" data-umami-event="article-email" href={`mailto:sagardas.work@gmail.com?subject=${encodeURIComponent(post.title)}`}>Have thoughts on this? Email me.</a>
             </footer>
             {nextInSeries && <Link className="reader-next-series" href={`/writing/${nextInSeries.slug}`}><span>Next in the series, part {nextInSeries.seriesOrder}</span><strong>{nextInSeries.title}</strong></Link>}
             {((newer && newer.slug !== nextInSeries?.slug) || (older && older.slug !== nextInSeries?.slug)) && <nav className="reader-more" aria-label="More writing">

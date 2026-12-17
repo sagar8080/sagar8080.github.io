@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import { pageMetadata, pages } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Download } from 'lucide-react'
@@ -8,18 +8,7 @@ import StashedPlayer from './StashedPlayer'
 import SavingsDemo from './SavingsDemo'
 import './stashed.css'
 
-const title = 'Stashed, personal finance for Mac'
-const description = 'See which purchases changed your spending and try out a savings plan. Stashed is open source and keeps your ledger encrypted on your Mac.'
-
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: {
-    title,
-    description,
-    images: [{ url: '/stashed/brag.jpg', alt: 'Stashed compares spending and cash flow across two months.' }],
-  },
-}
+export const metadata = pageMetadata(pages['/products/stashed/'])
 
 export default function StashedPage() {
   return (

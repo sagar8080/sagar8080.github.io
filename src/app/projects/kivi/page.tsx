@@ -1,10 +1,7 @@
-import type { Metadata } from 'next'
+import { pageMetadata, pages } from '@/lib/seo'
 import { CaseStudy, CaseStudyData } from '@/components/site/CaseStudy'
 
-export const metadata: Metadata = {
-  title: 'Kivi, a case study by Sagar Das',
-  description: 'How I’m designing Kivi, a local-first app for handing data, AI and ML tasks to an agent, with limits on what it can do and a record of what ran.',
-}
+export const metadata = pageMetadata(pages['/projects/kivi/'])
 
 const data: CaseStudyData = {
   title: 'Kivi. A desktop app for delegating data and ML work.',
@@ -61,7 +58,8 @@ const data: CaseStudyData = {
     'In development, Mac first. Long-running tasks, recovery after a crash, and the app itself are what I’m building and testing now.',
 
   links: [
-    { label: 'Kivi product page', href: '/products/kivi', accent: true },
+    { label: 'Try the Kivi demo', href: '/products/kivi/#demo', accent: true },
+    { label: 'How to model approvals', href: '/writing/approval-needs-a-data-model/' },
     { label: 'Email about Kivi', href: 'mailto:sagardas.work@gmail.com?subject=Kivi' },
   ],
 }

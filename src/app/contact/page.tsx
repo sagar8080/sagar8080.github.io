@@ -1,12 +1,9 @@
-import type { Metadata } from 'next'
+import { pageMetadata, pages } from '@/lib/seo'
 import { PageHeader } from '@/components/site/Atoms'
 import { contactLinks } from '@/lib/content'
 import './contact.css'
 
-export const metadata: Metadata = {
-  title: 'Contact Sagar Das',
-  description: 'Email, LinkedIn and GitHub for Sagar Das, and the kinds of data and AI work he can usually help with.',
-}
+export const metadata = pageMetadata(pages['/contact/'])
 
 const helpfulAreas = [
   'Building data platforms: ingestion, lakehouses, semantic layers and governance',
@@ -19,7 +16,7 @@ export default function ContactPage() {
   return (
     <div className="theme-page theme-contact">
       <div className="theme-content contact-page">
-        <PageHeader title="Contact" />
+        <PageHeader title="Contact" lede="Hiring for a data engineering role? Email me the team name, location and the problem you’re working on." />
 
         <section aria-labelledby="channels">
           <h2 id="channels" className="visually-hidden">Ways to reach me</h2>
@@ -28,6 +25,7 @@ export default function ContactPage() {
               <li key={link.id}>
                 <a
                   href={link.href}
+                  data-umami-event={`contact-${link.id}`}
                   target={link.id === 'email' ? undefined : '_blank'}
                   rel={link.id === 'email' ? undefined : 'noopener noreferrer'}
                   className="contact-channel"

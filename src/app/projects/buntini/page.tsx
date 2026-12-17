@@ -1,11 +1,8 @@
-import type { Metadata } from 'next'
+import { pageMetadata, pages } from '@/lib/seo'
 import { CaseStudy, type CaseStudyData } from '@/components/site/CaseStudy'
 import { buntini } from '@/lib/buntini'
 
-export const metadata: Metadata = {
-  title: 'Buntini, a case study by Sagar Das',
-  description: 'How I built Buntini, a desktop cat for the Mac that helps with small tasks, lets you pick the AI model, and asks before it acts.',
-}
+export const metadata = pageMetadata(pages['/projects/buntini/'])
 
 const data: CaseStudyData = {
   title: 'Buntini. A desktop cat for the Mac that helps with small tasks.',

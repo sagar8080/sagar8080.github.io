@@ -1,5 +1,9 @@
+import { pageMetadata, pages, person } from '@/lib/seo'
+import StructuredData from '@/components/site/StructuredData'
 import Portfolio from './Portfolio'
 import { getAllPosts } from '@/lib/writing'
+
+export const metadata = pageMetadata(pages['/'])
 
 export default async function HomePage() {
   const all = await getAllPosts()
@@ -12,5 +16,8 @@ export default async function HomePage() {
 
   const essayCount = all.filter((post) => post.status === 'published').length
 
-  return <Portfolio recentPosts={recentPosts} essayCount={essayCount} />
+  return <>
+    <StructuredData data={{ '@type': 'ProfilePage', mainEntity: person, url: person.url }} />
+    <Portfolio recentPosts={recentPosts} essayCount={essayCount} />
+  </>
 }

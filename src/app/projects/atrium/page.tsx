@@ -1,10 +1,7 @@
-import type { Metadata } from 'next'
+import { pageMetadata, pages } from '@/lib/seo'
 import { CaseStudy, CaseStudyData } from '@/components/site/CaseStudy'
 
-export const metadata: Metadata = {
-  title: 'Atrium, a case study by Sagar Das',
-  description: 'How I’m designing Atrium, a tool that answers questions from company documents with citations, follows document permissions, and says when it doesn’t know.',
-}
+export const metadata = pageMetadata(pages['/projects/atrium/'])
 
 const data: CaseStudyData = {
   title: 'Atrium. Answers from your company’s documents, with sources.',
@@ -59,7 +56,7 @@ const data: CaseStudyData = {
       href: 'mailto:sagardas.work@gmail.com?subject=Atrium%20design%20partner',
       accent: true,
     },
-    { label: 'Other projects', href: '/projects' },
+    { label: 'When should a RAG system refuse to answer?', href: '/writing/refusal-is-the-feature/' },
   ],
 }
 

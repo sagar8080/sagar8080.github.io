@@ -1,10 +1,7 @@
-import type { Metadata } from 'next'
+import { pageMetadata, pages } from '@/lib/seo'
 import { CaseStudy, CaseStudyData } from '@/components/site/CaseStudy'
 
-export const metadata: Metadata = {
-  title: 'Relay, a case study by Sagar Das',
-  description: 'How I’m designing Relay, a review and context tool for engineering teams that write code with AI tools.',
-}
+export const metadata = pageMetadata(pages['/projects/relay/'])
 
 const data: CaseStudyData = {
   title: 'Relay. Code review for teams that write code with AI tools.',
@@ -54,6 +51,7 @@ const data: CaseStudyData = {
     'In development. If your team is producing more AI-written code than it can review, I’d like to hear from you.',
 
   links: [
+    { label: 'How agent memory works', href: '/writing/agent-memory-as-infrastructure/' },
     {
       label: 'Email about early access',
       href: 'mailto:sagardas.work@gmail.com?subject=Relay%20early%20access',

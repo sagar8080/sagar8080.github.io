@@ -382,14 +382,14 @@ export const projects: Project[] = [
   {
     id: 'data-fusion',
     index: '01',
-    title: 'Streaming analytics on BigQuery',
+    title: 'NYC crash data pipeline on Google Cloud',
     description:
-      'A design for a streaming analytics platform on Google Cloud, with data governance and monitoring.',
+      'Our team joined crash reports with taxi trips, traffic counts and weather in scheduled PySpark batches, then analyzed the results in BigQuery.',
     image: '/gcp.jpg',
-    impact: '20M+ daily events',
+    impact: 'Four public datasets',
     category: 'DATA_ENG',
     categoryLabel: 'Data Engineering',
-    technologies: ['Google Cloud', 'Dataflow', 'BigQuery', 'Python', 'Pub/Sub'],
+    technologies: ['PySpark', 'Dataproc', 'BigQuery', 'Cloud Functions'],
     github: 'https://github.com/sagar8080/data-fusion-engineering',
   },
   {
@@ -421,14 +421,14 @@ export const projects: Project[] = [
   {
     id: 'fintech-analytics',
     index: '04',
-    title: 'Loan data prep for fintech analytics',
+    title: 'Loan data quality on AWS',
     description:
-      'Batch and incremental ETL jobs that prepare loan data for financial metrics and reporting.',
+      'Step Functions coordinates five AWS Glue jobs that profile loan data, validate records against rules stored in RDS and calculate approval rates.',
     image: '/coding.jpg',
     impact: 'Reliable recurring analytics',
     category: 'DATA_ENG',
     categoryLabel: 'Data Engineering',
-    technologies: ['Apache Spark', 'AWS', 'Python', 'Airflow'],
+    technologies: ['AWS Glue', 'Step Functions', 'Python', 'Great Expectations'],
     github: 'https://github.com/sagar8080/data-prep-for-fintech-loan-analytics',
   },
   {

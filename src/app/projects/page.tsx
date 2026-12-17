@@ -1,3 +1,4 @@
+import { pageMetadata, pages } from '@/lib/seo'
 import Link from 'next/link'
 import SplitText from '@/components/motion/SplitText'
 import Reveal from '@/components/motion/Reveal'
@@ -5,6 +6,8 @@ import { PageHeader, Tag, StatusPill } from '@/components/site/Atoms'
 import { projects as otherProjects } from '@/lib/content'
 import { caseStudies } from '@/lib/products'
 import './projects.css'
+
+export const metadata = pageMetadata(pages['/projects/'])
 
 // Filter out projects already covered as featured case studies.
 const featuredIds = new Set(['semantic-search'])
@@ -72,8 +75,7 @@ export default function ProjectsIndexPage() {
         <section className="work-group" aria-labelledby="other-work">
           <SplitText id="other-work">Other work</SplitText>
           <p className="work-group-lede">
-            Older projects and experiments. Work I did for employers is under NDA, so it isn’t
-            here.
+            Start with the <Link className="btn--text-inline" href="/writing/nyc-vehicle-crashes/">NYC pipeline architecture</Link> to see why we chose batch processing. The projects below link to the code.
           </p>
 
           <Reveal as="ul" className="work-others" stagger amount={0.1}>

@@ -1,12 +1,9 @@
-import type { Metadata } from 'next'
+import { pageMetadata, pages } from '@/lib/seo'
 import { PageHeader } from '@/components/site/Atoms'
 import WritingTimeline from '@/components/site/WritingTimeline'
 import { getAllPosts } from '@/lib/writing'
 
-export const metadata: Metadata = {
-  title: 'Writing by Sagar Das',
-  description: 'Essays on AI agents, data systems and architecture. Search the archive or browse it by year and month.',
-}
+export const metadata = pageMetadata(pages['/writing/'])
 
 export default async function WritingIndex() {
   const posts = await getAllPosts()

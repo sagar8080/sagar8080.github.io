@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Script from 'next/script'
 import { Geist, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import './tokens.css'
@@ -12,6 +13,7 @@ import SiteBackdrop from '@/components/site/SiteBackdrop'
 import SmoothScroll from '@/components/site/SmoothScroll'
 import CommandMenu from '@/components/motion/CommandMenu'
 import { getAllPosts } from '@/lib/writing'
+import { origin } from '@/lib/seo'
 
 const geist = Geist({
   subsets: ['latin'],
@@ -27,7 +29,11 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://sagar8080.github.io'),
+  metadataBase: new URL(origin),
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } : {},
+  },
   title: 'Sagar Das, data and AI engineer',
   description:
     'Sagar Das is a data and AI engineer. He builds data pipelines, lakehouses and AI agents, and writes about them.',
@@ -62,6 +68,14 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: MOTION_GATE }} />
       </head>
       <body className="min-h-screen flex flex-col">
+        {process.env.UMAMI_WEBSITE_ID && (
+          <Script
+            src="https://cloud.umami.is/script.js"
+            data-website-id={process.env.UMAMI_WEBSITE_ID}
+            data-domains="sagardas.info"
+            strategy="lazyOnload"
+          />
+        )}
         <SiteBackdrop>
           <SmoothScroll />
           <SiteNav />
