@@ -15,13 +15,24 @@
 @media (prefers-reduced-motion: no-preference) {
   html.js:not([data-motion='paused']) .split:not(.split-load):not([data-split='done']) .split-i { opacity: 0; transform: translateY(110%); }
   /* Only hold the initial frame during the delay. Let settled text render without a transform. */
-  html:not([data-motion='paused']) .split-load .split-i { animation: split-rise 0.95s var(--ease-out) backwards; animation-delay: calc(120ms + var(--i, 0) * 60ms); }
+  html:not([data-motion='paused']) .split-load .split-i {
+    animation: split-rise .95s var(--ease-out) backwards, ink-reveal 1.5s var(--ease-out) backwards;
+    animation-delay: calc(120ms + var(--i, 0) * 60ms);
+  }
+  html:not([data-motion='paused']) .split:not(.split-load):is([data-split='run'], [data-split='done']) .split-i {
+    animation: ink-reveal 1.5s var(--ease-out) calc(var(--i, 0) * 55ms) backwards;
+  }
+  html:not([data-motion='paused']) .ticker[data-shown] .ticker-face { animation: ink-reveal 2s var(--ease-out) backwards; }
   html:not([data-motion='paused']) .rise-load { animation: rise 0.9s var(--ease-out) 0.5s backwards; }
   html.js:not([data-motion='paused']) [data-reveal='self']:not([data-reveal='done']),
   html.js:not([data-motion='paused']) [data-reveal='group']:not([data-reveal='done']) [data-reveal-item] { opacity: 0; transform: translateY(24px); }
 
   html.js:not([data-motion='paused']) .ticker:not([data-shown]) .ticker-col { transform: translateY(0); }
   .ticker-col { transition: transform 1.6s var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+}
+
+@keyframes ink-reveal {
+  from { color: var(--color-accent); }
 }
 
 @keyframes split-rise {

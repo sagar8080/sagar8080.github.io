@@ -39,6 +39,7 @@ export default function SplitText({
 
     const run = () => {
       const words = el.querySelectorAll<HTMLElement>('.split-i')
+      el.dataset.split = 'run'
       const controls = animate(
         words,
         { y: ['110%', '0%'], opacity: [0, 1] },
@@ -61,7 +62,7 @@ export default function SplitText({
       {words.map((word, i) => (
         <Fragment key={i}>
           <span className="split-w">
-            <span className="split-i" style={trigger === 'load' ? ({ '--i': i } as React.CSSProperties) : undefined}>{word}</span>
+            <span className="split-i" style={{ '--i': i } as React.CSSProperties}>{word}</span>
           </span>
           {i < words.length - 1 ? ' ' : null}
         </Fragment>

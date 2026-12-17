@@ -1,6 +1,7 @@
 'use client'
 
 import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 import { useBackdropMotion } from '@/components/site/SiteBackdrop'
@@ -35,7 +36,8 @@ export default function SmoothScroll() {
 
       lenis ??= new Lenis({
         autoRaf: true,
-        lerp: 0.16,
+        // A softer glide than the default feel: each wheel step eases in and out instead of stepping.
+        lerp: 0.09,
         syncTouch: false,
         // Keep fragment history, focus and scroll margins in the browser.
         anchors: false,

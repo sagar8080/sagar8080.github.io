@@ -66,6 +66,11 @@
 }
 .home-hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: clamp(28px, 3vw, 44px); }
 .home-hero-actions .btn { font-size: 1rem; gap: 12px; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  html:not([data-motion='paused']) .btn:not(.btn--text-inline):not([aria-disabled='true']):hover { transform: translateY(-2px); }
+  html:not([data-motion='paused']) .btn:not(.btn--text-inline):active { transform: scale(.97); }
+  html:not([data-motion='paused']) .ledger-row:hover .ledger-meta { color: var(--color-ink-2); }
+}
 .home-work { border-block-start: 1px solid var(--color-rule); padding-block: clamp(40px, 4vw, 64px) var(--section-gap-s); }
 .featured-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 28px; }
 .featured-heading a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--color-accent); font-size: var(--text-sm); font-weight: 500; }
