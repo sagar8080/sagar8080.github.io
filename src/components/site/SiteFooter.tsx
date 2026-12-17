@@ -1,3 +1,4 @@
+import { ArrowUp } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { BackdropControl } from '@/components/site/SiteBackdrop'
@@ -17,6 +18,7 @@ export default function SiteFooter() {
 
           <nav aria-label="Footer">
             <ul className="site-footer-links">
+              <li><FooterLink href="/products">Products</FooterLink></li>
               <li><FooterLink href="/projects">Projects</FooterLink></li>
               <li><FooterLink href="/writing">Writing</FooterLink></li>
               <li><FooterLink href="/#photographs">Photos</FooterLink></li>
@@ -36,6 +38,7 @@ export default function SiteFooter() {
           <div className="site-footer-tools">
             <CommandMenuHint className="site-footer-search" />
             <BackdropControl />
+            <a href="#main-content" className="footer-up">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
           </div>
         </div>
       </div>

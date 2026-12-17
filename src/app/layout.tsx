@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Geologica, JetBrains_Mono } from 'next/font/google'
+import { Geist, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import './tokens.css'
 import './base.css'
@@ -12,12 +12,10 @@ import SiteBackdrop from '@/components/site/SiteBackdrop'
 import CommandMenu from '@/components/motion/CommandMenu'
 import { getAllPosts } from '@/lib/writing'
 
-// Geologica, variable, with its sharpened-corner axis for the heads.
-const geologica = Geologica({
+const geist = Geist({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-sans',
-  axes: ['SHRP'],
 })
 
 const jetbrainsMono = JetBrains_Mono({
@@ -33,7 +31,7 @@ export const metadata: Metadata = {
   description:
     'Sagar Das is a data and AI engineer. He builds data pipelines, lakehouses and AI agents, and writes about them.',
   keywords:
-    'Data Engineer, AI Engineer, Data Platforms, Lakehouse, Retrieval, Kivi, Buntini',
+    'Data Engineer, AI Engineer, Data Platforms, Lakehouse, Retrieval, Kivi, Buntini, Stashed',
   authors: [{ name: 'Sagar Das' }],
   openGraph: {
     title: 'Sagar Das, data and AI engineer',
@@ -43,7 +41,7 @@ export const metadata: Metadata = {
   },
 }
 
-export const viewport = { colorScheme: 'dark' }
+export const viewport = { colorScheme: 'light' }
 
 // Set before first paint: lets motion.css hold reveal start states only when scripting runs.
 const MOTION_GATE = "document.documentElement.classList.add('js');try{if(localStorage.getItem('motion')==='paused')document.documentElement.dataset.motion='paused'}catch(e){}"
@@ -58,7 +56,7 @@ export default async function RootLayout({
     .map(({ slug, title, date }) => ({ slug, title, date }))
 
   return (
-    <html lang="en" className={`${geologica.variable} ${jetbrainsMono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${jetbrainsMono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION_GATE }} />
       </head>

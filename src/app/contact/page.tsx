@@ -19,10 +19,7 @@ export default function ContactPage() {
   return (
     <div className="theme-page theme-contact">
       <div className="theme-content contact-page">
-        <PageHeader
-          title="Contact"
-          lede="I’m open to full-time roles, consulting and collaborations, or just talking through a problem. Email is the best way to reach me, and I try to reply within a working day."
-        />
+        <PageHeader title="Contact" />
 
         <section aria-labelledby="channels">
           <h2 id="channels" className="visually-hidden">Ways to reach me</h2>

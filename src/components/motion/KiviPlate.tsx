@@ -16,6 +16,7 @@
 import { animate, motion, useInView, useMotionValue, useTransform } from 'framer-motion'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { usePrefersReducedMotion } from '@/components/motion/usePrefersReducedMotion'
+import { usePreviewIndex } from './ProductSurface'
 import { useMotionPreference } from '@/components/site/SiteBackdrop'
 
 const TASK = 'Find out why a pipeline got expensive'
@@ -78,20 +79,21 @@ export default function KiviPlate() {
   const reduced = usePrefersReducedMotion()
   const { paused } = useMotionPreference()
   const still = paused || reduced
+  const selected = usePreviewIndex()
   const [stage, setStage] = useState(STILL_STAGE)
 
   useFit(full, 560, 330)
   useFit(compact, 320, 146)
 
   useEffect(() => {
-    if (still || !visible) return
+    if (still || !visible || selected !== null) return
     const timer = window.setTimeout(() => setStage((s) => (s + 1) % (DONE + 1)), HOLD[stage])
     return () => window.clearTimeout(timer)
-  }, [still, visible, stage])
+  }, [still, visible, stage, selected])
 
   // Each stage's budget is what has been spent by its end. It eases in over
   // the run and settles back when a new task starts.
-  const shown = still ? STILL_STAGE : stage
+  const shown = selected ?? (still ? STILL_STAGE : stage)
   const target = STAGES[Math.min(shown, DONE - 1)].budget
   const budget = useMotionValue<number>(STAGES[STILL_STAGE].budget)
   const budgetText = useTransform(budget, (v) => `${Math.round(v * 100)}% used`)
@@ -112,8 +114,9 @@ export default function KiviPlate() {
   const reach = Math.min(shown, DONE - 1)
 
   return (
-    <div ref={root} className="kivi-plate-wrap" aria-hidden="true">
-      <svg ref={full} viewBox="0 0 560 330" className="kivi-plate kivi-plate--full" fill="none">
+    <div ref={root} className="kivi-plate-wrap">
+      <span className="visually-hidden" aria-live="polite">{selected !== null ? status : ''}</span>
+      <svg aria-hidden="true" ref={full} viewBox="0 0 560 330" className="kivi-plate kivi-plate--full" fill="none">
         <g className="kp-status" data-live={live ? '' : undefined}>
           <text x={8} y={12} className="kp-muted">
             Example task
@@ -181,7 +184,7 @@ export default function KiviPlate() {
         </text>
       </svg>
 
-      <svg ref={compact} viewBox="0 0 320 146" className="kivi-plate kivi-plate--compact" fill="none">
+      <svg aria-hidden="true" ref={compact} viewBox="0 0 320 146" className="kivi-plate kivi-plate--compact" fill="none">
         <g className="kp-status" data-live={live ? '' : undefined}>
           <text x={8} y={10} className="kp-muted">
             Example task

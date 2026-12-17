@@ -1,29 +1,29 @@
 'use client'
 
-// The hero's picture is the work itself, drawn small. Events, documents and API
+// The demo is the work itself, drawn small. Events, documents and API
 // calls come in at the top, each with its own packet shape. Validation runs
 // three checks against the data contracts; about one record in seven fails one
 // and is held in quarantine. The rest are cleaned, joined and embedded, and land
-// as rows in a versioned lakehouse table, which commits every ten rows. The
+// as rows in a versioned lakehouse table, which commits in batches. The
 // agent at the bottom answers a question about those rows by drawing a line to
-// each row it used, in the lime that means found, and logs the answer. Press it
+// each row it used, in cobalt, and logs the answer. Press it
 // to ask the next question.
 //
 // Motion, after motion.dev: one requestAnimationFrame loop moves the packets
 // and lights the checks, citations draw in with pathLength, the dot grid lights
-// under the pointer through springs (stiffness 200, damping 18), and the figure
-// fades with the hero's scroll progress. The loop pauses off screen, on a hidden
-// tab and when the site's motion is paused. Under reduced motion, and without
-// scripting, the same still frame is drawn: six rows in, three of them cited.
+// under the pointer through springs (stiffness 200, damping 18). The loop
+// pauses off screen, on a hidden tab and when the site's motion is paused.
+// With reduced motion the demo shows six rows and cites three of them.
 
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useSpring } from 'framer-motion'
 import { Check } from 'lucide-react'
+import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react'
 import { useMotionPreference } from '@/components/site/SiteBackdrop'
 
 // ── Geometry, in viewBox units. ─────────────────────────────────────────────
-const VIEW = { x: -2, y: -2, w: 506, h: 580 }
+const TABLE_Y = 300
 const MID = 250
 const BUS_Y = 100
 const HELD_Y = 156
@@ -41,8 +41,6 @@ const CONTRACTS: Box = { label: 'Contracts', sub: 'Rules per source', x: 0, y: 1
 const VALIDATE: Box = { label: 'Validate', x: 160, y: 124, w: 180, h: 64, tone: 'stage' }
 const QUARANTINE: Box = { label: 'Quarantine', x: 372, y: 132, w: 128, h: 48, tone: 'held' }
 const TRANSFORM: Box = { label: 'Transform', sub: 'Clean, join, embed', x: 160, y: 216, w: 180, h: 48, tone: 'stage' }
-const AGENT = { x: 166, y: 530, w: 168, h: 44 }
-const RUN_LOG: Box = { label: 'Run log', x: 372, y: 530, w: 128, h: 44, tone: 'ref' }
 // The boxes packets pass behind, in the order the loop checks them.
 const HOT_BOXES = [...SOURCES, VALIDATE, QUARANTINE, TRANSFORM]
 
@@ -54,20 +52,34 @@ const CHECKS = [
 ]
 const CHIP = { y: VALIDATE.y + 36, h: 16 }
 
-// The table: a header, then ten rows. A row is one record.
-const TABLE = { x: 40, y: 300, w: 420, h: 184 }
-const HEAD_H = 20
-const ROW_H = 16
-const ROWS = 10
-const rowY = (i: number) => TABLE.y + HEAD_H + i * ROW_H
-const COL = { id: 68, src: 86, srcText: 96, time: 170, payload: 244, vector: 394 }
-const HEADINGS = [
-  { label: '#', x: COL.id, end: true },
-  { label: 'Source', x: COL.src - 4 },
-  { label: 'Landed', x: COL.time },
-  { label: 'Payload', x: COL.payload },
-  { label: 'Vector', x: COL.vector - 2 },
-]
+// Keep the row numbers, source and timestamp readable on phones. The agent,
+// citation lines and viewBox follow the table when the rows grow taller.
+const ROWS = 8
+function layout(compact: boolean) {
+  const HEAD_H = compact ? 32 : 20
+  const ROW_H = compact ? 25 : 17
+  const TABLE = { x: 40, y: TABLE_Y, w: 420, h: HEAD_H + ROW_H * ROWS + 4 }
+  const rowY = (i: number) => TABLE.y + HEAD_H + i * ROW_H
+  const COL = compact
+    ? { id: 82, src: 108, srcText: 122, time: 264, payload: 0, vector: 386 }
+    : { id: 68, src: 86, srcText: 96, time: 170, payload: 244, vector: 394 }
+  const HEADINGS = [
+    { label: '#', x: COL.id, end: true },
+    { label: 'Source', x: COL.src - 4 },
+    { label: 'Landed', x: COL.time },
+    ...(compact ? [] : [{ label: 'Payload', x: COL.payload }]),
+    { label: 'Vector', x: COL.vector - 2 },
+  ]
+  const bottom = TABLE.y + TABLE.h
+  const AGENT = { x: 166, y: bottom + 46, w: 168, h: compact ? 64 : 44 }
+  const RUN_LOG: Box = { label: 'Run log', x: 372, y: AGENT.y, w: 128, h: AGENT.h, tone: 'ref' }
+  const QUERY = `M${MID} ${bottom} V${AGENT.y}`
+  const LOG = `M${AGENT.x + AGENT.w} ${AGENT.y + AGENT.h / 2} H${RUN_LOG.x}`
+  const VIEW = { x: -3, y: 24, w: 506, h: AGENT.y + AGENT.h - 18 }
+  return { HEAD_H, ROW_H, TABLE, rowY, COL, HEADINGS, AGENT, RUN_LOG, QUERY, LOG, VIEW }
+}
+const wideLayout = layout(false)
+const narrowLayout = layout(true)
 
 // ── Routes: orthogonal wires with rounded corners, walked by distance. ──────
 type Corner = readonly [x: number, y: number, radius?: number]
@@ -115,17 +127,15 @@ function pointAt(route: Route, distance: number): [number, number] {
 // the hop to quarantine, the contracts feeding validation, the agent's line to
 // the table and its line to the run log.
 const BUS = buildRoute([[72, 76], [72, BUS_Y, 8], [428, BUS_Y, 8], [428, 76]]).d
-const TRUNK = `M${MID} 76 V${TABLE.y}`
+const TRUNK = `M${MID} 76 V${TABLE_Y}`
 const HELD = `M${VALIDATE.x + VALIDATE.w} ${HELD_Y} H${QUARANTINE.x}`
 const REF = `M${CONTRACTS.x + CONTRACTS.w} ${HELD_Y} H${VALIDATE.x}`
-const QUERY = `M${MID} ${TABLE.y + TABLE.h} V${AGENT.y}`
-const LOG = `M${AGENT.x + AGENT.w} ${AGENT.y + AGENT.h / 2} H${RUN_LOG.x}`
 
 // The paths packets ride: from each source to the table, or to quarantine.
 // Route 2k carries kind k to the table; route 2k + 1 holds it.
 const viaBus = (x: number): Corner[] => (x === MID ? [[MID, 52]] : [[x, 52], [x, BUS_Y, 8], [MID, BUS_Y, 8]])
 const ROUTES: Route[] = [72, MID, 428].flatMap((x) => [
-  buildRoute([...viaBus(x), [MID, TABLE.y]]),
+  buildRoute([...viaBus(x), [MID, TABLE_Y]]),
   buildRoute([...viaBus(x), [MID, HELD_Y, 6], [QUARANTINE.x + QUARANTINE.w / 2, HELD_Y]], true),
 ])
 
@@ -187,49 +197,29 @@ const list = (cells: number[]) => {
 const indexes = (rows: Row[], keep: (row: Row) => boolean) => rows.flatMap((row, i) => (keep(row) ? [i] : []))
 
 type Answer = { cells: number[]; text: string }
-const QUESTIONS: { ask: string; answer: (rows: Row[]) => Answer }[] = [
-  {
-    ask: 'Which records came from the APIs?',
-    answer: (rows) => {
-      const cells = indexes(rows, (r) => r.kind === 2).slice(-3)
-      if (!cells.length) return { cells, text: 'None in this version yet.' }
-      return { cells, text: `${cells.length > 1 ? 'Records' : 'Record'} ${list(cells)} came from the APIs.` }
-    },
-  },
-  {
-    ask: 'Which documents landed most recently?',
-    answer: (rows) => {
-      const cells = indexes(rows, (r) => r.kind === 1).slice(-3)
-      if (!cells.length) return { cells, text: 'No documents in this version yet.' }
-      return { cells, text: cells.length > 1 ? `Records ${list(cells)} are the latest documents.` : `Record ${list(cells)} is the latest document.` }
-    },
-  },
-  {
-    ask: 'Which records landed last?',
-    answer: (rows) => {
-      const cells = rows.map((_, i) => i).slice(-3)
-      return { cells, text: `${cells.length > 1 ? 'Records' : 'Record'} ${list(cells)} landed last.` }
-    },
-  },
-  {
-    ask: 'Which events came in first?',
-    answer: (rows) => {
-      const cells = indexes(rows, (r) => r.kind === 0).slice(0, 3)
-      if (!cells.length) return { cells, text: 'No events in this version yet.' }
-      return { cells, text: cells.length > 1 ? `Records ${list(cells)} are the first events.` : `Record ${list(cells)} is the first event.` }
-    },
-  },
+const QUESTIONS = [
+  { ask: 'First API calls?', kind: 2, first: true, empty: 'No API calls yet.' },
+  { ask: 'Most recent documents?', kind: 1, empty: 'No documents yet.' },
+  { ask: 'Which rows arrived last?', kind: null, empty: '' },
+  { ask: 'Which events arrived first?', kind: 0, empty: 'No events yet.', first: true },
 ]
 
-const PROMPT = 'Click “Ask the agent” to ask it about the table. It shows the rows it used.'
-const EMPTY = 'The table was just committed, so it’s empty. Ask again in a moment.'
+function answer(q: number, rows: Row[]): Answer {
+  const { kind, first, empty } = QUESTIONS[q]
+  const matches = indexes(rows, (row) => kind === null || row.kind === kind)
+  const cells = first ? matches.slice(0, 3) : matches.slice(-3)
+  const text = cells.length ? `${cells.length === 1 ? 'Row' : 'Rows'} ${list(cells)}.` : empty
+  return { cells, text }
+}
+
+const PROMPT = 'Ask about this batch.'
 
 type Citation = { key: number; q: number; cells: number[]; text: string; instant: boolean }
 
 // Each citation climbs from the agent, along a lane, up a gutter left of the
 // table and into its row. The topmost row takes the outermost gutter and the
 // lowest lane, so no two lines cross.
-function citePaths(cells: number[]) {
+function citePaths(cells: number[], { TABLE, rowY, AGENT, ROW_H }: ReturnType<typeof layout>) {
   const n = cells.length
   return cells.map((cell, j) => {
     const gutter = TABLE.x - 8 - (n - 1 - j) * 8
@@ -256,15 +246,12 @@ const STILL_PACKETS = (
   ] as const
 ).map(([route, x, y]): { route: number; d: number } => ({ route, d: nearest(ROUTES[route], x, y) }))
 const STILL_GEOMETRY = STILL_PACKETS.map((p) => packetGeometry(ROUTES[p.route], p.d))
-const FIRST: Citation = { key: 0, q: 0, ...QUESTIONS[0].answer(STILL_ROWS), instant: true }
-// Where the counts stand in the still frame: version 3, so twenty rows were
-// committed before these six.
-const START = { version: 3, records: 26, held: 4, logged: 1 }
+const FIRST: Citation = { key: 0, q: 0, ...answer(0, STILL_ROWS), instant: true }
+const START = { version: 3, records: 2 * ROWS + STILL_ROWS.length, held: 4, logged: 1 }
 
 const POOL = 16
 const SPEED = 150
 const HOLD = 3000
-const CITE_AT = [6]
 
 function Glyph({ kind, x, y, className = 'flow-glyph' }: { kind: Kind; x: number; y: number; className?: string }) {
   if (kind === 0) return <circle cx={x} cy={y} r={3} className={className} />
@@ -274,10 +261,11 @@ function Glyph({ kind, x, y, className = 'flow-glyph' }: { kind: Kind; x: number
 
 function BoxNode({ box, sub, hotRef }: { box: Box; sub?: string; hotRef?: (el: SVGGElement | null) => void }) {
   const text = sub ?? box.sub
+  const titleY = box.h === 64 ? 25 : 17
   return (
     <g ref={hotRef} className={`flow-node flow-node--${box.tone}`}>
-      <rect x={box.x} y={box.y} width={box.w} height={box.h} rx={4} className="flow-node-box" />
-      <text x={box.x + 14} y={box.y + (text ? 17 : 18)} className={`flow-node-title${text ? ' has-sub' : ''}`}>
+      <rect x={box.x} y={box.y} width={box.w} height={box.h} rx={8} className="flow-node-box" />
+      <text x={box.x + 14} y={box.y + titleY} className={`flow-node-title${text ? ' has-sub' : ''}`}>
         {box.label}
       </text>
       {text && (
@@ -301,20 +289,23 @@ function place(el: SVGGElement, g: Geometry) {
   head?.setAttribute('transform', `translate(${g.x} ${g.y})`)
 }
 
-export default function PipelineFlow() {
-  const figure = useRef<HTMLElement>(null)
+export default function PipelineFlow({ showAgent }: { showAgent: boolean }) {
   const svg = useRef<SVGSVGElement>(null)
+  const [compact, setCompact] = useState(false)
+  const diagram = compact ? narrowLayout : wideLayout
+  const { HEAD_H, ROW_H, TABLE, rowY, COL, HEADINGS, AGENT, RUN_LOG, QUERY, LOG, VIEW } = diagram
   const packetEls = useRef<(SVGGElement | null)[]>([])
   const boxEls = useRef<(SVGGElement | null)[]>([])
   const chipEls = useRef<(SVGGElement | null)[]>([])
   const refWire = useRef<SVGPathElement>(null)
-  const live = useRef({ rows: STILL_ROWS, records: START.records, held: START.held, serial: STILL_ROWS.length, citing: false, committing: false, key: 0, q: 1, stamped: false })
+  const live = useRef({ rows: STILL_ROWS, records: START.records, held: START.held, serial: STILL_ROWS.length, citing: true, key: 0, q: 1, stamped: false })
   const citeTimer = useRef(0)
-  const timers = useRef<number[]>([])
+  const lastRequest = useRef(0)
+  const timers = useRef(new Set<number>())
 
   const { paused } = useMotionPreference()
-  const reduced = useReducedMotion()
-  const still = paused || !!reduced
+  const reduced = usePrefersReducedMotion()
+  const still = paused || reduced
 
   const [rows, setRows] = useState<Row[]>(STILL_ROWS)
   const [landed, setLanded] = useState(-1)
@@ -322,54 +313,36 @@ export default function PipelineFlow() {
   const [records, setRecords] = useState(START.records)
   const [held, setHeld] = useState(START.held)
   const [logged, setLogged] = useState(START.logged)
-  const [committing, setCommitting] = useState(false)
   const [running, setRunning] = useState(false)
   const [citation, setCitation] = useState<Citation | null>(FIRST)
-  const [stillCitation, setStillCitation] = useState<Citation>(FIRST)
   const [spoken, setSpoken] = useState('')
 
-  // The dot grid lights under the pointer, through Motion's physics springs.
+  // The dot grid lights under the pointer.
   const spotX = useSpring(MID, { stiffness: 200, damping: 18, mass: 1 })
   const spotY = useSpring(290, { stiffness: 200, damping: 18, mass: 1 })
   const spotOpacity = useSpring(0, { stiffness: 160, damping: 26 })
 
-  // The hero's scroll progress fades and lowers the figure.
-  const { scrollYProgress } = useScroll({ target: figure, offset: ['start start', 'end start'] })
-  const fade = useTransform(scrollYProgress, [0, 1], [1, 0.2])
-  const lift = useTransform(scrollYProgress, [0, 1], [0, 60])
-
   const later = useCallback((fn: () => void, ms: number) => {
-    timers.current.push(window.setTimeout(fn, ms))
+    const pending = timers.current
+    const id = window.setTimeout(() => {
+      pending.delete(id)
+      fn()
+    }, ms)
+    pending.add(id)
   }, [])
-
-  const commitIfFull = useCallback(() => {
-    const s = live.current
-    if (s.rows.length < ROWS || s.citing || s.committing) return
-    s.committing = true
-    setCommitting(true)
-    setVersion((v) => v + 1)
-    later(() => {
-      s.rows = []
-      s.committing = false
-      setRows([])
-      setLanded(-1)
-      setCommitting(false)
-    }, 900)
-  }, [later])
 
   const endCitation = useCallback(() => {
     live.current.citing = false
     setCitation(null)
-    commitIfFull()
-  }, [commitIfFull])
+  }, [])
 
   const cite = useCallback(
-    (byUser: boolean) => {
+    (byUser: boolean, question?: number) => {
       const s = live.current
-      const table = still ? STILL_ROWS : s.committing ? [] : s.rows
-      const q = s.q
-      s.q = (s.q + 1) % QUESTIONS.length
-      const { cells, text } = table.length ? QUESTIONS[q].answer(table) : { cells: [], text: EMPTY }
+      const q = question ?? s.q
+      s.q = (q + 1) % QUESTIONS.length
+      if (byUser) lastRequest.current = Date.now()
+      const { cells, text } = answer(q, s.rows)
       s.key += 1
       const next: Citation = { key: s.key, q, cells, text, instant: still }
       if (byUser) setSpoken(`${QUESTIONS[q].ask} ${text}`)
@@ -378,32 +351,45 @@ export default function PipelineFlow() {
         if (still) setLogged((n) => n + 1)
         else later(() => setLogged((n) => n + 1), 1300)
       }
+      s.citing = true
       if (still) {
-        setStillCitation(next)
+        setCitation(next)
         return
       }
       window.clearTimeout(citeTimer.current)
-      s.citing = cells.length > 0
       setCitation(next)
       citeTimer.current = window.setTimeout(endCitation, cells.length ? HOLD : 1800)
     },
     [still, endCitation, later],
   )
 
+  // Let a visitor finish reading their own answer before the next automatic query.
+  useEffect(() => {
+    if (!showAgent || still) return
+    const timer = window.setTimeout(() => {
+      if (Date.now() - lastRequest.current >= HOLD && !live.current.citing) cite(false, 2)
+    }, 700)
+    return () => window.clearTimeout(timer)
+  }, [showAgent, still, cite])
+
   const arrive = useCallback(
     (kind: Kind) => {
       const s = live.current
-      if (s.committing || s.rows.length >= ROWS) return
+      // Keep an answer tied to the rows on screen as new packets arrive.
+      if (s.citing && (s.key > 0 || s.rows.length === ROWS)) return
+      if (s.rows.length === ROWS) {
+        setVersion((v) => v + 1)
+        s.rows = []
+      }
       s.serial += 1
       s.records += 1
       s.rows = [...s.rows, { kind, time: clock(), seed: s.serial }]
       setRows(s.rows)
       setRecords(s.records)
       setLanded(s.rows.length - 1)
-      if (CITE_AT.includes(s.rows.length) && !s.citing) cite(false)
-      commitIfFull()
+      if (s.rows.length === ROWS && !s.citing) cite(false)
     },
-    [cite, commitIfFull],
+    [cite],
   )
 
   const hold = useCallback(() => {
@@ -418,7 +404,9 @@ export default function PipelineFlow() {
     const fit = () => {
       const box = el.getBoundingClientRect()
       if (!box.width || !box.height) return
-      const scale = Math.min(box.width / VIEW.w, box.height / VIEW.h)
+      setCompact(box.width < 395)
+      const view = el.viewBox.baseVal
+      const scale = Math.min(box.width / view.width, box.height / view.height)
       el.style.setProperty('--flow-k', (1 / scale).toFixed(3))
     }
     const ro = new ResizeObserver(fit)
@@ -437,9 +425,7 @@ export default function PipelineFlow() {
     if (still) return
     const s = live.current
     // Whatever answer is showing stays up for one hold, then the loop takes over.
-    s.citing = true
-    window.clearTimeout(citeTimer.current)
-    citeTimer.current = window.setTimeout(endCitation, HOLD)
+    if (s.citing) citeTimer.current = window.setTimeout(endCitation, HOLD)
 
     const packets = packetEls.current.map((el, i) => {
       const route = STILL_PACKETS[i]?.route ?? -1
@@ -548,7 +534,6 @@ export default function PipelineFlow() {
       io.disconnect()
       document.removeEventListener('visibilitychange', wake)
       window.clearTimeout(citeTimer.current)
-      s.citing = false
       setRunning(false)
     }
   }, [still, arrive, hold, endCitation])
@@ -563,37 +548,38 @@ export default function PipelineFlow() {
     spotOpacity.set(1)
   }
 
-  const onKeyDown = (event: KeyboardEvent<SVGGElement>) => {
+  const onKeyDown = (event: KeyboardEvent<SVGGElement>, question?: number) => {
     if (event.key !== 'Enter' && event.key !== ' ') return
     event.preventDefault()
-    cite(true)
+    cite(true, question)
   }
 
-  const shown = still ? stillCitation : citation
-  const shownRows = still ? STILL_ROWS : rows
-  const paths = shown ? citePaths(shown.cells) : []
+  const shown = citation
+  const paths = shown ? citePaths(shown.cells, diagram) : []
   const answering = !!shown && shown.cells.length > 0
   const ghosts = Math.min(2, version - 1)
 
   return (
-    <motion.figure ref={figure} className="flow" style={{ opacity: fade, y: still ? 0 : lift }}>
-      <div className="flow-rise rise-load">
+    <figure className="flow" aria-label="Interactive data pipeline">
+      <div className="flow-diagram">
         <svg
           ref={svg}
           className="flow-svg"
           viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`}
           role="group"
           aria-labelledby="flow-title"
+          aria-describedby="flow-description"
           onPointerMove={onPointerMove}
           onPointerLeave={() => spotOpacity.set(0)}
         >
-          <title id="flow-title">
-            Diagram of a small data pipeline. Events from a Kafka stream, PDF and HTML documents, and REST API data pass
+          <title id="flow-title">Data pipeline</title>
+          <desc id="flow-description">
+            Events from a Kafka stream, PDF and HTML documents, and REST API data pass
             schema, PII and duplicate checks set by data contracts, and about one record in seven fails a check and is
             held in quarantine for review. The rest are cleaned, joined and embedded, then written as rows to a
-            versioned lakehouse table that commits a new version every ten rows. An AI agent answers questions about the
+            versioned lakehouse table that commits a new version every {ROWS} rows. An AI agent answers questions about the
             table, shows which rows it used, and records each answer in a run log.
-          </title>
+          </desc>
           <defs>
             <pattern id="flow-dots" width="16" height="16" patternUnits="userSpaceOnUse">
               <circle cx="8" cy="8" r="1" className="flow-dot" />
@@ -622,17 +608,6 @@ export default function PipelineFlow() {
             <rect x={VIEW.x} y={VIEW.y} width={VIEW.w} height={VIEW.h} fill="url(#flow-dots-lit)" mask="url(#flow-spot)" />
           </g>
 
-          {/* The pipeline's state: lime only while it is actually running. */}
-          <g className="flow-status" data-live={running && !still ? '' : undefined} aria-hidden="true">
-            <circle cx={4} cy={8} r={3.5} className="flow-status-dot" />
-            <text x={14} y={8} className="flow-small">
-              {running && !still ? 'Running' : 'Paused'}
-            </text>
-            <text x={500} y={8} className="flow-small flow-status-count">
-              {records} records landed
-            </text>
-          </g>
-
           <g aria-hidden="true">
             <path d={BUS} className="flow-wire" />
             <path d={TRUNK} className="flow-wire" />
@@ -640,6 +615,12 @@ export default function PipelineFlow() {
             <path ref={refWire} d={REF} className="flow-wire flow-wire--ref" />
             <path d={QUERY} className="flow-wire" />
             <path d={LOG} className="flow-wire" />
+          </g>
+
+          <g className="flow-trails" aria-hidden="true">
+            {SOURCES.map((source, i) => (
+              <path key={source.label} d={ROUTES[i * 2].d} pathLength={100} />
+            ))}
           </g>
 
           {/* Remounted when motion stops or starts, so the still frame is always drawn fresh. */}
@@ -675,7 +656,7 @@ export default function PipelineFlow() {
                   }}
                   className="flow-node flow-node--stage"
                 >
-                  <rect x={box.x} y={box.y} width={box.w} height={box.h} rx={4} className="flow-node-box" />
+                  <rect x={box.x} y={box.y} width={box.w} height={box.h} rx={8} className="flow-node-box" />
                   <text x={box.x + 14} y={box.y + 18} className="flow-node-title flow-node-title--checks">
                     {box.label}
                   </text>
@@ -698,7 +679,7 @@ export default function PipelineFlow() {
                 <BoxNode
                   key={box.label}
                   box={box}
-                  sub={box === QUARANTINE ? `${held} held for review` : undefined}
+                  sub={box === QUARANTINE ? `${held} held` : undefined}
                   hotRef={(el) => {
                     boxEls.current[i] = el
                   }}
@@ -710,12 +691,23 @@ export default function PipelineFlow() {
             <BoxNode box={CONTRACTS} />
           </g>
 
-          <g className="flow-table" data-commit={committing && !still ? '' : undefined} aria-hidden="true">
+          {SOURCES.map(({ kind, x, y, w, h, label }) => {
+            const q = QUESTIONS.findIndex(item => item.kind === kind)
+            return (
+              <g key={label} className="flow-source" role="button" tabIndex={0}
+                aria-label={`Trace ${label === "APIs" ? label : label.toLowerCase()}`} onKeyDown={event => onKeyDown(event, q)}
+                onClick={() => cite(true, q)}>
+                <title>{QUESTIONS[q].ask}</title>
+                <rect x={x} y={y} width={w} height={h} rx={8} />
+              </g>
+            )
+          })}
+          <g className="flow-table" aria-hidden="true">
             <text x={TABLE.x} y={TABLE.y - 12} className="flow-table-label flow-small">
-              Lakehouse table
+              Lakehouse · v{version}
             </text>
-            <text x={TABLE.x + TABLE.w} y={TABLE.y - 12} className="flow-table-label flow-table-version flow-small">
-              version {version}
+            <text x={TABLE.x + TABLE.w} y={TABLE.y - 12} className="flow-status flow-small" data-live={running && !still ? '' : undefined}>
+              {records} records landed
             </text>
             {/* Earlier versions, stacked behind the current one. */}
             {Array.from({ length: ghosts }, (_, g) => ghosts - g).map((g) => (
@@ -734,7 +726,7 @@ export default function PipelineFlow() {
               d={Array.from({ length: ROWS }, (_, i) => `M${TABLE.x + 4} ${rowY(i)} H${TABLE.x + TABLE.w - 4}`).join(' ')}
             />
             {Array.from({ length: ROWS }, (_, i) => {
-              const row = shownRows[i]
+              const row = rows[i]
               const cited = shown ? shown.cells.indexOf(i) : -1
               const y = rowY(i)
               const cy = y + ROW_H / 2
@@ -762,8 +754,10 @@ export default function PipelineFlow() {
                       <text x={COL.time} y={cy} className="flow-row-text flow-row-time flow-small">
                         {row.time}
                       </text>
-                      <rect x={COL.payload} y={cy - 2} width={shape.w1} height={4} rx={2} className="flow-row-bar" />
-                      <rect x={COL.payload + shape.w1 + 6} y={cy - 2} width={shape.w2} height={4} rx={2} className="flow-row-bar" />
+                      {!compact && <>
+                        <rect x={COL.payload} y={cy - 2} width={shape.w1} height={4} rx={2} className="flow-row-bar" />
+                        <rect x={COL.payload + shape.w1 + 6} y={cy - 2} width={shape.w2} height={4} rx={2} className="flow-row-bar" />
+                      </>}
                       <path
                         className="flow-row-vector"
                         d={shape.ticks.map((h, t) => `M${COL.vector + t * 7} ${cy - h / 2} v${h}`).join(' ')}
@@ -804,47 +798,47 @@ export default function PipelineFlow() {
           </AnimatePresence>
 
           <g aria-hidden="true">
-            <BoxNode box={RUN_LOG} sub={`${logged} ${logged === 1 ? 'answer' : 'answers'} logged`} />
+            <BoxNode box={RUN_LOG} sub={`${logged} ${logged === 1 ? 'answer' : 'answers'}`} />
           </g>
 
-          <motion.g className="flow-agent" role="button" tabIndex={0} aria-label="Ask the agent" onClick={() => cite(true)} onKeyDown={onKeyDown} whileTap={{ scale: 0.97 }}>
+          <motion.g className="flow-agent" role="button" tabIndex={0} aria-label="Ask the agent" onClick={() => cite(true)} onKeyDown={event => onKeyDown(event)} whileTap={{ scale: 0.97 }}>
             <rect x={AGENT.x - 10} y={AGENT.y - 9} width={AGENT.w + 20} height={AGENT.h + 14} className="flow-agent-hit" />
             <rect x={AGENT.x - 5} y={AGENT.y - 5} width={AGENT.w + 10} height={AGENT.h + 10} rx={7} className="flow-agent-ring" />
-            <rect x={AGENT.x} y={AGENT.y} width={AGENT.w} height={AGENT.h} rx={4} className="flow-node-box" />
+            <rect x={AGENT.x} y={AGENT.y} width={AGENT.w} height={AGENT.h} rx={8} className="flow-node-box" />
             <text x={AGENT.x + AGENT.w / 2} y={AGENT.y + AGENT.h / 2} className="flow-agent-label">
               Ask the agent
             </text>
           </motion.g>
         </svg>
-
-        <figcaption className="flow-caption">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={shown ? `answer-${shown.key}` : 'prompt'}
-              className="flow-caption-body"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: still ? 0 : 0.18 }}
-            >
-              {shown ? (
-                <>
-                  <span className="flow-caption-q">{QUESTIONS[shown.q].ask}</span>
-                  <span className="flow-caption-a" data-answer={answering ? '' : undefined}>
-                    {answering && <Check className="flow-caption-mark" size={16} strokeWidth={2} aria-hidden="true" />}
-                    {shown.text}
-                  </span>
-                </>
-              ) : (
-                <span className="flow-caption-q">{PROMPT}</span>
-              )}
-            </motion.span>
-          </AnimatePresence>
-        </figcaption>
-        <p className="sr-only" aria-live="polite">
-          {spoken}
-        </p>
       </div>
-    </motion.figure>
+
+      <figcaption className="flow-caption">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={shown ? `answer-${shown.key}` : 'prompt'}
+            className="flow-caption-body"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: still ? 0 : 0.18 }}
+          >
+            {shown ? (
+              <>
+                <span className="flow-caption-q">{QUESTIONS[shown.q].ask}</span>
+                <span className="flow-caption-a" data-answer={answering ? '' : undefined}>
+                  {answering && <Check className="flow-caption-mark" size={16} strokeWidth={2} aria-hidden="true" />}
+                  {shown.text}
+                </span>
+              </>
+            ) : (
+              <span className="flow-caption-q">{PROMPT}</span>
+            )}
+          </motion.span>
+        </AnimatePresence>
+      </figcaption>
+      <p className="sr-only" aria-live="polite">
+        {spoken}
+      </p>
+    </figure>
   )
 }

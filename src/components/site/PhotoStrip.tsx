@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
 import { usePrefersReducedMotion } from '@/components/motion/usePrefersReducedMotion'
 import { photos } from '@/lib/content'
+import { useMotionPreference } from './SiteBackdrop'
 import Lightbox from '@/components/site/Lightbox'
 import { photoAssets } from '@/components/site/photo-assets'
 
@@ -19,7 +20,8 @@ export default function PhotoStrip() {
   const [openedFrom, setOpenedFrom] = useState<number | null>(null)
   // Hydration-safe: the button's label and icon are built from this.
   const reduced = usePrefersReducedMotion()
-  const playing = rolling ?? !reduced
+  const { paused } = useMotionPreference()
+  const playing = !paused && (rolling ?? !reduced)
   const lightboxOpen = openIndex !== null
 
   useEffect(() => {
@@ -111,7 +113,7 @@ export default function PhotoStrip() {
       destination -= loopWidth
     }
 
-    reel.scrollTo({ left: destination, behavior: reduced ? 'instant' : 'smooth' })
+    reel.scrollTo({ left: destination, behavior: paused || reduced ? 'instant' : 'smooth' })
   }
 
   const close = useCallback(() => setOpenIndex(null), [])
@@ -134,7 +136,7 @@ export default function PhotoStrip() {
         </span>
         <div className="film-controls" role="group" aria-label="Carousel controls">
           <button type="button" onClick={() => step(-1)} aria-label="Previous frame"><ArrowLeft size={17} aria-hidden="true" /></button>
-          <button type="button" onClick={() => setRolling(!playing)} aria-label={playing ? 'Pause carousel' : 'Play carousel'}>
+          <button type="button" hidden={paused} onClick={() => setRolling(!playing)} aria-label={playing ? 'Pause carousel' : 'Play carousel'}>
             {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
           </button>
           <button type="button" onClick={() => step(1)} aria-label="Next frame"><ArrowRight size={17} aria-hidden="true" /></button>
@@ -189,7 +191,6 @@ export default function PhotoStrip() {
                             sizes="(max-width: 620px) 62vw, 260px"
                             srcSet={asset?.srcSet}
                             src={photo.preview}
-                            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
                           />
                         </motion.span>
                         <span className="film-caption" aria-hidden="true">{photo.caption}</span>

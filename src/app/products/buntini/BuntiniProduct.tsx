@@ -104,6 +104,11 @@ export default function BuntiniProduct() {
       <section className="bun-hero" aria-labelledby="bun-title">
         <div className="container bun-hero-grid">
           <div className="bun-intro">
+            <nav className="product-crumb" aria-label="Breadcrumb">
+              <Link href="/products">Products</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Buntini</span>
+            </nav>
             <SplitText as="h1" id="bun-title" trigger="load">A cat that lives on your Mac.</SplitText>
             <div className="bun-intro-rest rise-load">
               <p className="lead">It hangs out on your desktop, chats when you click it, and helps with timers, reminders and summaries.</p>

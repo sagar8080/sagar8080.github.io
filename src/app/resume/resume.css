@@ -3,7 +3,6 @@
 /* dropped: the scroll engraving, the eyebrow, the middle dot between dates and place, the tinted education tiles. */
 
 .theme-resume .folio-page-heading h1 { max-width: none; }
-.resume-lede { max-width: 52ch; color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.5; }
 .resume-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); }
 
 .resume-nav {

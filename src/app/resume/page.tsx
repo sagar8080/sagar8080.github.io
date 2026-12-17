@@ -10,13 +10,8 @@ export default function ResumePage() {
   return (
     <div className="theme-page theme-resume">
       <div className="theme-content space-y-16 md:space-y-20">
-        <header className="folio-page-heading">
+        <header className="folio-page-heading field-heading">
           <SplitText as="h1" trigger="load">Résumé</SplitText>
-          <p className="resume-lede rise-load">
-            Data and AI engineer. I build pipelines, data stores and the services that
-            analytics and AI products run on.
-          </p>
-
           <div className="resume-actions rise-load">
             <PrimaryButton href={profile.resumeUrl} external>
               Download PDF

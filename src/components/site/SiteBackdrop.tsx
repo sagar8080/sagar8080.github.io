@@ -19,8 +19,7 @@ export default function SiteBackdrop({ children }: { children: ReactNode }) {
   const [paused, setPaused] = useState(false)
 
   useEffect(() => {
-    const saved = window.localStorage.getItem('motion') === 'paused'
-    if (saved) setPaused(true)
+    setPaused(document.documentElement.dataset.motion === 'paused')
   }, [])
 
   useEffect(() => {

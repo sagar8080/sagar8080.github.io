@@ -11,7 +11,7 @@
 
 .theme-content { max-width: var(--container); margin-inline: auto; }
 
-/* One head voice: Geologica light, one weight and one colour. */
+/* One head voice: Geist, one weight and one colour. */
 .theme-page h1 {
   max-width: 18ch;
   color: var(--color-ink);

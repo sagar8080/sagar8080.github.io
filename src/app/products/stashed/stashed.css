@@ -1,0 +1,71 @@
+.stashed-page {
+  --mint: #087861;
+  padding-block: clamp(24px, 3vw, 44px) var(--section-gap-s);
+}
+.stashed-hero, .stashed-example {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(32px, 5vw, 78px);
+  padding-block: clamp(44px, 5vw, 80px);
+}
+.stashed-title { display: flex; align-items: center; gap: 12px; margin-left: -8px; }
+.stashed-title img { width: var(--text-display); }
+.stashed-hero .lead { margin: 24px 0 32px; line-height: 1.55; }
+.stashed-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.stashed-actions .btn { font-size: 1rem; padding-inline: 20px; }
+.stashed-note { margin-top: 16px; font-size: var(--text-xs); color: var(--color-muted); }
+.stashed-player {
+  position: relative;
+  border: 1px solid #ffffff20;
+  border-radius: 20px;
+  background: #10101d;
+  color: #ececf7;
+  color-scheme: dark;
+  box-shadow: 0 16px 38px #1421501c;
+}
+.stashed-player video { width: 100%; aspect-ratio: 16/9; border-radius: 20px 20px 0 0; }
+.stashed-films { display: flex; border-top: 1px solid #ffffff16; }
+.stashed-films a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+  min-height: 54px;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  border-radius: 0 0 0 20px;
+}
+.stashed-films a + a { border-radius: 0 0 20px; }
+.stashed-films a:hover { color: white; }
+.stashed-films a[aria-current] { background: #bba4ff1c; color: #cdbdff; box-shadow: inset 0 2px currentColor; }
+.stashed-films span { font-size: var(--text-xs); font-variant-numeric: tabular-nums; opacity: .85; }
+.stashed-example { padding-bottom: 0; border-top: 1px solid var(--color-rule); }
+.stashed-example p { margin-top: 16px; }
+.savings-demo {
+  background: linear-gradient(130deg, #66e1c10d, transparent), var(--color-paper-2);
+  border: 1px solid var(--color-rule-2);
+  border-radius: 18px;
+  padding: clamp(20px, 3vw, 44px);
+  font-variant-numeric: tabular-nums;
+}
+.savings-demo label { display: flex; justify-content: space-between; align-items: center; }
+.savings-demo strong { color: var(--color-ink); font-size: var(--text-xl); font-weight: 400; }
+.savings-demo input { width: 100%; height: 44px; accent-color: var(--mint); cursor: pointer; }
+.savings-months { display: flex; gap: 6px; margin: 18px 0 12px; }
+.savings-months span { height: 32px; flex: 1; background: var(--color-rule-2); border-radius: 5px; transition: background-color .24s; }
+.savings-months [data-active=true] { background: var(--mint); }
+.savings-demo output { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: var(--text-sm); }
+.savings-demo output span { color: var(--mint); margin-left: auto; }
+@media (max-width: 68rem) {
+  .stashed-hero, .stashed-example { grid-template-columns: 1fr; gap: 32px; }
+  .stashed-page { max-width: 920px; }
+}
+@media (max-width: 36rem) {
+  .stashed-actions .btn { font-size: var(--text-sm); padding-inline: 14px; }
+  .stashed-films a { gap: 6px; font-size: var(--text-xs); }
+  .savings-demo label { font-size: var(--text-sm); }
+  .savings-demo output span { margin-left: 0; width: 100%; }
+  .savings-demo output { min-height: 68px; }
+}

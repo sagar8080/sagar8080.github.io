@@ -14,8 +14,7 @@ export default function NotFound() {
           {[
             { href: '/', label: 'Home' },
             { href: '/projects', label: 'Projects' },
-            { href: '/products/kivi', label: 'Kivi' },
-            { href: '/products/buntini', label: 'Buntini' },
+            { href: '/products', label: 'Products' },
             { href: '/writing', label: 'Writing' },
             { href: '/contact', label: 'Contact' },
           ].map((it) => (

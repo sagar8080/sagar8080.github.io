@@ -15,7 +15,7 @@ export type CommandPost = { slug: string; title: string; date: string }
 
 type Command = {
   id: string
-  group: 'Pages' | 'Projects' | 'Writing' | 'Actions'
+  group: 'Pages' | 'Products' | 'Projects' | 'Writing' | 'Actions'
   label: string
   hint?: string
   keywords?: string
@@ -28,7 +28,8 @@ const EMAIL = 'sagardas.work@gmail.com'
 
 const PAGES: Command[] = [
   { id: 'home', group: 'Pages', label: 'Home', href: '/' },
-  { id: 'work', group: 'Pages', label: 'Work', hint: 'Case studies and older projects', href: '/projects' },
+  { id: 'products', group: 'Pages', label: 'Products', hint: 'Product portfolio', keywords: 'showcase apps', href: '/products' },
+  { id: 'work', group: 'Pages', label: 'Projects', keywords: 'work', hint: 'Case studies and older projects', href: '/projects' },
   { id: 'writing', group: 'Pages', label: 'Writing', hint: 'All essays', href: '/writing' },
   { id: 'photos', group: 'Pages', label: 'Photos', hint: 'On the home page', href: '/#photographs' },
   { id: 'resume', group: 'Pages', label: 'Résumé', keywords: 'resume cv experience', href: '/resume' },
@@ -36,8 +37,9 @@ const PAGES: Command[] = [
 ]
 
 const PROJECTS: Command[] = [
-  { id: 'kivi', group: 'Projects', label: 'Kivi', hint: 'Hand data work to an agent', href: '/products/kivi' },
-  { id: 'buntini', group: 'Projects', label: 'Buntini', hint: 'A desktop cat for the Mac', href: '/products/buntini' },
+  { id: 'kivi', group: 'Products', label: 'Kivi', hint: 'Hand data work to an agent', href: '/products/kivi' },
+  { id: 'buntini', group: 'Products', label: 'Buntini', hint: 'A desktop cat for the Mac', href: '/products/buntini' },
+  { id: 'stashed', group: 'Products', label: 'Stashed', hint: 'Personal finance for Mac', keywords: 'money spending savings budget walkthrough', href: '/products/stashed' },
   { id: 'atrium', group: 'Projects', label: 'Atrium', hint: 'Answers from company documents', href: '/projects/atrium' },
   { id: 'relay', group: 'Projects', label: 'Relay', hint: 'Code review for AI-written code', href: '/projects/relay' },
 ]
@@ -103,6 +105,7 @@ export default function CommandMenu({ posts }: { posts: CommandPost[] }) {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (document.querySelector('dialog[open]')) return
       const typing = event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable="true"]')
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
@@ -257,8 +260,7 @@ export function CommandMenuButton({ className = '' }: { className?: string }) {
       aria-label="Search the site"
       aria-keyshortcuts="Meta+K Control+K /"
     >
-      <Search size={15} aria-hidden="true" />
-      <span className="cmdk-trigger-label">Search</span>
+      <Search size={18} aria-hidden="true" />
       <kbd className="cmdk-kbd">⌘K</kbd>
     </button>
   )

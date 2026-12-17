@@ -1,13 +1,12 @@
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { contactLinks } from '@/lib/content'
-import { buntiniHomeLook } from '@/lib/buntini'
-import BuntiniCat from '@/components/buntini/Cat'
+import { products } from '@/lib/products'
+import ProductCard from '@/components/site/ProductCard'
 import PhotoStrip from '@/components/site/PhotoStrip'
 import Credentials from '@/components/site/Credentials'
 import CopyButton from '@/components/site/CopyButton'
-import PipelineFlow from '@/components/motion/PipelineFlow'
-import KiviPlate from '@/components/motion/KiviPlate'
+import HeroStage from '@/components/site/HeroStage'
 import SplitText from '@/components/motion/SplitText'
 import Reveal from '@/components/motion/Reveal'
 import Ticker from '@/components/motion/Ticker'
@@ -20,28 +19,6 @@ export type HomePostPreview = {
   date: string
   status: 'draft' | 'published'
 }
-
-const email = contactLinks.find((link) => link.id === 'email')!
-
-const featured = [
-  {
-    id: 'kivi',
-    title: 'Kivi',
-    material: 'Mac app, in development',
-    description: 'Hand data work to an agent, approve its changes, and see what actually ran.',
-  },
-  {
-    id: 'buntini',
-    title: 'Buntini',
-    material: 'Mac app, out now',
-    description: 'A cat that lives on your desktop and helps with reminders, timers and Mail drafts.',
-  },
-] as const
-
-const otherWork = [
-  { id: 'atrium', title: 'Atrium', description: 'Answers from company documents, with sources and permissions', status: 'In development' },
-  { id: 'relay', title: 'Relay', description: 'Code review for teams that write code with AI tools', status: 'In development' },
-]
 
 // Each figure stays with the role it came from (src/lib/content.ts, experience).
 const record = [
@@ -85,85 +62,19 @@ export default function Portfolio({
 }) {
   return (
     <div className="portfolio">
-      <section className="home-hero" aria-labelledby="hero-title">
-        <div className="container home-hero-grid">
-          <div className="home-hero-copy">
-            <SplitText as="h1" id="hero-title" trigger="load">
-              I build data pipelines and AI agents.
-            </SplitText>
-            <div className="home-hero-rest rise-load">
-              <div className="home-hero-actions">
-                <a className="btn" href={email.href}>Email me</a>
-                <Link className="btn btn--line" href="/resume">Read the résumé</Link>
-              </div>
-              <dl className="home-figures ticks">
-                <div>
-                  <dt>Engineer since</dt>
-                  <dd className="num"><Ticker value="2021" /></dd>
-                </div>
-                <div>
-                  <dt>Products</dt>
-                  <dd className="num"><Ticker value="4" /></dd>
-                </div>
-                <div>
-                  <dt>Essays</dt>
-                  <dd className="num"><Ticker value={String(essayCount)} /></dd>
-                </div>
-              </dl>
-            </div>
-          </div>
+      <HeroStage />
 
-          <div className="home-hero-stage">
-            <PipelineFlow />
-          </div>
-        </div>
-      </section>
-
-      <section id="selected-work" className="home-section home-work" aria-labelledby="work-title">
+      <section id="selected-work" className="home-work" aria-labelledby="work-title">
         <div className="container">
-          <div className="home-head">
-            <SplitText id="work-title">What I’m building</SplitText>
-            <p className="home-head-line">Buntini is out now for the Mac. The other three are still in development.</p>
-            <Link className="btn--text-inline home-head-link" href="/projects">All projects</Link>
+          <div className="featured-heading">
+            <h2 id="work-title">Featured products</h2>
+            <Link href="/products">View all products <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
-
-          <Reveal className="work-panels" stagger>
-            {featured.map((project) => (
-              <article key={project.id} className={`work-piece work-piece-${project.id}`} data-reveal-item>
-                <Link href={`/products/${project.id}`} className="work-card ticks" aria-label={`${project.title} product page`}>
-                  {project.id === 'kivi' ? <KiviPlate /> : (
-                    <div className="work-card-buntini" aria-hidden="true">
-                      <span className="buntini-type">pspsps!</span>
-                      <div className="buntini-cat">
-                        <BuntiniCat id="homebuntini" alive={false} look={buntiniHomeLook} />
-                      </div>
-                    </div>
-                  )}
-                </Link>
-                <div className="work-label">
-                  <h3>{project.title}</h3>
-                  <p className="work-material">{project.material}</p>
-                  <p className="work-description">{project.description}</p>
-                  <p className="work-links">
-                    <Link href={`/products/${project.id}`}>Product page</Link>
-                    <Link href={`/projects/${project.id}`} aria-label={`Read the ${project.title} case study`}>Case study</Link>
-                  </p>
-                </div>
-              </article>
+          <div className="product-grid">
+            {products.map(product => (
+              <ProductCard key={product.slug} product={product} heading="h3" />
             ))}
-          </Reveal>
-
-          <HoverGroup className="ledger work-index" aria-label="In development">
-            {otherWork.map((project) => (
-              <HoverItem key={project.id} itemKey={project.id}>
-                <Link href={`/projects/${project.id}`} className="ledger-row">
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  <span className="ledger-meta">{project.status}</span>
-                </Link>
-              </HoverItem>
-            ))}
-          </HoverGroup>
+          </div>
         </div>
       </section>
 
@@ -171,13 +82,12 @@ export default function Portfolio({
         <div className="container">
           <div className="home-head">
             <SplitText id="record-title">Work history</SplitText>
-            <p className="home-head-line">Where I’ve worked, with a few numbers from each job.</p>
             <Link className="btn--text-inline home-head-link" href="/resume">Full résumé</Link>
           </div>
 
-          <Reveal as="ol" className="record-table" stagger>
+          <ol className="record-table">
             {record.map((row) => (
-              <li key={row.company} className="record-row" data-reveal-item>
+              <Reveal as="li" key={row.company} className="record-row" amount={0.16}>
                 <div className="record-who">
                   <h3>{row.company}</h3>
                   <p>{row.role}</p>
@@ -197,9 +107,9 @@ export default function Portfolio({
                 ) : (
                   <p className="record-note">{row.note}</p>
                 )}
-              </li>
+              </Reveal>
             ))}
-          </Reveal>
+          </ol>
 
           <div className="home-credentials">
             <Credentials compact />
@@ -212,8 +122,7 @@ export default function Portfolio({
           <div className="container home-writing-grid">
             <div className="home-head">
               <SplitText id="notes-title">Writing</SplitText>
-              <p className="home-head-line">Mostly about AI agents and the data systems they run on.</p>
-              <Link className="btn--text-inline home-head-link" href="/writing">All writing</Link>
+              <Link className="btn--text-inline home-head-link" href="/writing">All writing ({essayCount})</Link>
             </div>
             <HoverGroup className="ledger writing-rows">
               {recentPosts.map((post) => (
@@ -245,10 +154,6 @@ export default function Portfolio({
         <div className="container home-contact-grid">
           <div className="home-contact-copy">
             <SplitText id="contact-title">Get in touch</SplitText>
-            <p className="home-contact-line">
-              I’m open to full-time roles, consulting and collaborations. Email is the quickest
-              way to reach me, and I try to reply within a working day.
-            </p>
             <Link className="btn--text-inline home-contact-more" href="/contact">What I can help with</Link>
           </div>
 

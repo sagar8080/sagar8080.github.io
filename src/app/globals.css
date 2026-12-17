@@ -1,14 +1,3 @@
-/* Hallmark · shape: Feature Ledger (a stage hero, then ruled ledgers for the work, the record and the writing) · genre: modern-minimal · theme: Vantage (deal 3/3, seed dark-portfolio-data-engineer-eb26·0508643c·2026-12-04·r0, by the user's words "dark", "techie", "clean, minimal, designer") · job: hire · redesign: full
- * hero: Stage, the head on the left and a live pipeline on the right · nav: edge-aligned, wordmark, five links with a sliding pill, a command menu on the right · footer: compact band · imagery: the product built in the hero (a live pipeline), photographs (the owner's own, 20) below · signature: a live pipeline beside the headline: records flow through validation into a lakehouse table, and the agent answers by drawing a lime line to each record it used; press it to ask · vantage: object/steel
- * axes: dark/grotesk-sans/chromatic-lime · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, a portfolio has no product to scan; the pipeline is illustrative and drawn as a diagram, with no invented figures, so it shows the kind of work without claiming a result */
-/* Hallmark · motion by request ("pick up actions and animations from motion.dev"): split-text mask reveals on heads, one fade-up per row group, rolling digits on real figures, a packet loop, pathLength citations and a spring-led pointer light in the hero, layoutId pills in the nav, the command menu and the photo viewer, AnimatePresence on the menu and the archive filter. Every one has a reduced-motion path and a site-wide pause in the footer and the command menu */
-/* Hallmark · dropped the Atelier surfaces (limewash paper, card stock, matted prints, the WebGL air) for Vantage; the token names stay so every page re-skins from tokens.css */
-/* Hallmark · dropped #demo, #use-cases, #contact · the Kivi hero keeps two actions (Floor 13); the sections keep these ids, so old links still land */
-/* Hallmark · dropped #photographs, #selected-work, /products/kivi, (match, prefix, name) · not gone: these hrefs now live in data (the SiteNav and CommandMenu lists, the projects list) or in a code helper, so the literal attributes moved */
-/* Hallmark · dropped changePeriod(year, setMotion(!, setOpenIndex(, setPets(pets, if (open && event.key · renamed, behaviour kept: setStill and setRolling, pet(), one mapped Year and Month toggle, photo buttons that also record where the viewer opened, the nav's Escape handler in an effect */
-/* Hallmark · dropped kivi-grid · it was the SVG pattern behind the old Kivi plate on the home page; the redrawn plate has no background grid */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -92,7 +81,7 @@
   --dur-slow: var(--dur-long);
   --ease-standard: var(--ease-out);
 
-  --font-editorial: var(--font-display);
+
 }
 
 
@@ -201,7 +190,6 @@
     font-family: var(--font-display);
     font-size: var(--text-section);
     font-weight: var(--display-weight);
-    font-variation-settings: "SHRP" 100;
     letter-spacing: var(--tracking-display);
     line-height: 1.02;
     text-wrap: balance;
@@ -229,7 +217,7 @@
     cursor: pointer;
     font-family: var(--font-body);
     font-size: var(--text-md);
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1;
     text-decoration: none;
     white-space: nowrap;
@@ -295,7 +283,7 @@
     content: counter(flow);
     font-size: var(--text-xl);
     font-variant-numeric: tabular-nums;
-    font-weight: 200;
+    font-weight: var(--statement-weight);
   }
   .diagram-flow > li.is-accent::before { color: var(--color-accent); }
   .diagram-flow-label { color: var(--color-ink); font-weight: 400; }
@@ -384,7 +372,7 @@
   .stat-value {
     color: var(--color-ink);
     font-size: var(--text-2xl);
-    font-weight: 200;
+    font-weight: var(--statement-weight);
     font-variant-numeric: tabular-nums;
     line-height: 1;
   }
@@ -431,7 +419,7 @@
   color: inherit;
   text-decoration: none;
 }
-.ledger-row h3 { font-size: var(--text-xl); font-weight: 300; letter-spacing: -0.02em; }
+.ledger-row h3 { font-size: var(--text-xl); font-weight: 400; letter-spacing: -0.02em; }
 .ledger-row p { color: var(--color-ink-2); }
 .ledger-meta { color: var(--color-muted); font-size: var(--text-sm); text-align: right; }
 .ledger-row:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
@@ -521,7 +509,7 @@ kbd {
 }
 
 /* ============================================================================
-   Nav: wordmark, five links with a pill that slides to the pointer, the command menu.
+   Navigation and command menu.
    ============================================================================ */
 .folio-nav {
   position: sticky;
@@ -543,17 +531,20 @@ kbd {
 }
 
 .folio-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   justify-self: start;
   color: var(--color-ink);
   font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-variation-settings: "SHRP" 100;
-  font-weight: 400;
+  font-size: 1.35rem;
+  font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
 }
+.nav-portrait { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 36%; }
 .folio-wordmark:hover { color: var(--color-ink-2); }
 
 .folio-nav-links {
@@ -571,27 +562,49 @@ kbd {
   padding: 0 var(--space-md);
   border-radius: var(--radius-pill);
   color: var(--color-ink-2);
-  font-weight: 400;
+  font-weight: 500;
   text-decoration: none;
   transition: color var(--dur-micro) var(--ease-out);
 }
 .nav-pill {
   position: absolute;
-  inset: 0;
+  inset: auto 16px 0;
+  height: 2px;
   z-index: 0;
-  border-radius: var(--radius-pill);
-  background: var(--color-paper-3);
+  border-radius: 2px;
+  background: var(--color-accent);
 }
 .nav-label { position: relative; z-index: 1; }
 .folio-nav-links a:hover { color: var(--color-ink); }
 .folio-nav-links a:active .nav-label { color: var(--color-accent); }
-.folio-nav-links a:is([aria-current], [data-active]) { color: var(--color-ink); }
+.folio-nav-links a:is([aria-current], [data-active]) { color: var(--color-accent); }
 .folio-nav-links a:focus-visible,
 .folio-wordmark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 .folio-nav-tools { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-xs); }
 
-.nav-toggle { display: none; }
+.nav-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding-inline: 18px;
+  background: var(--color-ink);
+  color: white;
+  font-weight: 500;
+  font-size: var(--text-sm);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+}
+.nav-contact:hover, .nav-contact[aria-current] { background: var(--color-accent); }
+.nav-toggle, .folio-nav-links .nav-mobile-contact { display: none; }
+@media (max-width: 75rem) {
+  .folio-nav-inner { grid-template-columns: auto 1fr auto; gap: var(--space-xs); }
+  .folio-nav-links { justify-self: center; }
+  .folio-nav-links a { padding-inline: 10px; }
+  .folio-nav-tools .cmdk-trigger { padding: 0; width: 40px; justify-content: center; }
+  .cmdk-trigger .cmdk-kbd { display: none; }
+}
 
 .skip-link {
   position: absolute;
@@ -608,6 +621,8 @@ kbd {
 @media (max-width: 60rem) {
   .folio-nav-inner { grid-template-columns: minmax(0, 1fr) auto; }
 
+  .nav-contact { display: none; }
+  .folio-nav-links .nav-mobile-contact { display: flex; }
   .nav-toggle {
     display: grid;
     width: 44px;
@@ -626,6 +641,9 @@ kbd {
   .folio-nav-links {
     position: absolute;
     inset: 100% 0 auto;
+    justify-self: stretch;
+    overflow-y: auto;
+    max-height: calc(100dvh - var(--nav-height));
     display: none;
     flex-direction: column;
     align-items: stretch;
@@ -636,6 +654,7 @@ kbd {
   }
   .folio-nav-links.is-open { display: flex; }
   .folio-nav-links a { min-height: 48px; }
+  .nav-pill { inset: 0; height: auto; border-radius: 8px; background: var(--color-accent-wash); }
 }
 
 /* ============================================================================
@@ -646,7 +665,7 @@ kbd {
   min-height: 40px;
   align-items: center;
   gap: var(--space-xs);
-  padding: 0 var(--space-xs) 0 var(--space-md);
+  padding: 0 var(--space-sm);
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--color-paper-2);
@@ -711,7 +730,7 @@ kbd {
   background: transparent;
   color: var(--color-ink);
   font-size: var(--text-lg);
-  font-weight: 300;
+  font-weight: 400;
   outline: none;
 }
 .cmdk-field input::placeholder { color: var(--color-muted); }
@@ -739,7 +758,7 @@ kbd {
 .cmdk-foot { display: flex; gap: var(--space-lg); padding: var(--space-sm) var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); font-size: var(--text-xs); }
 
 @media (max-width: 40rem) {
-  .cmdk-trigger-label, .cmdk-trigger .cmdk-kbd { display: none; }
+  .cmdk-trigger .cmdk-kbd { display: none; }
   .cmdk-trigger { width: 44px; height: 44px; justify-content: center; padding: 0; }
   .cmdk-hint { display: none; }
   .cmdk-foot { display: none; }
@@ -767,8 +786,7 @@ kbd {
   color: var(--color-ink);
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-variation-settings: "SHRP" 100;
-  font-weight: 300;
+  font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
@@ -939,3 +957,8 @@ dialog.lightbox-backdrop::backdrop { background: transparent; }
   .lightbox-footer { grid-template-columns: minmax(0, 1fr) auto; }
   .lightbox-hint { display: none; }
 }
+
+.product-crumb { display: flex; align-items: center; gap: 12px; font-size: var(--text-sm); color: var(--color-muted); }
+.product-crumb a { color: var(--color-ink-2); }
+.product-crumb a:hover { text-decoration: underline; }
+.product-crumb [aria-current] { color: var(--color-ink); }

@@ -58,6 +58,11 @@ export default function KiviProductPage() {
       <section className="kivi-hero" aria-labelledby="kivi-title">
         <div className="container kivi-hero-grid">
           <div className="kivi-hero-copy">
+            <nav className="product-crumb" aria-label="Breadcrumb">
+              <Link href="/products">Products</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Kivi</span>
+            </nav>
             <SplitText as="h1" id="kivi-title" trigger="load">
               Delegate data work and check what ran.
             </SplitText>

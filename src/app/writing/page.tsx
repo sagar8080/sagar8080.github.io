@@ -13,10 +13,7 @@ export default async function WritingIndex() {
   return (
     <div className="theme-page theme-writing">
       <div className="theme-content writing-content">
-        <PageHeader
-          title="Writing"
-          lede="Essays about AI agents, data engineering and the things I build. Search them or browse by date."
-        />
+        <PageHeader title="Writing" />
         <WritingTimeline posts={posts.map(({ content, ...post }) => ({
           ...post,
           searchText: content.replace(/```[\s\S]*?```/g, '').replace(/<[^>]*>/g, ' '),

@@ -16,7 +16,7 @@
   padding-block: var(--space-2xl);
 }
 .bun-intro { display: grid; gap: var(--space-lg); min-width: 0; }
-.bun-intro h1 { max-width: 11ch; font-size: var(--text-display); line-height: 0.98; overflow-wrap: break-word; }
+.bun-intro h1 { max-width: 11ch; font-size: var(--text-display); line-height: 1.06; overflow-wrap: break-word; }
 .bun-intro-rest { display: grid; justify-items: start; gap: var(--space-lg); }
 .bun-intro-rest .lead { color: var(--color-ink-2); }
 .bun-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
@@ -155,7 +155,7 @@
 .bun-result > span { color: var(--color-muted); font-size: var(--text-sm); }
 .bun-result > strong { color: var(--color-ink); font-size: var(--text-lg); font-weight: 400; }
 .bun-result .btn { margin-top: var(--space-xs); }
-.bun-timer-face { color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 200; letter-spacing: -0.02em; }
+.bun-timer-face { color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-3xl); font-weight: var(--statement-weight); letter-spacing: -0.02em; }
 .bun-preview-note { margin-left: calc(24px + var(--space-sm)); color: var(--color-muted); font-size: var(--text-sm); }
 .bun-demo-caption { padding: var(--space-sm) var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); font-size: var(--text-xs); }
 
@@ -166,13 +166,13 @@
 .bun-brain-picker { position: relative; display: grid; gap: var(--space-lg); min-width: 0; padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper-2); }
 .bun-brain-tabs { justify-self: start; }
 .bun-brain-detail { min-height: 15rem; }
-.bun-brain-detail h3 { margin-top: var(--space-md); font-size: var(--text-2xl); font-weight: 300; letter-spacing: -0.02em; }
+.bun-brain-detail h3 { margin-top: var(--space-md); font-size: var(--text-2xl); font-weight: 400; letter-spacing: -0.02em; }
 .bun-brain-detail p { max-width: 50ch; margin-top: var(--space-sm); color: var(--color-ink-2); }
 .bun-brain-detail .bun-brain-note { color: var(--color-muted); font-size: var(--text-sm); }
 
 .bun-privacy { align-items: start; }
 .bun-privacy-list { border-top: var(--rule-hair) solid var(--color-rule-2); }
-.bun-privacy-list li { padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink); font-size: var(--text-lg); font-weight: 300; }
+.bun-privacy-list li { padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink); font-size: var(--text-lg); font-weight: 400; }
 
 .bun-download { padding-bottom: var(--space-2xl); }
 .bun-download-meta { color: var(--color-muted); font-size: var(--text-sm); }

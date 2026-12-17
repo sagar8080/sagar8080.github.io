@@ -3,20 +3,20 @@
    motion and outside a paused site, so the content is visible with scripting off and never waits on a script it cannot run. */
 
 .split-w { display: inline-block; overflow: clip; overflow-clip-margin: 0.12em; padding-bottom: 0.06em; margin-bottom: -0.06em; vertical-align: top; }
-.split-i { display: inline-block; will-change: transform; }
+.split-i { display: inline-block; }
 
 .ticker { display: inline-flex; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ticker-face { display: inline-flex; }
 .ticker-cell { display: inline-block; height: 1.1em; overflow: clip; line-height: 1.1; vertical-align: top; }
 .ticker-col { display: flex; flex-direction: column; line-height: 1.1; transform: translateY(calc(var(--d) * -1.1em)); }
 .ticker-col > span { display: block; height: 1.1em; }
-.ticker-char { display: inline-block; line-height: 1.1; }
+.ticker-char { display: inline-block; line-height: 1.1; white-space: pre; }
 
 @media (prefers-reduced-motion: no-preference) {
   html.js:not([data-motion='paused']) .split:not(.split-load):not([data-split='done']) .split-i { opacity: 0; transform: translateY(110%); }
-  /* The hero's head rises at first paint, word by word, without waiting for scripts. */
-  html:not([data-motion='paused']) .split-load .split-i { animation: split-rise 0.95s var(--ease-out) both; animation-delay: calc(120ms + var(--i, 0) * 60ms); }
-  html:not([data-motion='paused']) .rise-load { animation: rise 0.9s var(--ease-out) 0.5s both; }
+  /* Only hold the initial frame during the delay. Let settled text render without a transform. */
+  html:not([data-motion='paused']) .split-load .split-i { animation: split-rise 0.95s var(--ease-out) backwards; animation-delay: calc(120ms + var(--i, 0) * 60ms); }
+  html:not([data-motion='paused']) .rise-load { animation: rise 0.9s var(--ease-out) 0.5s backwards; }
   html.js:not([data-motion='paused']) [data-reveal='self']:not([data-reveal='done']),
   html.js:not([data-motion='paused']) [data-reveal='group']:not([data-reveal='done']) [data-reveal-item] { opacity: 0; transform: translateY(24px); }
 
@@ -26,10 +26,79 @@
 
 @keyframes split-rise {
   from { opacity: 0; transform: translateY(110%); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+}
+
+.theme-page .field-heading { border-bottom-color: var(--color-rule-2); }
+.footer-up { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.footer-up:hover { color: var(--color-accent); }
+@keyframes letter-rise { from { translate: 0 8px; opacity: 0; } }
+@keyframes sweep { from { translate: -108% 0; } to { translate: 112% 0; } }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes menu-open { from { opacity: 0; transform: translateY(-10px); } }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='paused']) {
+    .folio-nav-links.is-open { animation: menu-open .32s var(--ease-out); }
+    .folio-nav-links.is-open a { animation: letter-rise .4s var(--ease-out) backwards; }
+    .folio-nav-links.is-open a:nth-child(2) { animation-delay: .04s; }
+    .folio-nav-links.is-open a:nth-child(3) { animation-delay: .08s; }
+    .folio-nav-links.is-open a:nth-child(4) { animation-delay: .12s; }
+    .folio-nav-links.is-open a:nth-child(5) { animation-delay: .16s; }
+    .folio-nav-links.is-open a:nth-child(n+6) { animation-delay: .2s; }
+    .btn:not(.btn--line,.btn--ghost,.btn--text) { position: relative; overflow: clip; }
+    .btn:not(.btn--line,.btn--ghost,.btn--text)::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(108deg, transparent 30%, #fff6, transparent 70%);
+      translate: -108% 0;
+      pointer-events: none;
+    }
+    .btn:hover::after { animation: sweep .72s ease-in-out; }
+    :is(.btn,.nav-contact,.featured-heading a,.footer-up,.product-actions a) svg { transition: translate .42s var(--ease-out); }
+    :is(.home-hero-actions .btn:first-child,.featured-heading a,.product-actions a):hover svg { translate: 4px; }
+    .nav-contact:hover svg { translate: 2px -2px; }
+    .footer-up:hover svg { translate: 0 -4px; }
+    :is(.writing-entry,.contact-channel,.work-other a,.ledger-row,.work-project,.resume-experience) {
+      transition: translate .48s var(--ease-out);
+    }
+    @media (hover: hover) {
+      :is(.writing-entry,.contact-channel,.work-other a,.ledger-row,.work-project,.resume-experience):hover { translate: 8px; }
+    }
+    @supports (animation-timeline: scroll()) {
+      body:not(:has(.reading-progress)) .folio-nav::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 1px;
+        background: var(--color-accent);
+        transform-origin: left;
+        animation: progress linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+}
+html[data-motion='paused'] { scroll-behavior: auto; }
+
+/* Keep navigation stationary while the next page settles under it. */
+@keyframes page-arrival { from { opacity: .35; translate: 0 12px; } }
+@keyframes hero-depth { to { translate: 0 64px; opacity: .4; } }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='paused']) #main-content > :first-child:not(.portfolio) {
+    animation: page-arrival .42s var(--ease-out);
+  }
+  @supports (animation-timeline: view()) {
+    @media (min-width: 54.01rem) {
+      html:not([data-motion='paused']) .home-hero { view-timeline-name: --hero; }
+      html:not([data-motion='paused']) .home-hero-copy {
+        animation: hero-depth linear both;
+        animation-timeline: --hero;
+        animation-range: exit 0% exit 90%;
+      }
+    }
+  }
 }

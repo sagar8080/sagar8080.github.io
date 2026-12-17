@@ -14,7 +14,7 @@
   padding-block: var(--space-2xl);
 }
 .kivi-hero-copy { display: grid; gap: var(--space-lg); min-width: 0; }
-.kivi-hero-copy h1 { max-width: 10ch; font-size: var(--text-display); line-height: 0.98; overflow-wrap: break-word; }
+.kivi-hero-copy h1 { max-width: 10ch; font-size: var(--text-display); line-height: 1.06; overflow-wrap: break-word; }
 .kivi-hero-rest { display: grid; justify-items: start; gap: var(--space-lg); }
 .kivi-hero-rest .lead { color: var(--color-ink-2); }
 .kivi-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); }
@@ -31,7 +31,7 @@
 }
 .run-label { color: var(--color-muted); font-size: var(--text-sm); }
 .run-head { display: grid; gap: var(--space-2xs); }
-.run-objective { color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 300; letter-spacing: -0.02em; line-height: 1.15; }
+.run-objective { color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; }
 .run-ask { max-width: 52ch; margin-top: var(--space-2xs); color: var(--color-ink-2); }
 
 .run-rail {
@@ -110,7 +110,6 @@
   color: var(--color-ink);
   font-family: var(--font-display);
   font-size: var(--text-statement);
-  font-variation-settings: "SHRP" 100;
   font-weight: var(--statement-weight);
   letter-spacing: var(--tracking-statement);
   line-height: 1;
@@ -122,7 +121,7 @@
 
 .kivi-uses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
 .kivi-uses li { display: grid; gap: var(--space-xs); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); }
-.kivi-uses h3 { font-size: var(--text-xl); font-weight: 300; letter-spacing: -0.02em; }
+.kivi-uses h3 { font-size: var(--text-xl); font-weight: 400; letter-spacing: -0.02em; }
 .kivi-uses p { max-width: 46ch; color: var(--color-ink-2); }
 
 .kivi-close-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: start; }

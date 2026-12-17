@@ -74,7 +74,7 @@ export function PageHeader({
   engraving?: string
 }) {
   return (
-    <header className="folio-page-heading">
+    <header className="folio-page-heading field-heading">
       {typeof title === 'string' ? <SplitText as="h1" trigger="load">{title}</SplitText> : <h1>{title}</h1>}
       {lede && <p className="section-lede rise-load">{lede}</p>}
     </header>
