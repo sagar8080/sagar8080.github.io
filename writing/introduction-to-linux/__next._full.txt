@@ -1,9 +1,9 @@
 1:"$Sreact.fragment"
-4:"/_next/static/chunks/1azwnqbfilwwz.js"
-5:"/_next/static/chunks/2lu25kv6i2ub5.js"
+4:"/_next/static/chunks/15wyd0nxj33sd.js"
+5:"/_next/static/chunks/2z_6wflh2y9m6.js"
 6:"/_next/static/chunks/3wj10y5xfug2n.js"
-7:"/_next/static/chunks/321zh4bl0wup1.js"
-8:"/_next/static/chunks/38it1mzxyqye_.js"
+7:"/_next/static/chunks/2dl7v75kgszf2.js"
+8:"/_next/static/chunks/3ek5r2bkle2eh.js"
 9:I[39756,["$4","$5","$6","$7","$8"],"default"]
 a:I[37457,["$4","$5","$6","$7","$8"],"default"]
 f:I[97367,["$4","$5","$6","$7","$8"],"OutletBoundary"]
@@ -17,10 +17,10 @@ f:I[97367,["$4","$5","$6","$7","$8"],"OutletBoundary"]
 :HL["/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/fd8cf3e7b62747c9-s.p.0schr0lclylgv.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 b:X
-d:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Le",[["$","script","script-0",{"src":"/_next/static/chunks/2k4ifoybve7ut.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2k28_fy_a3cdt.js","async":true,"nonce":"$undefined"}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Le",[["$","script","script-0",{"src":"/_next/static/chunks/164w_0oe2gvwi.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/0puxy5kvl_-mu.js","async":true,"nonce":"$undefined"}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
 c:[["children",{"s":{"n":"slug","t":"d","k":"introduction-to-linux","s":[]},"h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$La",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$b"},"c":"$Qd"}]]
 3:[["children",{"s":"writing","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$La",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$b"},"c":"$Qc"}]]
-0:{"P":null,"c":["","writing","introduction-to-linux",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1ewf33el_q6g5.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/1azwnqbfilwwz.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2lu25kv6i2ub5.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/3wj10y5xfug2n.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/_next/static/chunks/321zh4bl0wup1.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/_next/static/chunks/38it1mzxyqye_.js","async":true,"nonce":"$undefined"}]],"$L2"]}],"p":false,"v":null},"c":"$Q3"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1ewf33el_q6g5.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"7Nr9J1KMAFxLUbiympFio"}
+0:{"P":null,"c":["","writing","introduction-to-linux",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1ewf33el_q6g5.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/15wyd0nxj33sd.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/2z_6wflh2y9m6.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/_next/static/chunks/3wj10y5xfug2n.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/_next/static/chunks/2dl7v75kgszf2.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/_next/static/chunks/3ek5r2bkle2eh.js","async":true,"nonce":"$undefined"}]],"$L2"]}],"p":false,"v":null},"c":"$Q3"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1ewf33el_q6g5.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"XXqzYbbEm9T70dl9JuucA"}
 b:C
 14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"color-scheme","content":"light"}]]
 19:I[27201,["$4","$5","$6","$7","$8"],"IconMark"]
@@ -29,8 +29,8 @@ b:C
 1a:I[36005,["$4","$5","$6","$7","$8"],"default"]
 1b:I[4602,["$4","$5","$6","$7","$8"],"default"]
 1c:I[66149,["$4","$5","$6","$7","$8"],"default"]
-1d:"/_next/static/chunks/2k4ifoybve7ut.js"
-1e:"/_next/static/chunks/2k28_fy_a3cdt.js"
+1d:"/_next/static/chunks/164w_0oe2gvwi.js"
+1e:"/_next/static/chunks/0puxy5kvl_-mu.js"
 1f:I[4531,["$4","$5","$6","$7","$8","$1d","$1e"],"default"]
 20:I[22016,["$4","$5","$6","$7","$8","$1d","$1e"],""]
 21:I[20036,["$4","$5","$6","$7","$8"],"CommandMenuHint"]
