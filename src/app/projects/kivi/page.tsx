@@ -1,4 +1,5 @@
 import { pageMetadata, pages } from '@/lib/seo'
+import { kiviDownload } from '@/lib/products'
 import { CaseStudy, CaseStudyData } from '@/components/site/CaseStudy'
 
 export const metadata = pageMetadata(pages['/projects/kivi/'])
@@ -58,7 +59,8 @@ const data: CaseStudyData = {
     'In development, Mac first. Long-running tasks, recovery after a crash, and the app itself are what I’m building and testing now.',
 
   links: [
-    { label: 'Try the Kivi demo', href: '/products/kivi/#demo', accent: true },
+    { label: 'Download Kivi for Mac (Apple silicon)', href: kiviDownload.href, external: true, accent: true },
+    { label: 'Try the Kivi demo', href: '/products/kivi/#demo' },
     { label: 'How to model approvals', href: '/writing/approval-needs-a-data-model/' },
     { label: 'Email about Kivi', href: 'mailto:sagardas.work@gmail.com?subject=Kivi' },
   ],

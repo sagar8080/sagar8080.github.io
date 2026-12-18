@@ -12,6 +12,12 @@ type CaseStudy = {
   githubLabel?: string
 }
 
+const kiviVersion = '0.1.0'
+export const kiviDownload = {
+  version: kiviVersion,
+  href: `https://pub-7907443de1264cea888256247dc47b41.r2.dev/macos/arm64/${kiviVersion}/Kivi-${kiviVersion}.zip`,
+} as const
+
 const kivi = {
   slug: 'kivi',
   title: 'Kivi',

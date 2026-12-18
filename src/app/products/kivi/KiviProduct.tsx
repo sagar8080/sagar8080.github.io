@@ -1,8 +1,10 @@
 import Link from 'next/link'
+import { Download } from 'lucide-react'
 import { StatusPill } from '@/components/site/Atoms'
 import SplitText from '@/components/motion/SplitText'
 import Reveal from '@/components/motion/Reveal'
 import { featuredProject } from '@/lib/content'
+import { kiviDownload } from '@/lib/products'
 import KiviRun from './KiviRun'
 import './kivi.css'
 
@@ -52,6 +54,14 @@ const useCases = [
   },
 ]
 
+function DownloadKivi() {
+  return (
+    <a className="btn" href={kiviDownload.href}>
+      <Download size={17} aria-hidden="true" /> Download Kivi for Mac
+    </a>
+  )
+}
+
 export default function KiviProductPage() {
   return (
     <div className="kivi">
@@ -72,10 +82,10 @@ export default function KiviProductPage() {
                 changes, and keep a record of what it actually ran.
               </p>
               <div className="kivi-actions">
-                <a className="btn" href="mailto:sagardas.work@gmail.com?subject=Kivi">Email me about Kivi</a>
+                <DownloadKivi />
                 <Link className="btn btn--line" href="/projects/kivi">Read the case study</Link>
               </div>
-              <StatusPill kind="in-development">{featuredProject.status}</StatusPill>
+              <StatusPill kind="in-development">Kivi {kiviDownload.version} · Apple silicon · ZIP</StatusPill>
             </div>
           </div>
           <div id="demo" className="kivi-hero-stage rise-load">
@@ -129,14 +139,11 @@ export default function KiviProductPage() {
       <section id="contact" className="kivi-section kivi-close" aria-labelledby="close-title">
         <div className="container kivi-close-grid">
           <div className="kivi-close-copy">
-            <SplitText id="close-title">Kivi is still in development.</SplitText>
-            <p>
-              I’m building the Mac version first. The case study explains the design decisions. If
-              you’d like to try it on your own data work, email me.
-            </p>
+            <SplitText id="close-title">Try Kivi on your Mac.</SplitText>
+            <p>Version {kiviDownload.version} is available for Macs with Apple silicon.</p>
             <div className="kivi-actions">
-              <a className="btn" href="mailto:sagardas.work@gmail.com?subject=Kivi">Email me about Kivi</a>
-              <Link className="btn--text-inline" href="/projects/kivi">Read the case study</Link>
+              <DownloadKivi />
+              <a className="btn--text-inline" href="mailto:sagardas.work@gmail.com?subject=Kivi">Email me about Kivi</a>
             </div>
           </div>
           <div className="kivi-focus">
