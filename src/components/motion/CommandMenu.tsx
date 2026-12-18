@@ -37,7 +37,7 @@ const PAGES: Command[] = [
 ]
 
 const PROJECTS: Command[] = [
-  { id: 'kivi', group: 'Products', label: 'Kivi', hint: 'Hand data work to an agent', href: '/products/kivi' },
+  { id: 'kivi', group: 'Products', label: 'Kivi', hint: 'Data, ML and AI for macOS', href: '/products/kivi' },
   { id: 'buntini', group: 'Products', label: 'Buntini', hint: 'A desktop cat for the Mac', href: '/products/buntini' },
   { id: 'stashed', group: 'Products', label: 'Stashed', hint: 'Personal finance for Mac', keywords: 'money spending savings budget walkthrough', href: '/products/stashed' },
   { id: 'atrium', group: 'Projects', label: 'Atrium', hint: 'Answers from company documents', href: '/projects/atrium' },

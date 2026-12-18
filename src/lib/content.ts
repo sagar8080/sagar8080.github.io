@@ -467,31 +467,6 @@ export const projectFilters: { id: ProjectCategory | 'ALL'; label: string }[] = 
   { id: 'PLATFORM', label: 'PLATFORM' },
 ]
 
-export type FeaturedProject = {
-  id: string
-  status: string
-  title: string
-  subtitle: string
-  description: string
-  technologies: string[]
-  highlights: string[]
-}
-
-export const featuredProject: FeaturedProject = {
-  id: 'kivi',
-  status: 'In development, macOS first',
-  title: 'Kivi',
-  subtitle: 'Delegate data work and check what ran.',
-  description:
-    'A Mac app for handing data, AI and ML tasks to an agent, with the goal, the approvals and a log of what ran kept together.',
-  technologies: ['Rust', 'TypeScript', 'Local-first'],
-  highlights: [
-    'Keeping goals, approvals and run logs together across sessions',
-    'Enforcing permissions and spending limits on agent work',
-    'Checking results before a task is marked done',
-  ],
-}
-
 export type Photo = {
   src: string
   preview: string

@@ -7,11 +7,11 @@ import { LayoutGrid, List } from 'lucide-react'
 import ProductCard from '@/components/site/ProductCard'
 import { products } from '@/lib/products'
 
-const filters = [
+const filters = ([
   ['all', 'All'],
   ['shipped', 'Available'],
   ['in-development', 'In development'],
-] as const
+] as const).filter(([value]) => value === 'all' || products.some(p => p.status === value))
 
 // Keep the full grid in the static HTML. Once hydrated, the URL is the
 // source of truth so a shared link or a trip back from a detail page works.
@@ -45,7 +45,9 @@ function Gallery({ filter = 'all', list = false }: {
   return (
     <>
       <div className="product-controls">
-        <div role="group" aria-label="Filter by availability" className="product-filters">
+        {filters.length === 2 ? (
+          <p className="product-count">{products.length} apps · {filters[1][1]}</p>
+        ) : <div role="group" aria-label="Filter by availability" className="product-filters">
           {filters.map(([value, label]) => (
             <button
               type="button"
@@ -60,7 +62,7 @@ function Gallery({ filter = 'all', list = false }: {
               <span>{value === 'all' ? products.length : products.filter(p => p.status === value).length}</span>
             </button>
           ))}
-        </div>
+        </div>}
         <div role="group" aria-label="Display products" className="product-views">
           <button type="button" aria-pressed={!list} aria-label="Grid view" title="Grid view" onClick={() => updateOption('view')}>
             <LayoutGrid size={18} />

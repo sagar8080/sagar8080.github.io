@@ -1,160 +1,83 @@
 import Link from 'next/link'
 import { Download } from 'lucide-react'
-import { StatusPill } from '@/components/site/Atoms'
 import SplitText from '@/components/motion/SplitText'
 import Reveal from '@/components/motion/Reveal'
-import { featuredProject } from '@/lib/content'
 import { kiviDownload } from '@/lib/products'
-import KiviRun from './KiviRun'
+import KiviTour from './KiviTour'
 import './kivi.css'
 
-const principles = [
-  {
-    title: 'Start with the goal',
-    body: 'Before you hand anything off, you write down what you want, how you’ll know it’s done, and what the agent is allowed to touch.',
-  },
-  {
-    title: 'One record per task',
-    body: 'Plans, approvals and run logs stay with the task, even if you switch models, close the chat or come back a week later.',
-  },
-  {
-    title: 'Limits are enforced',
-    body: 'Permissions, what data a model can see, and spending caps are checked when the work runs. Risky actions need your approval.',
-  },
-  {
-    title: 'Data, ML and ops in one place',
-    body: 'Analysis, pipelines, ML models and operations work live in the same project and go through the same review.',
-  },
-  {
-    title: 'Check before closing',
-    body: 'A task isn’t done until the result passes the checks you set at the start, and those results are saved.',
-  },
-  {
-    title: 'Pick up where it stopped',
-    body: 'If work stops halfway, Kivi keeps what was done and checks any unclear step before retrying it, so you don’t start over.',
-  },
+const workflows = [
+  ['Pipelines', 'Start with a file, database or cloud connection. In the taxi example, two SQL steps filter January pickups and group them by day. Split view shows the SQL beside the graph, with row counts and timings for each step.'],
+  ['Analytics', 'Ask a question about a table and save the answer with its source. Open a notebook to work through the calculation, or save a chart to a dashboard and schedule a report.'],
+  ['Data quality', 'Check a metric against a known value. If a rule fails, open the incident to see the offending table, the run that triggered it and how earlier failures were resolved.'],
+  ['Machine learning', 'Train a model, compare versions and score a table in batches. Carry the order ID through prediction so you can join each score back to its order in SQL.'],
+  ['AI evaluations', 'The taxi field guide cites the passage that explains why cash tips are missing. In a 14-question test, it cited sources for ten answers and declined four questions the guide couldn’t answer.'],
+  ['Infrastructure and ops', 'Draw an AWS or Google Cloud setup and inspect the Terraform files Kivi generates locally. Check the target, cost and plan before applying changes. Open a run to compare logs and outputs.'],
 ]
-
-const useCases = [
-  {
-    title: 'Figuring out why a number changed',
-    body: 'Dig into a metric that moved, with the queries and data you looked at saved next to the answer.',
-  },
-  {
-    title: 'Pipeline and model changes',
-    body: 'Have the agent propose a change, review the diff, test it, and get it ready to release.',
-  },
-  {
-    title: 'ML experiments',
-    body: 'Keep feature work, training runs and evaluations tied to one goal, with results you can open later.',
-  },
-  {
-    title: 'Failed runs and cost spikes',
-    body: 'Take an incident or a failed job from diagnosis to a tested fix, with approvals along the way.',
-  },
-]
-
-function DownloadKivi() {
-  return (
-    <a className="btn" href={kiviDownload.href}>
-      <Download size={17} aria-hidden="true" /> Download Kivi for Mac
-    </a>
-  )
-}
 
 export default function KiviProductPage() {
   return (
-    <div className="kivi">
-      <section className="kivi-hero" aria-labelledby="kivi-title">
-        <div className="container kivi-hero-grid">
-          <div className="kivi-hero-copy">
-            <nav className="product-crumb" aria-label="Breadcrumb">
-              <Link href="/products">Products</Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">Kivi</span>
-            </nav>
-            <SplitText as="h1" id="kivi-title" trigger="load">
-              Delegate data work and check what ran.
-            </SplitText>
-            <div className="kivi-hero-rest rise-load">
-              <p className="lead">
-                Kivi is a Mac app I’m building. You give an agent a data or ML task, approve its
-                changes, and keep a record of what it actually ran.
-              </p>
-              <div className="kivi-actions">
-                <DownloadKivi />
-                <Link className="btn btn--line" href="/projects/kivi">Read the case study</Link>
-              </div>
-              <StatusPill kind="in-development">Kivi {kiviDownload.version} · Apple silicon · ZIP</StatusPill>
-            </div>
-          </div>
-          <div id="demo" className="kivi-hero-stage rise-load">
-            <KiviRun />
-          </div>
-        </div>
-      </section>
+    <div className="container kivi">
+      <nav className="product-crumb" aria-label="Breadcrumb">
+        <Link href="/products">Products</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Kivi</span>
+      </nav>
 
-      <section className="kivi-section kivi-statement" aria-label="Why I’m building Kivi">
-        <div className="container">
-          <SplitText as="p" className="kivi-statement-line">
-            When AI does data work across chats and tools, it’s hard to tell what actually ran.
-          </SplitText>
-        </div>
-      </section>
-
-      <section className="kivi-section" aria-labelledby="principles-title">
-        <div className="container">
-          <div className="kivi-head">
-            <SplitText id="principles-title">How it works</SplitText>
-            <p>The ideas the app is built on, from handing off a task to checking the result.</p>
-          </div>
-          <Reveal as="ol" className="ledger kivi-ledger" stagger amount={0.15}>
-            {principles.map((item) => (
-              <li key={item.title} className="ledger-row kivi-ledger-row" data-reveal-item>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </li>
-            ))}
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="use-cases" className="kivi-section" aria-labelledby="uses-title">
-        <div className="container">
-          <div className="kivi-head">
-            <SplitText id="uses-title">What you could use it for</SplitText>
-            <p>Data and ML jobs that end in a change someone has to review and run.</p>
-          </div>
-          <Reveal as="ul" className="kivi-uses" stagger>
-            {useCases.map((item) => (
-              <li key={item.title} data-reveal-item>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </li>
-            ))}
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="contact" className="kivi-section kivi-close" aria-labelledby="close-title">
-        <div className="container kivi-close-grid">
-          <div className="kivi-close-copy">
-            <SplitText id="close-title">Try Kivi on your Mac.</SplitText>
-            <p>Version {kiviDownload.version} is available for Macs with Apple silicon.</p>
+      <div className="kivi-hero">
+        <header>
+          <SplitText as="h1" trigger="load">Kivi</SplitText>
+          <div className="rise-load">
+            <p className="lead">A Mac workspace for data engineering, analytics, machine learning and AI.
+              Build pipelines on a canvas or in SQL, check the results against your data and review changes before they run.</p>
             <div className="kivi-actions">
-              <DownloadKivi />
-              <a className="btn--text-inline" href="mailto:sagardas.work@gmail.com?subject=Kivi">Email me about Kivi</a>
+              <a className="btn" href={kiviDownload.href}>
+                <Download size={17} aria-hidden /> Download Kivi for Mac
+              </a>
+              <Link className="btn--text-inline" href="/projects/kivi">Case study</Link>
             </div>
+            <p className="kivi-note">Version {kiviDownload.version} · Apple silicon · ZIP</p>
           </div>
-          <div className="kivi-focus">
-            <p className="kivi-focus-label">What I’m working on now</p>
-            <Reveal as="ol" stagger>
-              {featuredProject.highlights.map((highlight) => (
-                <li key={highlight} data-reveal-item>{highlight}</li>
-              ))}
-            </Reveal>
-          </div>
+        </header>
+        <KiviTour />
+      </div>
+
+      <section className="kivi-section" aria-labelledby="workflows">
+        <SplitText id="workflows">Inside the workspace</SplitText>
+        <Reveal as="ul" className="kivi-workflows" stagger amount={0.1}>
+          {workflows.map(([title, detail]) => (
+            <li key={title} data-reveal-item><h3>{title}</h3><p>{detail}</p></li>
+          ))}
+        </Reveal>
+      </section>
+
+      <section className="kivi-section kivi-example" aria-labelledby="sample">
+        <div>
+          <SplitText id="sample">Chart six orders</SplitText>
+          <p>Try the regional breakdown from the tour with a local CSV. You can do this offline.</p>
+          <ol>
+            <li>Create a project folder. In Data → Connections, add a local file and select <code>orders.csv</code>.</li>
+            <li>Name the connection <code>sales</code> and add the <code>orders</code> table.</li>
+            <li>In Explore data, choose <code>sales.orders</code> and Bar chart. Set the X axis to <code>region</code>, count rows and select Run.</li>
+          </ol>
+          <a className="btn btn--line" href="/kivi/orders.csv" download><Download size={16} aria-hidden /> Download sample CSV</a>
         </div>
+        <figure className="kivi-chart">
+          <figcaption>Orders by region</figcaption>
+          <div className="kivi-bars">
+            {Object.entries({ East: 3, South: 1, West: 2 }).map(([region, count]) => (
+              <div key={region}>
+                <span>{count}</span><i style={{ height: count * 44 }} aria-hidden />
+                <span>{region}</span>
+              </div>
+            ))}
+          </div>
+        </figure>
+      </section>
+
+      <section id="contact" className="kivi-section kivi-actions">
+        <a className="btn" href={kiviDownload.href}><Download size={17} aria-hidden /> Download Kivi for Mac</a>
+        <a className="btn--text-inline" href="mailto:sagardas.work@gmail.com?subject=Kivi">Email me about Kivi</a>
       </section>
     </div>
   )

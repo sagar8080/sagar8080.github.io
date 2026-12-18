@@ -36,12 +36,12 @@ export default function ProductCard({ product, compact = false, heading: Heading
   heading?: 'h2' | 'h3'
 }) {
   const { slug, title, oneLine, productHref, status } = product
-  const primaryAction = slug === 'kivi' ? 'Try demo' : 'Watch video'
+  const primaryAction = slug === 'kivi' ? 'Watch tour' : 'Watch video'
   const previewHref = product.slug === 'stashed'
     ? product.trailerHref
     : `${productHref}#${slug === 'kivi' ? 'demo' : 'walkthrough'}`
   const available = status === 'shipped'
-  const steps = compact ? 0 : slug === 'kivi' ? 5 : slug === 'stashed' ? 6 : 0
+  const steps = compact ? 0 : slug === 'kivi' ? 4 : slug === 'stashed' ? 6 : 0
   return (
     <ProductSurface className={`product-card product-${slug}`} steps={steps}>
       <div className="product-info">

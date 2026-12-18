@@ -21,11 +21,11 @@ export const kiviDownload = {
 const kivi = {
   slug: 'kivi',
   title: 'Kivi',
-  status: 'in-development',
-  statusLabel: 'In development, macOS first',
+  status: 'shipped',
+  statusLabel: 'Available for macOS',
   oneLine:
-    'Delegate data and ML tasks to an AI agent on your Mac. Review changes and see exactly what ran.',
-  tags: ['Data, AI and ML', 'Delegated work', 'Local-first'],
+    'Build pipelines in SQL or on a canvas, chart results and test models in one Mac workspace.',
+  tags: ['Data engineering', 'Analytics', 'ML and AI'],
   productHref: '/products/kivi',
 } as const satisfies CaseStudy
 

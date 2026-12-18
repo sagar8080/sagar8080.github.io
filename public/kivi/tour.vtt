@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00.000 --> 00:02.500
+[Instrumental music]
+Kivi for macOS
+
+00:02.500 --> 00:08.000
+The pipeline groups 3,475,226 taxi records
+into 31 daily totals.
+
+00:08.000 --> 00:12.000
+Ask Kivi calculates the total order amount
+and names the source table.
+
+00:12.000 --> 00:14.500
+Six orders are grouped by region.
+
+00:14.500 --> 00:18.000
+A metric matches its expected value.
+
+00:18.000 --> 00:21.500
+A quality check flags a duplicate region.
+
+00:21.500 --> 00:26.000
+A batch prediction keeps the order ID
+beside each score in SQL.
+
+00:26.000 --> 00:32.000
+The taxi guide cites its source.
+All 14 evaluation cases pass.
+
+00:32.000 --> 00:36.000
+Kivi generates Terraform locally for
+Cloud Storage and BigQuery.
+
+00:36.000 --> 00:38.000
+Ops shows run history.
+
+00:38.000 --> 00:41.000
+Kivi for macOS
+[Music ends]

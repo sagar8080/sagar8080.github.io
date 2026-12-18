@@ -1,70 +1,3 @@
-/* The Kivi plate (KiviPlate): one example task through its five stages. Sizes are viewBox units
-   times --kp-k, which the component keeps at one screen pixel, as in the hero. Cobalt marks the current
-   stage and the live status, nothing else. */
-.kivi-plate-wrap { display: grid; width: 100%; place-items: center; }
-.kivi-plate { --kp-k: 1; width: min(90%, 560px); height: auto; overflow: visible; }
-.kivi-plate--compact { display: none; }
-.kivi-plate text {
-  dominant-baseline: central;
-  fill: var(--color-ink-2);
-  font-family: var(--font-body);
-  font-size: calc(var(--text-xs) * var(--kp-k));
-  font-weight: 400;
-}
-.kivi-plate .kp-muted { fill: var(--color-muted); }
-.kivi-plate .kp-title {
-  fill: var(--color-ink);
-  font-family: var(--font-display);
-  font-size: calc(var(--text-lg) * var(--kp-k));
-  font-weight: 500;
-  letter-spacing: -0.015em;
-}
-.kivi-plate .kp-status-text { text-anchor: end; }
-.kp-status-dot { fill: var(--color-muted); }
-.kp-status[data-live] .kp-status-dot { fill: var(--color-accent); }
-
-.kp-rule, .kp-rail { stroke: var(--color-rule-2); stroke-width: calc(1px * var(--kp-k)); }
-.kp-progress { stroke: var(--color-ink-2); stroke-width: calc(1.5px * var(--kp-k)); }
-.kp-node-box { fill: var(--color-paper); stroke: var(--color-rule-2); stroke-width: calc(1px * var(--kp-k)); transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out); }
-.kp-node-check { fill: none; stroke: var(--color-ink); stroke-width: calc(1.5px * var(--kp-k)); stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
-.kp-node-dot { fill: var(--color-accent-ink); opacity: 0; }
-.kp-pulse { fill: none; stroke: var(--color-accent); stroke-width: calc(1px * var(--kp-k)); opacity: 0; transform-box: fill-box; transform-origin: center; }
-.kivi-plate .kp-stage-label { fill: var(--color-muted); text-anchor: middle; }
-.kp-node[data-state='done'] .kp-node-box { fill: var(--color-paper-3); stroke: var(--color-ink-2); }
-.kp-node[data-state='done'] .kp-node-check { opacity: 1; }
-.kivi-plate .kp-node[data-state='done'] .kp-stage-label { fill: var(--color-ink-2); }
-.kp-node[data-state='now'] .kp-node-box { fill: var(--color-accent); stroke: var(--color-accent); }
-.kp-node[data-state='now'] .kp-node-dot { opacity: 1; }
-.kivi-plate .kp-node[data-state='now'] .kp-stage-label { fill: var(--color-ink); }
-
-.kp-entry-mark { fill: var(--color-paper); stroke: var(--color-rule-2); stroke-width: calc(1px * var(--kp-k)); transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out); }
-.kivi-plate .kp-entry text { fill: var(--color-muted); transition: fill var(--dur-short) var(--ease-out); }
-.kivi-plate .kp-entry .kp-who { text-anchor: end; }
-.kp-entry[data-state='done'] .kp-entry-mark { fill: var(--color-ink-2); stroke: var(--color-ink-2); }
-.kivi-plate .kp-entry[data-state='done'] text { fill: var(--color-ink-2); }
-.kp-entry[data-state='now'] .kp-entry-mark { fill: var(--color-accent); stroke: var(--color-accent); }
-.kivi-plate .kp-entry[data-state='now'] text { fill: var(--color-ink); }
-.kivi-plate .kp-entry .kp-who,
-.kivi-plate .kp-entry[data-state] .kp-who { fill: var(--color-muted); }
-
-.kivi-plate .kp-budget-text { fill: var(--color-muted); font-variant-numeric: tabular-nums; text-anchor: end; }
-.kp-track { fill: var(--color-rule); }
-.kp-fill { fill: var(--color-ink-2); }
-.kp-cap { stroke: var(--color-muted); stroke-width: calc(1px * var(--kp-k)); }
-.kivi-plate .kp-writes[data-open] { fill: var(--color-ink); }
-.kivi-plate .kp-current { fill: var(--color-ink); }
-
-@keyframes kp-pulse {
-  from { opacity: 0.7; transform: scale(1); }
-  to { opacity: 0; transform: scale(1.6); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion='paused']) .kp-node[data-state='now'] .kp-pulse { animation: kp-pulse 1.6s var(--ease-out) infinite; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .kp-node-box, .kp-entry-mark, .kivi-plate .kp-entry text { transition: none; }
-}
-
 .product-grid {
   display: grid;
   gap: 24px;
@@ -166,18 +99,26 @@
   border-radius: 14px;
   border: 1px solid color-mix(in srgb, var(--tint) 22%, transparent);
 }
-.kivi-plate-wrap { width: 86%; max-width: 532px; padding-block: 20px; }
+.kivi-plate-wrap { width: min(88%, 420px); padding: 20px 12px; }
+.kivi-count { padding-inline: 4%; font-size: var(--text-xs); color: var(--color-muted); }
+.kivi-count div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.kivi-count strong { color: var(--color-ink); font-weight: 500; font-size: clamp(1.375rem, 6cqw, 1.75rem); font-variant-numeric: tabular-nums; }
+.kivi-stages { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 18px; font-size: .75rem; }
+.kivi-stages > div { display: grid; position: relative; justify-items: center; gap: 6px; color: var(--color-muted); }
+.kivi-stages > div + div::before { content: ''; position: absolute; top: 17px; right: calc(50% + 17px); width: calc(100% - 34px); height: 1px; background: var(--color-rule-2); }
+.kivi-stages span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--color-rule); }
+.kivi-stages [data-state="active"], .kivi-stages [data-state="done"] { color: var(--color-accent); }
+.kivi-stages [data-state="done"] span { background: var(--color-accent-wash); }
+.kivi-stages [data-state="active"] span { color: white; background: var(--color-accent); border-color: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="paused"]) .kivi-stages span { transition: background .2s, color .2s; }
+}
 .product-bubble strong { color: var(--color-ink); font-size: 2.5rem; font-weight: 400; line-height: 1.25; }
 .product-bubble span { display: flex; align-items: center; gap: 8px; color: var(--tint); font-size: var(--text-xs); }
 
 .product-cat { display: flex; gap: 2cqw; align-items: center; }
 .product-cat > svg { width: 37cqw; height: auto; }
 .product-bubble { display: grid; gap: 4px; padding: 18px 22px; position: relative; bottom: 14px; border-bottom-left-radius: 2px; }
-@container (max-width: 610px) {
-  .kivi-plate--full { display: none; }
-  .kivi-plate--compact { display: block; max-width: 400px; }
-  .kivi-plate--compact .kp-title { font-size: calc(.88rem * var(--kp-k)); }
-}
 @container (max-width: 420px) {
   .product-name { gap: 10px; }
   .product-name :is(h2,h3) { font-size: 1.375rem; }
@@ -187,12 +128,10 @@
   .product-cat > svg { width: 44cqw; }
   .product-state { padding: 3px 7px; }
   .kivi-plate-wrap { width: 92%; }
-  .kivi-plate--compact .kp-title { font-size: calc(.8rem * var(--kp-k)); }
 }
 @container (max-width: 340px) {
   .product-arrow { display: none; }
   .product-name { flex-wrap: wrap; }
-  .kivi-plate--compact .kp-title { font-size: .93rem; }
 }
 @media (max-width: 54rem) {
   .product-grid { grid-template-columns: minmax(0, 1fr); }
